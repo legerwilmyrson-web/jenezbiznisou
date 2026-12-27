@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZE70LH5G8"></script>
@@ -31,7 +31,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <!-- Styles -->
   <link rel="stylesheet" href="../../assets/css/global.css">
@@ -99,25 +99,20 @@
       border-radius: 50%;
     }
 
-    .phone-input-wrapper {
-      display: flex;
-      gap: 8px;
-    }
-
-    .phone-prefix {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
   </style>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:image" content="https://jenezbiznisou.online/assets/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fòm app (telefon ak tablèt) -->
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="apple-mobile-web-app-title" content="jenezbiznisou">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/app.css" media="screen and (max-width: 1023px)">
+  <script src="/assets/js/app.js" defer></script>
 </head>
 <body>
 
@@ -183,10 +178,9 @@
         <div class="form-group">
           <label class="form-label" for="phone">Votre numéro WhatsApp <span style="color: var(--error)">*</span></label>
           <div class="phone-input-wrapper">
-            <div class="phone-prefix">+509</div>
-            <input type="tel" id="phone" class="form-input" placeholder="32049515" inputmode="tel">
+            <input type="tel" id="phone" class="form-input" placeholder="Ex : 3204 9515 ou +1 305 555 0000" inputmode="tel">
           </div>
-          <span class="form-hint">Saisissez votre numéro sans le code pays (+509 est déjà inclus).</span>
+          <span class="form-hint">Numéro haïtien : 8 chiffres, le 509 s'ajoute tout seul. Autre pays : commencez par le code du pays.</span>
         </div>
 
         <div class="form-group">
@@ -200,7 +194,7 @@
 
         <div class="result-box hidden" id="result-area">
           <div class="form-group">
-            <label class="form-label">Votre lien est prêt :</label>
+            <label for="final-link" class="form-label">Votre lien est prêt :</label>
             <input type="text" id="final-link" class="form-input" readonly style="background: var(--bg-elevated); color: var(--accent); font-weight: 600;">
           </div>
           <div style="display: flex; gap: 12px; flex-wrap: wrap;">
@@ -255,7 +249,7 @@
 
         <h2>Comment créer votre lien ?</h2>
         <ul>
-          <li>Entrez votre numéro haïtien à 8 chiffres. L'outil ajoute le code 509.</li>
+          <li>Entrez votre numéro haïtien à 8 chiffres : l'outil ajoute le code 509. Pour un autre pays, écrivez le numéro avec son code.</li>
           <li>Écrivez le message que le client enverra.</li>
           <li>Générez le lien, copiez-le et testez-le avec un autre téléphone.</li>
         </ul>
@@ -317,6 +311,7 @@
   </footer>
 
   <script src="../../assets/js/global.js" defer></script>
+  <script src="../../assets/js/qr-tools.js" defer></script>
   <script>
     const phoneInput = document.getElementById('phone');
     const messageInput = document.getElementById('message');
@@ -331,15 +326,16 @@
     });
 
     function generateLink() {
-      let phone = phoneInput.value.replace(/\D/g, ''); // Uniquement chiffres
+      const fullPhone = qrPhone(phoneInput.value); // 8 chif = Ayiti; sinon kòd peyi a dwe la
       const msg = encodeURIComponent(messageInput.value);
       
-      if (!phone || phone.length < 8) {
-        alert("Veuillez entrer un numéro de téléphone valide.");
+      clearErrors(document);
+      if (fullPhone.length < 10 || fullPhone.length > 15) {
+        showInputError(phoneInput, "Numéro incomplet. Hors d'Haïti, ajoutez le code du pays.");
+        resultArea.classList.add('hidden');
         return;
       }
 
-      const fullPhone = "509" + phone;
       const link = `https://wa.me/${fullPhone}${msg ? '?text=' + msg : ''}`;
       
       finalInput.value = link;

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- ═══ SEO ═══ -->
+  <title>Générateur de Code-Barres et Étiquettes Gratuit | jenezbiznisou</title>
+  <meta name="description"
+    content="Créez des codes-barres gratuits pour vos produits et imprimez les étiquettes avec nom et prix. EAN-13, UPC et Code 128, sur feuille A4, Letter ou rouleau.">
+  <meta name="keywords" content="générateur code barre gratuit, étiquette code barre à imprimer, créer code barre produit, ean 13, code 128, étiquette prix">
+  <link rel="canonical" href="https://jenezbiznisou.online/tools/digital/generateur-code-barres">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Générateur de Code-Barres et Étiquettes Gratuit">
+  <meta property="og:description" content="Créez des codes-barres gratuits pour vos produits et imprimez les étiquettes avec nom et prix. EAN-13, UPC et Code 128, sur feuille A4, Letter ou rouleau.">
+  <meta property="og:url" content="https://jenezbiznisou.online/tools/digital/generateur-code-barres">
+  <meta property="og:site_name" content="jenezbiznisou.online">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../assets/css/global.css">
+
+  <style>
+    .etiq { display: grid; gap: 20px; }
+    .etiq > * { min-width: 0; }
+    .etiq .tool-card { cursor: default; }
+    @media (min-width: 1000px) { .etiq { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; } .cote { position: sticky; top: 84px; } }
+    .rang { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 0 16px; }
+    .titre-bloc { margin: 0 0 14px; font-size: 1.125rem; font-weight: 600; }
+    .produits { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 12px; }
+    .produit { display: grid; grid-template-columns: 1.7fr .9fr 1.75fr .75fr 36px; gap: 8px; align-items: end; }
+    .produit label { display: block; min-width: 0; font-size: var(--text-xs); color: var(--text-secondary); }
+    .produit .form-input { margin-top: 4px; padding-left: 12px; padding-right: 8px; }
+    .p-retirer { height: 44px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elevated); color: var(--text-primary); font-size: 1.1rem; cursor: pointer; }
+    .produit-erreur { grid-column: 1 / -1; margin: 0; font-size: var(--text-sm); color: var(--error); }
+    .produit-erreur:empty { display: none; }
+    @media (max-width: 640px) { .produit { grid-template-columns: 1fr 1fr; padding-bottom: 14px; border-bottom: 1px solid var(--border); } .p-nom { grid-column: 1 / -1; } .produit label:nth-of-type(4) { grid-column: 1; } }
+    .boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+    details.plus { margin-top: 18px; }
+    details.plus summary { padding: 10px 0; cursor: pointer; font-size: var(--text-sm); font-weight: 600; }
+    .apercu { display: grid; place-items: center; padding: 20px; border-radius: var(--radius-md); background: var(--bg-elevated); }
+    .apercu svg { width: 100%; max-width: 320px; height: auto; border-radius: 6px; box-shadow: 0 6px 20px rgba(17, 18, 20, .1); }
+    .apercu.exemple svg { opacity: .55; }
+    .apercu-type { margin: 10px 0 16px; text-align: center; font-size: var(--text-sm); color: var(--text-secondary); }
+    .total { margin: 0 0 10px; font-weight: 600; }
+    .case { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--text-sm); }
+    .case input { width: 20px; height: 20px; accent-color: var(--accent); }
+  </style>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZE70LH5G8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-8ZE70LH5G8');
+  </script>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:image" content="https://jenezbiznisou.online/assets/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fòm app (telefon ak tablèt) -->
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="apple-mobile-web-app-title" content="jenezbiznisou">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/app.css" media="screen and (max-width: 1023px)">
+  <script src="/assets/js/app.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Navigation principale">
+      <div class="container">
+        <a href="/" class="navbar-logo"><img src="/assets/images/logo.svg" alt="jenezbiznisou" width="161" height="34"></a>
+
+        <ul class="navbar-links" role="list">
+          <li><a href="/#finance">Finance</a></li>
+          <li><a href="/#documents">Documents</a></li>
+          <li><a href="/#pdf">PDF</a></li>
+          <li><a href="/#startup">Startup</a></li>
+          <li><a href="/#digital">Digital</a></li>
+          <li><a href="/#ia">IA</a></li>
+        </ul>
+
+        <button class="navbar-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" role="menu">
+      <a href="/#finance" role="menuitem">Finance</a>
+      <a href="/#documents" role="menuitem">Documents</a>
+      <a href="/#pdf" role="menuitem">PDF</a>
+      <a href="/#startup" role="menuitem">Startup</a>
+      <a href="/#digital" role="menuitem">Digital</a>
+      <a href="/#ia" role="menuitem">IA</a>
+      <a href="https://kolonih.com" target="_blank" rel="noopener" role="menuitem">Kolonih.com</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a>
+        <span aria-hidden="true">›</span>
+        <a href="/#digital">Digital</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Codes-barres</span>
+      </nav>
+
+      <section class="tool-hero">
+        <h1>Générateur de Code-Barres et Étiquettes</h1>
+        <p>Donnez un code à chaque produit et imprimez les étiquettes avec le nom et le prix.</p>
+      </section>
+
+      <div class="etiq">
+        <div class="tool-card">
+          <h2 class="titre-bloc">Vos produits</h2>
+          <ul class="produits" id="produits"></ul>
+          <div class="boutons">
+            <button class="btn btn-sm btn-secondary" id="ajouter" type="button">Ajouter un produit</button>
+            <button class="btn btn-sm btn-ghost" id="vider" type="button">Tout effacer</button>
+          </div>
+
+          <details class="plus" id="collage">
+            <summary>Coller une liste depuis Excel</summary>
+            <div class="form-group">
+              <label class="form-label" for="liste">Colonnes : nom, prix, code, nombre d'étiquettes</label>
+              <textarea class="form-textarea" id="liste" rows="5" placeholder="Savon au vétiver;250;;24"></textarea>
+              <span class="form-hint">Le code peut rester vide : il sera créé tout seul.</span>
+            </div>
+            <button class="btn btn-sm btn-secondary" id="importer" type="button">Ajouter la liste</button>
+          </details>
+
+          <h2 class="titre-bloc" style="margin-top: 26px;">Étiquette</h2>
+          <div class="form-group">
+            <label class="form-label" for="format">Papier</label>
+            <select class="form-input" id="format">
+              <optgroup label="Imprimante de bureau">
+                <option value="letter-30">Letter, 30 par page, 66,7 × 25,4 mm (Avery 5160)</option>
+                <option value="a4-21">A4, 21 par page, 63,5 × 38,1 mm (Avery L7160)</option>
+                <option value="a4-65">A4, 65 par page, 38,1 × 21,2 mm (Avery L7651)</option>
+              </optgroup>
+              <optgroup label="Imprimante d'étiquettes (rouleau)">
+                <option value="r-50-30">50 × 30 mm</option>
+                <option value="r-58-40">58 × 40 mm</option>
+                <option value="r-40-30">40 × 30 mm</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="rang">
+            <div class="form-group"><label class="form-label" for="boutique">Nom de la boutique (facultatif)</label><input class="form-input" type="text" id="boutique" maxlength="40" placeholder="Ex : Boutique Rose"></div>
+            <div class="form-group"><label class="form-label" for="monnaie">Monnaie</label><select class="form-input" id="monnaie"><option value="HTG">Gourdes (HTG)</option><option value="$">Dollars ($)</option><option value="€">Euros (€)</option><option value="FCFA">Francs CFA</option><option value="">Aucune</option></select></div>
+          </div>
+
+          <details class="plus" id="reglages-feuille">
+            <summary>Réglages d'impression</summary>
+            <label class="case"><input type="checkbox" id="coupe"> Tracer les contours, pour découper du papier ordinaire</label>
+            <div class="rang">
+              <div class="form-group"><label class="form-label" for="debut">Commencer à l'étiquette n°</label><input class="form-input" type="number" id="debut" min="1" max="65" value="1" inputmode="numeric"></div>
+              <div class="form-group"><label class="form-label" for="dx">Décaler à droite (mm)</label><input class="form-input" type="text" id="dx" value="0" inputmode="text"></div>
+              <div class="form-group"><label class="form-label" for="dy">Décaler vers le bas (mm)</label><input class="form-input" type="text" id="dy" value="0" inputmode="text"></div>
+            </div>
+            <span class="form-hint">Un nombre négatif décale à gauche ou vers le haut.</span>
+          </details>
+        </div>
+
+        <section class="tool-card cote" aria-label="Aperçu et téléchargement">
+          <div class="apercu" id="apercu"></div>
+          <p class="apercu-type" id="apercu-type" aria-live="polite"></p>
+          <p class="total" id="total"></p>
+          <button class="btn btn-primary btn-full" id="btn-pdf" type="button">Télécharger le PDF à imprimer</button>
+          <p class="form-hint" style="margin: 16px 0 8px;">Pour un emballage ou votre logiciel de caisse :</p>
+          <div class="boutons">
+            <button class="btn btn-sm btn-secondary" id="btn-png" type="button">PNG</button>
+            <button class="btn btn-sm btn-secondary" id="btn-svg" type="button">SVG</button>
+            <button class="btn btn-sm btn-secondary" id="btn-csv" type="button">Liste Excel</button>
+          </div>
+          <p class="form-hint" style="margin-top: 14px;">Votre liste reste dans ce navigateur. Téléchargez la liste Excel pour garder une copie.</p>
+        </section>
+      </div>
+
+      <div class="cta-kolonih" style="margin-top: 60px;">
+        <div class="cta-kolonih-text">
+          <p>Vous vendez un ebook, une formation ou un modèle ?</p>
+          <strong>Ouvrez une boutique sur Kolonih.com</strong>
+        </div>
+        <a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-primary">Voir Kolonih.com</a>
+      </div>
+
+      <!-- ── CTA WHATSAPP ── -->
+      <div class="cta-kolonih cta-ajantika">
+        <div class="cta-kolonih-text">
+          <p>Des messages sur WhatsApp, des commentaires sur Instagram ?</p>
+          <strong>Ajantika y répond à votre place</strong>
+        </div>
+        <a href="https://ajantika.app/?utm_source=jenezbiznisou" target="_blank" rel="noopener" class="btn btn-primary">Essai de 7 jours</a>
+      </div>
+
+      <div class="cta-whatsapp">
+        
+        <p style="margin:0; color: var(--text-secondary); font-size: var(--text-sm);">
+          Recevez <strong style="color: var(--text-primary);">1 conseil business gratuit par semaine</strong> sur WhatsApp
+        </p>
+        <a
+          href="https://wa.me/50932049515?text=Bonjour%2C+je+veux+recevoir+les+conseils+business+gratuits"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-sm"
+          style="background: #0B7A3F; color: #fff;"
+          onclick="trackEvent('whatsapp_click', {page: location.pathname})"
+        >
+          Rejoindre
+        </a>
+      </div>
+
+      <section class="seo-content">
+        <h2>Quel code choisir pour vos produits ?</h2>
+        <ul>
+          <li><strong>Vous vendez dans votre propre boutique :</strong> laissez la case « Code » vide. L'outil crée un numéro interne en Code 128, que les lecteurs de caisse courants savent lire.</li>
+          <li><strong>Vous vendez en supermarché ou sur Amazon :</strong> on vous demandera en général un numéro EAN-13 ou UPC attribué par <a href="https://www.gs1.org/standards/get-barcodes" target="_blank" rel="noopener">GS1</a>. Aucun générateur gratuit ne peut vous en donner un vrai. Une fois le numéro reçu, écrivez-le ici : l'outil vérifie le dernier chiffre.</li>
+          <li><strong>Le produit porte déjà un code :</strong> recopiez ses 12 ou 13 chiffres, ne créez pas un deuxième code.</li>
+        </ul>
+
+        <h2>Le code-barres contient-il le prix ?</h2>
+        <p>Non. Il contient seulement un numéro. C'est votre logiciel de caisse qui associe ce numéro au nom et au prix. Enregistrez donc chaque produit dans la caisse : ouvrez la fiche du produit, scannez l'étiquette dans la case du code, puis sauvegardez. Quand le prix change, modifiez-le dans la caisse et imprimez une nouvelle étiquette, sans changer le code.</p>
+
+        <h2>Comment imprimer des étiquettes bien alignées ?</h2>
+        <ul>
+          <li>Dans la fenêtre d'impression, choisissez « Taille réelle » ou 100 %. L'option « Ajuster à la page » décale tout.</li>
+          <li>Faites un essai sur papier ordinaire et posez-le sur la feuille d'étiquettes, face à la lumière.</li>
+          <li>Si l'impression est décalée, corrigez de quelques millimètres dans « Réglages d'impression ».</li>
+          <li>Feuille déjà entamée ? Indiquez le numéro de la première étiquette libre.</li>
+        </ul>
+
+        <h2>Pourquoi le lecteur ne lit pas mon étiquette ?</h2>
+        <p>Les causes les plus fréquentes sont une impression trop pâle, un code réduit, un pli ou une surface courbe. Gardez les barres noires sur fond blanc et l'espace vide à gauche et à droite. Sur une petite bouteille, tournez le code pour que les barres soient empilées comme une échelle. Scannez toujours une étiquette imprimée avant de lancer toute la série.</p>
+      </section>
+
+      <section class="related-tools">
+        <h3>Autres outils</h3>
+        <div class="related-tools-grid">
+          <a href="generateur-qr-code.html" class="tool-card">
+            <span class="tool-card-title">QR Code</span>
+            <span class="tool-card-desc">Lien, WhatsApp, WiFi ou contact.</span>
+          </a>
+          <a href="../finance/calculateur-prix-vente.html" class="tool-card">
+            <span class="tool-card-title">Prix de vente</span>
+            <span class="tool-card-desc">Le prix à afficher selon votre coût.</span>
+          </a>
+          <a href="../documents/generateur-recu.html" class="tool-card">
+            <span class="tool-card-title">Reçu de paiement</span>
+            <span class="tool-card-desc">MonCash, NatCash, chèque ou comptant.</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <strong>jenezbiznisou.online</strong> — Outils gratuits pour entrepreneurs<br>
+          <span>© 2026 Créé par <a href="https://redprintsolution.com" target="_blank" rel="noopener">REDPRINT SOLUTION</a> | Haïti</span>
+        </div>
+        <nav class="footer-links" aria-label="Liens footer">
+          <a href="https://kolonih.com" target="_blank" rel="noopener">Kolonih.com</a>
+          <a href="/">Tous les outils</a>
+          <a href="/#finance">Finance</a>
+          <a href="/politique-confidentialite.html">Confidentialité</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.12.1/JsBarcode.all.min.js" integrity="sha512-fLmJPYDfCIAZ0gpG/iiIzPw113KquhzI1bxG0XhiLYyqm8Ax2lEiq1h1qv2vafH9tLzkjm4HYRWSeKoGFH4xIw==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" integrity="sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="../../assets/js/global.js" defer></script>
+  <script src="../../assets/js/code-barres.js" defer></script>
+</body>
+</html>

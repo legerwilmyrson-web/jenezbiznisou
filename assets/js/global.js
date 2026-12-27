@@ -44,7 +44,7 @@ function formatUSD(amount) {
  */
 function formatPercent(value, decimals = 2) {
   if (isNaN(value)) return '0%';
-  return parseFloat(value).toFixed(decimals) + '%';
+  return formatNumber(value, decimals) + ' %';
 }
 
 /**
@@ -62,14 +62,33 @@ function formatNumber(value, decimals = 2) {
 }
 
 /**
- * Parse input valo — retire espas, virgul, lèt
+ * Li yon nomb jan moun ekri l: "1,500", "1.500" ak "1 500" = 1500; "12,50" = 12.5
  * @param {string} val
- * @returns {number}
+ * @param {boolean} taux - pousantaj: "6,125" rete 6.125, pa gen separatè milye
+ * @returns {number|null} null si se pa yon nomb pozitif
  */
-function parseInput(val) {
-  if (!val) return 0;
-  const cleaned = String(val).replace(/[^\d.,\-]/g, '').replace(',', '.');
-  return parseFloat(cleaned) || 0;
+function lireNombre(val, taux = false) {
+  let s = String(val).replace(/htg|gourdes?|gdes?|usd|eur|cad|[$€%\s]/gi, '');
+  if (!/^[\d.,]*\d[\d.,]*$/.test(s)) return null;
+  const seps = s.match(/[.,]/g) || [];
+  if (seps.length) {
+    const dernier = Math.max(s.lastIndexOf('.'), s.lastIndexOf(','));
+    const melange = new Set(seps).size > 1;
+    // Yon sèl kalite separatè ak 3 chif apre l (oswa ki repete) = milye, sòf "0,500"
+    const decimal = melange || (seps.length === 1 && (taux || /^0?[.,]/.test(s) || s.length - dernier - 1 !== 3));
+    s = decimal ? s.slice(0, dernier).replace(/[.,]/g, '') + '.' + s.slice(dernier + 1) : s.replace(/[.,]/g, '');
+  }
+  return Number(s);
+}
+
+/** Dat yon chan "date" (2026-12-27) jan yo ekri l an franse: 27/12/2026 */
+function dateFr(iso) {
+  return iso.split('-').reverse().join('/');
+}
+
+/** Menm bagay, men yon chan vid oswa mal ekri bay 0 (validateInput deja montre erè a) */
+function parseInput(val, taux = false) {
+  return lireNombre(val, taux) || 0;
 }
 
 
@@ -201,13 +220,16 @@ function setField(id, value, example) {
  * @param {HTMLElement} input
  * @param {string} message
  * @param {boolean} allowZero - aksepte 0 (egz: pri koutan pou yon sèvis)
+ * @param {boolean} facultatif - aksepte yon chan vid
  * @returns {boolean}
  */
-function validateInput(input, message = 'Champ obligatoire', allowZero = false) {
+function validateInput(input, message = 'Champ obligatoire', allowZero = false, facultatif = false) {
   const val = input.value.trim();
 
-  if (!val || (!allowZero && parseInput(val) === 0)) {
-    return showInputError(input, message);
+  if (val || !facultatif) {
+    const n = lireNombre(val);
+    if (!val || (!allowZero && n === 0)) return showInputError(input, message);
+    if (n === null) return showInputError(input, 'Écrivez un nombre positif, par exemple 1 500 ou 12,50.');
   }
 
   input.classList.remove('error');
@@ -257,6 +279,14 @@ function clearErrors(form) {
   form.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
   form.querySelectorAll('.form-error').forEach(el => el.remove());
 }
+
+
+// Kalkilatè yo: si moun nan chanje yon chif, ansyen rezilta a pa bon ankò
+document.addEventListener('input', e => {
+  if (typeof window.calculate !== 'function' || !e.target.matches('.form-input')) return;
+  hideResult('result');
+  clearErrors(document);
+});
 
 
 /* ─────────────────────────────────────────

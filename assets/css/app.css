@@ -1,0 +1,111 @@
+/* Fòm "app" pou telefon ak tablèt. Paj yo chaje l ak media="screen and (max-width: 1023px)": òdinatè ak enprimant pa wè l. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+}
+
+html { -webkit-tap-highlight-color: transparent; scroll-padding-top: 72px; }
+html:has(dialog.app-feuille[open]) { overflow: hidden; }
+body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); overscroll-behavior-y: contain; }
+
+/* ── Ba anlè ── */
+.navbar { height: calc(56px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); view-transition-name: app-haut; }
+.navbar .container { gap: 8px; }
+.navbar-links, .navbar-toggle, .mobile-menu { display: none !important; }
+body:has(.breadcrumb) .navbar-logo, .breadcrumb { display: none; }
+.app-titre { display: block; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; }
+.app-rond { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--text-primary); }
+.app-retour { margin-left: -12px; }
+.app-partager { margin-right: -10px; }
+.app-rond:active { background: var(--tuile); }
+
+/* ── Ba anba ── */
+.app-nav { position: fixed; inset: auto 0 0; z-index: var(--z-nav); display: flex; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); -webkit-user-select: none; user-select: none; view-transition-name: app-bas; }
+.app-nav a, .app-nav button { flex: 1; min-width: 0; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; background: none; color: var(--text-secondary); font-size: .75rem; font-weight: 500; line-height: 1.3; }
+.app-nav span { display: grid; place-items: center; width: 56px; height: 28px; border-radius: 14px; transition: background 160ms var(--ease); }
+.app-nav [aria-current] { color: var(--text-primary); font-weight: 600; }
+.app-nav [aria-current] span { background: var(--jaune); }
+.app-nav :is(a, button):active span { background: var(--tuile); }
+
+/* ── Fèy ki monte anba ── */
+.app-feuille { width: 100%; max-width: 560px; max-height: 82dvh; margin: auto auto 0; padding: 10px 20px calc(24px + env(safe-area-inset-bottom)); border: 0; border-radius: 24px 24px 0 0; background: var(--bg-surface); color: var(--text-primary); overflow-y: auto; overscroll-behavior: contain; }
+.app-feuille::backdrop { background: rgba(17, 18, 20, .42); }
+.app-feuille[open] { animation: app-monte 220ms var(--ease); }
+@keyframes app-monte { from { transform: translateY(40%); opacity: 0; } }
+.app-tete { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.app-tete h2 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.02em; }
+.app-tete .app-rond { margin-right: -12px; }
+.app-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.app-cats a { display: grid; justify-items: center; gap: 8px; padding: 16px 6px 12px; border-radius: 18px; background: var(--bg-elevated); color: var(--text-primary); font-size: .875rem; font-weight: 500; }
+.app-tuile { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--tuile); }
+.app-tuile[data-c=finance] { background: var(--tuile-orange); }
+.app-tuile[data-c=documents] { background: var(--tuile-bleue); }
+.app-tuile[data-c=pdf] { background: var(--tuile-rouge); }
+.app-tuile[data-c=startup] { background: var(--jaune); }
+.app-tuile[data-c=digital] { background: var(--tuile-verte); }
+.app-tuile[data-c=ia] { background: var(--tuile-violette); }
+.app-liste { display: grid; gap: 4px; }
+.app-liste a { display: flex; align-items: center; gap: 14px; padding: 8px; border-radius: 14px; color: var(--text-primary); font-weight: 500; line-height: 1.35; }
+.app-liste a:active, .app-cats a:active { background: var(--tuile); }
+.app-vide { color: var(--text-secondary); }
+.app-feuille .btn { width: 100%; margin-top: 16px; }
+.app-etapes { display: grid; gap: 12px; padding-left: 1.2em; list-style: decimal; }
+
+.app-carte { display: flex; align-items: center; gap: 12px; margin: 16px 0 0; padding: 12px 6px 12px 14px; border-radius: 18px; background: var(--encre); color: #fff; }
+.app-carte img { width: 44px; height: 44px; border-radius: 11px; }
+.app-carte p { flex: 1; min-width: 0; font-size: .8125rem; line-height: 1.4; }
+.app-carte strong { display: block; font-size: .9375rem; font-weight: 600; }
+.app-carte .btn { min-height: 44px; padding: 8px 14px; background: #fff; color: var(--encre); font-size: .875rem; }
+.app-carte .app-rond { color: #fff; }
+.app-carte .app-rond:active { background: rgba(255, 255, 255, .16); }
+
+/* ── Dakèy: yon ekran ikòn ── */
+.accueil .atouts, .accueil .mornes, .accueil .parcours, .accueil .hero-sub, .accueil .section-sub { display: none; }
+.accueil .section-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.accueil .hero { padding: 18px 0 8px; }
+.accueil .lavi { inset: -60px 0 auto; height: 380px; border-radius: 0; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.accueil .hero-title { margin: 0 0 14px; max-width: none; text-align: left; font-size: clamp(1.5rem, 6.4vw, 2rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; }
+.accueil .fenetre { display: block; max-width: none; padding: 0; background: none; box-shadow: none; }
+.accueil .rail { display: none; }
+.accueil .ecran { padding: 0; background: none; }
+.accueil .recherche label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.accueil .recherche input { background: #fff; border-color: var(--border); box-shadow: var(--ombre); }
+.accueil .vedettes:not(.hidden) { display: flex; gap: 12px; margin: 0 -1rem; padding: 2px 1rem 6px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 1rem; scrollbar-width: none; }
+.accueil .vedettes::-webkit-scrollbar { display: none; }
+.accueil .vedette { flex: 0 0 min(268px, 76vw); min-height: 112px; scroll-snap-align: start; background: #fff; border-color: var(--border); }
+.accueil .vedette svg { width: 96px; }
+.accueil .section { padding: 10px 0; scroll-margin-top: 64px; }
+.accueil .section .container { position: relative; }
+.accueil .section-header { margin: 8px 0 10px; text-align: left; }
+.accueil .pastille { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
+.accueil .tools-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 4px; padding: 10px 6px; border-radius: 22px; background: #fff; box-shadow: var(--ombre); }
+.accueil .tools-grid .tool-card:not(.hidden) { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: 0; padding: 10px 2px; border: 0; border-radius: 16px; background: none; box-shadow: none; transform: none; text-align: center; }
+.accueil .tools-grid .tool-card:active { background: var(--bg-elevated); }
+.accueil .tuile { width: 54px; height: 54px; border-radius: 16px; }
+.accueil .tuile svg { width: 25px; height: 25px; }
+.accueil .tool-title { max-width: 100%; font-size: .8125rem; font-weight: 500; line-height: 1.3; overflow-wrap: break-word; text-wrap: balance; }
+.accueil .tool-desc { display: none; }
+.accueil .modeles-ia { grid-column: 2 / -1; align-content: center; padding: 6px 8px; }
+.accueil .modeles-ia a:nth-of-type(n+4) { display: none; }
+
+/* ── Paj zouti yo ── */
+.tool-hero { padding: 20px 0 22px; }
+.tool-hero h1 { font-size: clamp(1.5rem, 6vw, 2rem); font-weight: 600; margin-bottom: 6px; }
+.tool-hero p { font-size: 1rem; line-height: 1.5; }
+.btn, .btn-remove { min-width: 44px; min-height: 44px; }
+.btn:active { transform: scale(.98); }
+.toast-container { right: 16px; left: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); align-items: center; }
+.footer { margin-top: 40px; padding: 24px 0; }
+
+@media (min-width: 768px) {
+  .navbar .container { padding: 0 2rem; }
+  body { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .app-nav { inset: auto auto calc(16px + env(safe-area-inset-bottom)) 50%; width: 460px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 26px; box-shadow: 0 14px 40px rgba(17, 18, 20, .14); transform: translateX(-50%); }
+  .app-feuille { margin: auto; border-radius: 24px; padding-bottom: 24px; }
+  .app-cats a { padding: 20px 8px 16px; }
+  .accueil .tools-grid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); padding: 14px 10px; }
+  .accueil .tool-title { font-size: .875rem; }
+  .accueil .vedettes:not(.hidden) { margin: 0 -2rem; padding: 2px 2rem 6px; scroll-padding: 0 2rem; }
+  .toast-container { bottom: calc(108px + env(safe-area-inset-bottom)); }
+}

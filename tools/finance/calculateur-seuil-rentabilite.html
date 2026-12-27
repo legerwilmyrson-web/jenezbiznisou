@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- ═══ SEO ═══ -->
   <title>Calcul du Seuil de Rentabilité | jenezbiznisou.online</title>
@@ -21,7 +21,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <!-- Styles -->
   <link rel="stylesheet" href="../../assets/css/global.css">
@@ -38,6 +38,16 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:image" content="https://jenezbiznisou.online/assets/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fòm app (telefon ak tablèt) -->
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="apple-mobile-web-app-title" content="jenezbiznisou">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/app.css" media="screen and (max-width: 1023px)">
+  <script src="/assets/js/app.js" defer></script>
 </head>
 <body>
 
@@ -95,7 +105,7 @@
           <label class="form-label" for="couts-fixes">
             Dépenses Fixes Totales (Mois) <span style="color: var(--error)">*</span>
           </label>
-          <input class="form-input" type="number" id="couts-fixes" placeholder="Ex: 25000" min="0" inputmode="decimal">
+          <input class="form-input" type="text" id="couts-fixes" placeholder="Ex: 25000" inputmode="decimal">
           <span class="form-hint">Loyer, Internet, Salaires fixes, etc.</span>
         </div>
 
@@ -103,14 +113,14 @@
           <label class="form-label" for="prix-vente-unitaire">
             Prix de Vente par unité <span style="color: var(--error)">*</span>
           </label>
-          <input class="form-input" type="number" id="prix-vente-unitaire" placeholder="Ex: 1500" min="0" inputmode="decimal">
+          <input class="form-input" type="text" id="prix-vente-unitaire" placeholder="Ex: 1500" inputmode="decimal">
         </div>
 
         <div class="form-group">
           <label class="form-label" for="cout-variable-unitaire">
             Coût Variable par unité (Achat + Livraison) <span style="color: var(--error)">*</span>
           </label>
-          <input class="form-input" type="number" id="cout-variable-unitaire" placeholder="Ex: 800" min="0" inputmode="decimal">
+          <input class="form-input" type="text" id="cout-variable-unitaire" placeholder="Ex: 800" inputmode="decimal">
         </div>
 
         <button class="btn btn-primary btn-full" onclick="calculate()" id="btn-calculate" style="margin-top: 8px;">
@@ -263,10 +273,10 @@
         return;
       }
 
-      const quantite = Math.ceil(fixes / margeUnitaire);
+      const quantite = Math.ceil(+(fixes / margeUnitaire).toFixed(6));
       const ca = quantite * prix;
 
-      setResult('result-quantite', formatNumber(quantite) + ' unités');
+      setResult('result-quantite', formatNumber(quantite, 0) + (quantite > 1 ? ' unités' : ' unité'));
       setResult('result-ca', formatHTG(ca));
 
       showResult('result');

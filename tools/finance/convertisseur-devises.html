@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- ═══ SEO ═══ -->
   <title>Convertisseur de Devises Haïti | jenezbiznisou.online</title>
@@ -21,7 +21,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <!-- Styles -->
   <link rel="stylesheet" href="../../assets/css/global.css">
@@ -38,6 +38,16 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:image" content="https://jenezbiznisou.online/assets/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fòm app (telefon ak tablèt) -->
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="apple-mobile-web-app-title" content="jenezbiznisou">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/app.css" media="screen and (max-width: 1023px)">
+  <script src="/assets/js/app.js" defer></script>
 </head>
 <body>
 
@@ -95,7 +105,7 @@
           <label class="form-label" for="amount-input">
             Montant <span style="color: var(--error)">*</span>
           </label>
-          <input class="form-input" type="number" id="amount-input" placeholder="Ex: 100" min="0" inputmode="decimal">
+          <input class="form-input" type="text" id="amount-input" placeholder="Ex: 100" inputmode="decimal">
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: flex-end; margin-bottom: 20px;">
@@ -303,9 +313,9 @@
       
       // Display conversion rate text
       const unitRate = RATES_TO_HTG[sourceCur] / RATES_TO_HTG[targetCur];
-      const rateText = `1 ${sourceCur} = ${unitRate.toFixed(4)} ${targetCur}`;
+      const rateText = `1 ${sourceCur} = ${formatNumber(unitRate, 4)} ${targetCur}`;
 
-      setResult('result-amount', `${result.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${SYMBOLS[targetCur]}`);
+      setResult('result-amount', `${formatNumber(result)} ${SYMBOLS[targetCur]}`);
       setResult('result-rate', rateText);
 
       showResult('result');

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- ═══ SEO ═══ -->
   <title>Calculateur de Budget Publicité Haïti | jenezbiznisou.online</title>
@@ -21,7 +21,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <!-- Styles -->
   <link rel="stylesheet" href="../../assets/css/global.css">
@@ -94,6 +94,16 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:image" content="https://jenezbiznisou.online/assets/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fòm app (telefon ak tablèt) -->
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="apple-mobile-web-app-title" content="jenezbiznisou">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/app.css" media="screen and (max-width: 1023px)">
+  <script src="/assets/js/app.js" defer></script>
 </head>
 <body>
 
@@ -144,13 +154,13 @@
 
       <div class="tool-card" style="max-width: 500px; margin: 0 auto;">
         <div class="form-group">
-          <label class="form-label">Budget Total (USD)</label>
-          <input class="form-input" type="number" id="budget" placeholder="Ex: 50" min="1" step="1">
+          <label for="budget" class="form-label">Budget Total (USD)</label>
+          <input class="form-input" type="text" id="budget" placeholder="Ex: 50" inputmode="decimal">
         </div>
 
         <div class="form-group">
-          <label class="form-label">Durée de la Campagne (Jours)</label>
-          <input class="form-input" type="number" id="days" placeholder="Ex: 7" min="1" step="1">
+          <label for="days" class="form-label">Durée de la Campagne (Jours)</label>
+          <input class="form-input" type="text" id="days" placeholder="Ex: 7" inputmode="numeric">
         </div>
 
         <button class="btn btn-primary btn-full" onclick="calculateReach()">
@@ -160,18 +170,18 @@
 
       <div id="results-area" class="hidden">
         <div class="result-card">
-          <span class="reach-label">Reach Potentiel (Personnes)</span>
+          <span class="reach-label">Affichages estimés</span>
           <span class="reach-value" id="reach-main">0</span>
-          <p style="color: var(--text-muted); font-size: 0.9rem;">Estimation basée sur le coût moyen par mille impressions (CPM) en Haïti.</p>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Hypothèse : 1,80 USD pour mille affichages (CPM). La même personne peut voir la publicité plusieurs fois.</p>
           
           <div class="breakdown-grid">
             <div class="breakdown-item">
               <h4>Budget par jour</h4>
-              <p id="daily-budget">$0.00</p>
+              <p id="daily-budget">0 $</p>
             </div>
             <div class="breakdown-item">
-              <h4>Impact par jour</h4>
-              <p id="daily-reach">0 pers.</p>
+              <h4>Affichages par jour</h4>
+              <p id="daily-reach">0</p>
             </div>
           </div>
         </div>
@@ -234,22 +244,31 @@
 
   <script src="../../assets/js/global.js" defer></script>
   <script>
+    document.addEventListener('input', e => {
+      document.getElementById('results-area').classList.add('hidden');
+      e.target.classList.remove('error');
+      document.getElementById(e.target.id + '-error')?.remove();
+    });
+
     function calculateReach() {
-      const budget = parseFloat(document.getElementById('budget').value);
-      const days = parseInt(document.getElementById('days').value);
+      const champBudget = document.getElementById('budget');
+      const champJours = document.getElementById('days');
+      const budget = parseInput(champBudget.value);
+      const days = parseInput(champJours.value);
+      if (!validateInput(champBudget, 'Entrez votre budget')) return;
+      if (!validateInput(champJours, 'Entrez le nombre de jours')) return;
+      if (!Number.isInteger(days)) { showInputError(champJours, 'Entrez un nombre de jours entier'); return; }
 
-      if (!budget || !days) return;
-
-      // Moyenne CPM Haiti : $1.80 USD
+      // Ipotèz CPM: 1,80 USD (pa gen chif ofisyèl pou Ayiti)
       const cpm = 1.80;
       
       const totalReach = Math.floor((budget / cpm) * 1000);
       const dailyBudget = budget / days;
       const dailyReach = Math.floor(totalReach / days);
 
-      document.getElementById('reach-main').textContent = totalReach.toLocaleString();
-      document.getElementById('daily-budget').textContent = '$' + dailyBudget.toFixed(2);
-      document.getElementById('daily-reach').textContent = dailyReach.toLocaleString() + ' pers.';
+      document.getElementById('reach-main').textContent = formatNumber(totalReach, 0);
+      document.getElementById('daily-budget').textContent = formatNumber(dailyBudget) + ' $';
+      document.getElementById('daily-reach').textContent = formatNumber(dailyReach, 0);
 
       document.getElementById('results-area').classList.remove('hidden');
       document.getElementById('results-area').scrollIntoView({ behavior: 'smooth' });

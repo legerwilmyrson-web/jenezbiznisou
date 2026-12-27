@@ -55,7 +55,7 @@ async function api(request, env, url, [, ressource, nom, reste]) {
     const corps = await lireCorps(request);
     const choisi = String(corps.nom || '');
     if (!NOM.test(choisi)) throw new Refus('Adresse invalide : 3 à 30 lettres minuscules, chiffres ou tirets.');
-    if (RESERVES.test(choisi)) throw new Refus('Cette adresse est réservée. Choisissez-en une autre.', 409);
+    if (RESERVES.test(choisi) || RESERVES.test(choisi.replace(/-/g, ''))) throw new Refus('Cette adresse est réservée. Choisissez-en une autre.', 409);
     const page = valider(corps);
     page.photo = corps.photo ? validerPhoto(corps.photo) : null;
     if (await env.BIO.get('page:' + choisi) !== null) throw new Refus('Cette adresse est déjà prise. Choisissez-en une autre.', 409);
@@ -227,11 +227,11 @@ function gabarit(titre, tete, corps) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${titre}</title>${tete}
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/bio.css">
 </head>
 <body>
 <main>${corps}</main>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
 </body>
 </html>`;
 }

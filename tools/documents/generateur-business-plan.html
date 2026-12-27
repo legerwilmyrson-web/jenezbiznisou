@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- ═══ SEO ═══ -->
   <title>Générateur de Business Plan Gratuit | jenezbiznisou.online</title>
@@ -21,7 +21,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <!-- Styles -->
   <link rel="stylesheet" href="../../assets/css/global.css">
@@ -155,6 +155,16 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:image" content="https://jenezbiznisou.online/assets/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fòm app (telefon ak tablèt) -->
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="apple-mobile-web-app-title" content="jenezbiznisou">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/app.css" media="screen and (max-width: 1023px)">
+  <script src="/assets/js/app.js" defer></script>
 </head>
 <body>
 
@@ -214,11 +224,11 @@
           <div class="form-section-title"><span>1</span> Votre Entreprise</div>
           <div class="form-grid">
             <div class="form-group">
-              <label class="form-label">Nom de l'Entreprise</label>
+              <label for="biz-name" class="form-label">Nom de l'Entreprise</label>
               <input class="form-input" type="text" id="biz-name" placeholder="Ex: Boutique Fleur de Sel">
             </div>
             <div class="form-group">
-              <label class="form-label">Secteur d'Activité</label>
+              <label for="biz-sector" class="form-label">Secteur d'Activité</label>
               <select class="form-input" id="biz-sector">
                 <option value="Commerce">Commerce</option>
                 <option value="Services">Services</option>
@@ -230,7 +240,7 @@
             </div>
           </div>
           <div class="form-group" style="margin-top: 20px;">
-            <label class="form-label">Description des Produits / Services</label>
+            <label for="biz-desc" class="form-label">Description des Produits / Services</label>
             <textarea class="form-input" id="biz-desc" rows="4" placeholder="Que vendez-vous exactement ? Quel problème résolvez-vous ?"></textarea>
           </div>
         </div>
@@ -239,16 +249,16 @@
         <div class="form-section">
           <div class="form-section-title"><span>2</span> Marché & Concurrents</div>
           <div class="form-group">
-            <label class="form-label">Qui est votre marché cible ? (Client idéal)</label>
+            <label for="mkt-target" class="form-label">Qui est votre marché cible ? (Client idéal)</label>
             <input class="form-input" type="text" id="mkt-target" placeholder="Ex: Jeunes entre 18-35 ans habitant Pétion-Ville">
           </div>
           <div class="form-grid">
             <div class="form-group">
-              <label class="form-label">Concurrents principaux (2-3 noms)</label>
+              <label for="mkt-comp" class="form-label">Concurrents principaux (2-3 noms)</label>
               <input class="form-input" type="text" id="mkt-comp" placeholder="Ex: Magasin X, Boutique Y">
             </div>
             <div class="form-group">
-              <label class="form-label">Quel est votre avantage sur eux ?</label>
+              <label for="mkt-advantage" class="form-label">Quel est votre avantage sur eux ?</label>
               <input class="form-input" type="text" id="mkt-advantage" placeholder="Ex: Meilleur prix, livraison rapide">
             </div>
           </div>
@@ -259,24 +269,24 @@
           <div class="form-section-title"><span>3</span> Finances (Prévisions)</div>
           <div class="form-grid">
             <div class="form-group">
-              <label class="form-label">Investissement Initial (HTG)</label>
-              <input class="form-input" type="number" id="fin-invest" placeholder="Ex: 250000">
+              <label for="fin-invest" class="form-label">Investissement Initial (HTG)</label>
+              <input class="form-input" type="text" inputmode="decimal" id="fin-invest" placeholder="Ex: 250000">
             </div>
             <div class="form-group">
-              <label class="form-label">Dépenses Fixes / mois (HTG)</label>
-              <input class="form-input" type="number" id="fin-costs" placeholder="Ex: 30000">
+              <label for="fin-costs" class="form-label">Dépenses Fixes / mois (HTG)</label>
+              <input class="form-input" type="text" inputmode="decimal" id="fin-costs" placeholder="Ex: 30000">
             </div>
             <div class="form-group">
-              <label class="form-label">Revenu mois 1 (HTG)</label>
-              <input class="form-input" type="number" id="fin-rev1" placeholder="Ex: 50000">
+              <label for="fin-rev1" class="form-label">Revenu mois 1 (HTG)</label>
+              <input class="form-input" type="text" inputmode="decimal" id="fin-rev1" placeholder="Ex: 50000">
             </div>
             <div class="form-group">
-              <label class="form-label">Revenu mois 3 (HTG)</label>
-              <input class="form-input" type="number" id="fin-rev3" placeholder="Ex: 120000">
+              <label for="fin-rev3" class="form-label">Revenu mois 3 (HTG)</label>
+              <input class="form-input" type="text" inputmode="decimal" id="fin-rev3" placeholder="Ex: 120000">
             </div>
             <div class="form-group">
-              <label class="form-label">Revenu mois 6 (HTG)</label>
-              <input class="form-input" type="number" id="fin-rev6" placeholder="Ex: 250000">
+              <label for="fin-rev6" class="form-label">Revenu mois 6 (HTG)</label>
+              <input class="form-input" type="text" inputmode="decimal" id="fin-rev6" placeholder="Ex: 250000">
             </div>
           </div>
         </div>
@@ -285,11 +295,11 @@
         <div class="form-section">
           <div class="form-section-title"><span>4</span> Stratégie de Vente</div>
           <div class="form-group">
-            <label class="form-label">Comment ferez-vous votre publicité ?</label>
+            <label for="strat-ads" class="form-label">Comment ferez-vous votre publicité ?</label>
             <textarea class="form-input" id="strat-ads" rows="3" placeholder="Ex: Facebook Ads, influenceurs, flyers dans la rue..."></textarea>
           </div>
           <div class="form-group">
-            <label class="form-label">Quels canaux de vente utiliserez-vous ?</label>
+            <label for="strat-channels" class="form-label">Quels canaux de vente utiliserez-vous ?</label>
             <select class="form-input" id="strat-channels">
               <option value="WhatsApp / Facebook">WhatsApp / Facebook</option>
               <option value="Boutique physique">Boutique physique</option>
@@ -426,8 +436,8 @@
   <script src="../../assets/js/global.js" defer></script>
   <script>
     function generateBP() {
-      const lire = (id, vide) => escapeHtml(document.getElementById(id).value.trim() || vide);
-      const somme = id => (parseFloat(document.getElementById(id).value) || 0).toLocaleString('fr-FR') + ' HTG';
+      const lire = (id, vide) => escapeHtml(document.getElementById(id).value.trim().replace(/\.+$/, '') || vide);
+      const somme = id => { const n = lireNombre(document.getElementById(id).value); return n === null ? '[montant] HTG' : n.toLocaleString('fr-FR') + ' HTG'; };
       const nomBrut = document.getElementById('biz-name').value.trim() || '[Nom de l\'entreprise]';
       const name = escapeHtml(nomBrut);
 

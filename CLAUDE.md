@@ -11,7 +11,7 @@
 **Objektif:** Platfòm tools gratis pou entrepreneurs — trafik SEO → monetizasyon AdSense + funnel pou Kolonih.com
 
 ### Kisa sit la ye
-Yon koleksyon de 40 tools gratis pou entrepreneurs (Ayiti, dyaspora, Afrik, entènasyonal). Chak tool = yon paj HTML endepandan optimizé pou SEO. Modèl: iLovePDF / Small SEO Tools — men pou bizniss.
+Yon koleksyon de 41 tools gratis pou entrepreneurs (Ayiti, dyaspora, Afrik, entènasyonal). Chak tool = yon paj HTML endepandan optimizé pou SEO. Modèl: iLovePDF / Small SEO Tools — men pou bizniss.
 
 ### Objektif Prensipal
 1. Rale trafik SEO masif (Google)
@@ -110,6 +110,14 @@ Tèm klè depi desanm 2026. Tout koulè yo se varyab nan `assets/css/global.css`
 - `assets/js/pdf-pages.js` + `assets/css/pdf.css`: yon sèl PDF (compresser, diviser, organiser, signer, filigrane, numeroter, PDF en image).
 - `assets/js/vendor/`: pdf.js 3.11.174. Toujou kite `isEvalSupported: false` (sekirite).
 - Okenn fichye moun pa janm voye sou sèvè.
+
+### Kòd ba
+- `tools/digital/generateur-code-barres.html` + `assets/js/code-barres.js`: Code 128 pou nimewo entèn (100001...), EAN/UPC sèlman si moun nan gen nimewo a. Pa janm envante yon EAN: se GS1 ki bay yo.
+- Mezi yo an mm. Woulo tèmik: lajè ba yo = miltip 0,125 mm (203 dpi). Minimòm EAN: 0,264 mm.
+
+### Fòm app (telefon ak tablèt, anba 1024 px)
+- `assets/css/app.css` (chaje ak `media`, òdinatè pa wè l) + `assets/js/app.js`: ba anba, fèy, zouti resan, enstalasyon. Chak nouvo paj dwe gen blòk « Fòm app » ki nan `<head>` la ak `viewport-fit=cover`.
+- `manifest.webmanifest` + `sw.js`: enstalab, zouti ki deja louvri mache san entènèt. Rezo a pase anvan kachèt la. Si w chanje lojik `sw.js`, monte `CACHE` (`jenez-v2`...).
 
 ### Seksyon IA
 - `tools/ia/generateur-skill-ia.html`: kreye yon SKILL.md (estanda agentskills.io) epi telechaje l an ZIP (`nom/SKILL.md`). `?modele=devis` louvri yon modèl.

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- ═══ SEO ═══ -->
   <title>Générateur de Bon de Commande Gratuit | jenezbiznisou.online</title>
@@ -21,11 +21,10 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <!-- Styles -->
   <link rel="stylesheet" href="../../assets/css/global.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
   <style>
     /* ── PURCHASE ORDER SPECIFIC STYLES ── */
@@ -160,12 +159,12 @@
 
     .invoice-totals {
       margin-left: auto;
-      width: 250px;
+      width: 340px; max-width: 100%;
     }
 
     .total-row {
       display: flex;
-      justify-content: space-between;
+      justify-content: space-between; gap: 12px;
       padding: 8px 0;
       font-size: 0.875rem;
     }
@@ -215,6 +214,15 @@
       .no-print {
         display: none !important;
       }
+      .preview-table tr, .fin-doc { break-inside: avoid; }
+      /* Total ak nòt yo toujou ansanm: pa gen dènye paj ak pye paj sèlman */
+      .invoice-footer { margin-top: 24px; }
+      /* Dokiman an nan koule nòmal paj la: koupi paj yo pi egzak */
+      @supports selector(:has(a)) {
+        body *:not(:has(.invoice-paper)):not(.invoice-paper):not(.invoice-paper *) { display: none !important; }
+        body, body :has(.invoice-paper) { display: block !important; position: static; margin: 0; padding: 0; max-width: none; min-height: 0; }
+        .invoice-paper { position: static; min-height: 0; }
+      }
       @page {
         margin: 2cm;
       }
@@ -233,6 +241,16 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:image" content="https://jenezbiznisou.online/assets/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fòm app (telefon ak tablèt) -->
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="apple-mobile-web-app-title" content="jenezbiznisou">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/app.css" media="screen and (max-width: 1023px)">
+  <script src="/assets/js/app.js" defer></script>
 </head>
 <body>
 
@@ -293,31 +311,31 @@
           <div class="form-section">
             <div class="form-section-title">Informations de Votre Entreprise</div>
             <div class="form-group">
-              <input class="form-input" type="text" id="biz-name" placeholder="Nom de votre entreprise" oninput="updatePreview()">
+              <input class="form-input" type="text" id="biz-name" placeholder="Nom de votre entreprise" aria-label="Nom de votre entreprise" oninput="updatePreview()">
             </div>
             <div class="form-group">
-              <label class="form-label" style="font-size: 0.75rem;">Logo d'entreprise (PNG, JPG, SVG)</label>
+              <label for="logo-input" class="form-label" style="font-size: 0.75rem;">Logo d'entreprise (PNG, JPG, SVG)</label>
               <input class="form-input" type="file" id="logo-input" accept="image/*">
             </div>
             <div class="form-group">
-              <input class="form-input" type="text" id="biz-address" placeholder="Adresse" oninput="updatePreview()">
+              <input class="form-input" type="text" id="biz-address" placeholder="Adresse" aria-label="Adresse" oninput="updatePreview()">
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-              <input class="form-input" type="text" id="biz-tel" placeholder="Téléphone" oninput="updatePreview()">
-              <input class="form-input" type="email" id="biz-email" placeholder="Email" oninput="updatePreview()">
+              <input class="form-input" type="text" id="biz-tel" placeholder="Téléphone" aria-label="Téléphone" oninput="updatePreview()">
+              <input class="form-input" type="email" id="biz-email" placeholder="Email" aria-label="Email" oninput="updatePreview()">
             </div>
           </div>
 
           <div class="form-section">
             <div class="form-section-title">Informations du Fournisseur</div>
             <div class="form-group">
-              <input class="form-input" type="text" id="client-name" placeholder="Nom du fournisseur" oninput="updatePreview()">
+              <input class="form-input" type="text" id="client-name" placeholder="Nom du fournisseur" aria-label="Nom du fournisseur" oninput="updatePreview()">
             </div>
             <div class="form-group">
-              <input class="form-input" type="text" id="client-address" placeholder="Adresse du fournisseur" oninput="updatePreview()">
+              <input class="form-input" type="text" id="client-address" placeholder="Adresse du fournisseur" aria-label="Adresse du fournisseur" oninput="updatePreview()">
             </div>
             <div class="form-group">
-              <input class="form-input" type="text" id="client-tel" placeholder="Téléphone du fournisseur" oninput="updatePreview()">
+              <input class="form-input" type="text" id="client-tel" placeholder="Téléphone du fournisseur" aria-label="Téléphone du fournisseur" oninput="updatePreview()">
             </div>
           </div>
 
@@ -325,16 +343,16 @@
             <div class="form-section-title">Détails de la Commande</div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
               <div class="form-group">
-                <label class="form-label">Numéro</label>
+                <label for="inv-number" class="form-label">Numéro</label>
                 <input class="form-input" type="text" id="inv-number" value="BC-001" oninput="updatePreview()">
               </div>
               <div class="form-group">
-                <label class="form-label">Date</label>
+                <label for="inv-date" class="form-label">Date</label>
                 <input class="form-input" type="date" id="inv-date" oninput="updatePreview()">
               </div>
             </div>
             <div class="form-group">
-              <label class="form-label">Date de livraison prévue</label>
+              <label for="inv-delivery" class="form-label">Date de livraison prévue</label>
               <input class="form-input" type="date" id="inv-delivery" oninput="updatePreview()">
             </div>
           </div>
@@ -352,7 +370,7 @@
           <div class="form-section">
             <div class="form-section-title">Notes / Conditions d'achat</div>
             <div class="form-group">
-              <textarea class="form-input" id="inv-notes" rows="3" placeholder="Ex: Livraison au dépôt #2. Paiement à la réception." oninput="updatePreview()"></textarea>
+              <textarea class="form-input" id="inv-notes" aria-label="Notes" rows="3" placeholder="Ex: Livraison au dépôt #2. Paiement à la réception." oninput="updatePreview()"></textarea>
             </div>
           </div>
 
@@ -410,10 +428,11 @@
               </tbody>
             </table>
 
+            <div class="fin-doc">
             <div class="invoice-totals">
               <div class="total-row grand-total">
                 <span>TOTAL COMMANDE :</span>
-                <span id="p-total">0.00 HTG</span>
+                <span id="p-total" style="white-space: nowrap;">0.00 HTG</span>
               </div>
             </div>
 
@@ -423,6 +442,7 @@
               <div style="margin-top: 30px; text-align: center; color: #999; font-size: 0.625rem;">
                 Généré gratuitement sur jenezbiznisou.online
               </div>
+            </div>
             </div>
 
           </div>
@@ -525,6 +545,7 @@
   </footer>
 
   <script src="../../assets/js/global.js" defer></script>
+  <script src="../../assets/js/montant-lettres.js" defer></script>
   <script>
     let itemCount = 0;
 
@@ -540,7 +561,6 @@
           const logoImg = document.getElementById('p-logo');
           logoImg.src = ev.target.result;
           logoImg.style.display = 'block';
-          document.getElementById('p-biz-name').style.display = 'none';
         }
         reader.readAsDataURL(file);
       });
@@ -556,9 +576,9 @@
       div.className = 'item-row';
       div.id = `item-row-${itemCount}`;
       div.innerHTML = `
-        <input class="form-input" type="text" placeholder="Description" oninput="updatePreview()">
-        <input class="form-input" type="number" placeholder="Qté" value="1" oninput="updatePreview()">
-        <input class="form-input" type="number" placeholder="Prix" oninput="updatePreview()">
+        <input class="form-input" type="text" placeholder="Description" aria-label="Description" oninput="updatePreview()">
+        <input class="form-input" type="text" inputmode="decimal" placeholder="Qté" aria-label="Qté" value="1" oninput="updatePreview()">
+        <input class="form-input" type="text" inputmode="decimal" placeholder="Prix" aria-label="Prix" oninput="updatePreview()">
         <button class="btn-remove" onclick="removeItem(${itemCount})">×</button>
       `;
       container.appendChild(div);
@@ -586,8 +606,8 @@
 
       // Order info
       document.getElementById('p-inv-number').textContent = document.getElementById('inv-number').value || 'BC-001';
-      document.getElementById('p-inv-date').textContent = document.getElementById('inv-date').value || '--/--/----';
-      setField('p-inv-delivery', document.getElementById('inv-delivery').value, '--/--/----');
+      setField('p-inv-date', dateFr(document.getElementById('inv-date').value), '--/--/----');
+      setField('p-inv-delivery', dateFr(document.getElementById('inv-delivery').value), '--/--/----');
       document.getElementById('p-inv-notes').textContent = document.getElementById('inv-notes').value || 'Merci pour votre collaboration.';
 
       // Items & Totals
@@ -599,24 +619,26 @@
 
       rows.forEach(row => {
         const inputs = row.querySelectorAll('input');
-        const desc = inputs[0].value || 'Produit...';
-        const qte = parseFloat(inputs[1].value) || 0;
-        const price = parseFloat(inputs[2].value) || 0;
+        const desc = inputs[0].value.trim();
+        const qte = parseInput(inputs[1].value);
+        const price = parseInput(inputs[2].value);
         const lineTotal = qte * price;
         total += lineTotal;
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td></td>
-          <td style="text-align: center;">${qte}</td>
-          <td style="text-align: right;">${price.toLocaleString()}</td>
-          <td style="text-align: right;">${lineTotal.toLocaleString()}</td>
+          <td><span></span></td>
+          <td style="text-align: center;">${formatMontant(qte)}</td>
+          <td style="text-align: right;">${formatMontant(price)}</td>
+          <td style="text-align: right;">${formatMontant(lineTotal)}</td>
         `;
-        tr.firstElementChild.textContent = desc;
+        const nom = tr.querySelector('span');
+        nom.textContent = desc || 'Produit...';
+        nom.classList.toggle('vide', !desc);
         tbody.appendChild(tr);
       });
 
-      document.getElementById('p-total').textContent = total.toLocaleString() + ' HTG';
+      document.getElementById('p-total').textContent = formatMontant(total, 'HTG');
     }
 
     function printInvoice() {
@@ -625,26 +647,7 @@
     }
 
     function downloadPDF() {
-      const btn = document.getElementById('btn-download');
-      const element = document.getElementById('invoice-paper');
-      const invNum = document.getElementById('inv-number').value || 'BC-001';
-      
-      btn.disabled = true;
-      btn.textContent = 'Génération en cours...';
-
-      const opt = {
-        margin: 10,
-        filename: `bon-commande-${invNum}.pdf`,
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2 },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-      };
-
-      html2pdf().set(opt).from(element).save().then(() => {
-        btn.disabled = false;
-        btn.textContent = 'Télécharger PDF';
-        trackEvent('pdf_downloaded', { tool: 'generateur_bon_commande' });
-      });
+      printInvoice();
     }
 
     window.addEventListener('DOMContentLoaded', init);

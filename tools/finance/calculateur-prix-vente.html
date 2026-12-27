@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- ═══ SEO ═══ -->
   <title>Calculateur de Prix de Vente Gratuit | jenezbiznisou.online</title>
@@ -21,7 +21,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <!-- Styles -->
   <link rel="stylesheet" href="../../assets/css/global.css">
@@ -38,6 +38,16 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:image" content="https://jenezbiznisou.online/assets/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fòm app (telefon ak tablèt) -->
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="apple-mobile-web-app-title" content="jenezbiznisou">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/app.css" media="screen and (max-width: 1023px)">
+  <script src="/assets/js/app.js" defer></script>
 </head>
 <body>
 
@@ -95,7 +105,7 @@
           <label class="form-label" for="cout-achat">
             Coût d'Achat (HTG) <span style="color: var(--error)">*</span>
           </label>
-          <input class="form-input" type="number" id="cout-achat" placeholder="Ex: 2500" min="0" inputmode="decimal">
+          <input class="form-input" type="text" id="cout-achat" placeholder="Ex: 2500" inputmode="decimal">
           <span class="form-hint">Combien vous avez payé pour acheter une seule unité du produit.</span>
         </div>
 
@@ -103,7 +113,7 @@
           <label class="form-label" for="marge-souhaitee">
             Marge souhaitée (%) <span style="color: var(--error)">*</span>
           </label>
-          <input class="form-input" type="number" id="marge-souhaitee" placeholder="Ex: 30" min="0" max="99" inputmode="decimal">
+          <input class="form-input" type="text" id="marge-souhaitee" placeholder="Ex: 30" inputmode="decimal">
           <span class="form-hint">Pourcentage de profit que vous souhaitez réaliser sur le prix de vente.</span>
         </div>
 
@@ -111,7 +121,7 @@
           <label class="form-label" for="depans-fixes">
             Autres dépenses par unité (Emballage, livraison...)
           </label>
-          <input class="form-input" type="number" id="depans-fixes" placeholder="Ex: 200" min="0" inputmode="decimal">
+          <input class="form-input" type="text" id="depans-fixes" placeholder="Ex: 200" inputmode="decimal">
         </div>
 
         <button class="btn btn-primary btn-full" onclick="calculate()" id="btn-calculate" style="margin-top: 8px;">
@@ -249,11 +259,12 @@
       const depansInput = document.getElementById('depans-fixes');
 
       const cout = parseInput(coutInput.value);
-      const marge = parseInput(margeInput.value);
+      const marge = parseInput(margeInput.value, true);
       const depans = parseInput(depansInput.value);
 
       if (!validateInput(coutInput, 'Entrez le coût d\'achat')) return;
-      if (!validateInput(margeInput, 'Entrez le pourcentage de marge')) return;
+      if (!validateInput(margeInput, 'Entrez le pourcentage de marge', true)) return;
+      if (!validateInput(depansInput, '', true, true)) return;
 
       if (marge >= 100) {
         hideResult('result');

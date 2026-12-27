@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZE70LH5G8"></script>
@@ -31,7 +31,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <!-- Styles -->
   <link rel="stylesheet" href="../../assets/css/global.css">
@@ -231,6 +231,16 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:image" content="https://jenezbiznisou.online/assets/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fòm app (telefon ak tablèt) -->
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="apple-mobile-web-app-title" content="jenezbiznisou">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/app.css" media="screen and (max-width: 1023px)">
+  <script src="/assets/js/app.js" defer></script>
 </head>
 <body>
 
@@ -292,11 +302,11 @@
             <div class="form-section-title">Informations du Reçu</div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
               <div class="form-group">
-                <label class="form-label">Numéro du Reçu</label>
+                <label for="rec-number" class="form-label">Numéro du Reçu</label>
                 <input class="form-input" type="text" id="rec-number" value="RES-001" oninput="updatePreview()">
               </div>
               <div class="form-group">
-                <label class="form-label">Date</label>
+                <label for="rec-date" class="form-label">Date</label>
                 <input class="form-input" type="date" id="rec-date" oninput="updatePreview()">
               </div>
             </div>
@@ -305,7 +315,7 @@
           <div class="form-section">
             <div class="form-section-title">Détails du Paiement</div>
             <div class="form-group">
-              <label class="form-label">Reçu de (Client)</label>
+              <label for="client-name" class="form-label">Reçu de (Client)</label>
               <input class="form-input" type="text" id="client-name" placeholder="Nom du client" oninput="updatePreview()">
             </div>
             <div class="form-group">
@@ -318,15 +328,15 @@
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label">Montant reçu</label>
-              <input class="form-input" type="number" id="rec-amount" placeholder="Ex: 5000" oninput="updatePreview()">
+              <label for="rec-amount" class="form-label">Montant reçu</label>
+              <input class="form-input" type="text" inputmode="decimal" id="rec-amount" placeholder="Ex: 5000" oninput="updatePreview()">
             </div>
             <div class="form-group">
-              <label class="form-label">Description du Paiement</label>
+              <label for="rec-desc" class="form-label">Description du Paiement</label>
               <input class="form-input" type="text" id="rec-desc" placeholder="Ex: Paiement pour Laptop HP" oninput="updatePreview()">
             </div>
             <div class="form-group">
-              <label class="form-label">Méthode de Paiement</label>
+              <label for="rec-method" class="form-label">Méthode de Paiement</label>
               <select class="form-input" id="rec-method" onchange="updatePreview()">
                 <option value="Comptant">Comptant</option>
                 <option value="MonCash">MonCash</option>
@@ -336,7 +346,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label">Reçu Par</label>
+              <label for="rec-by" class="form-label">Reçu Par</label>
               <input class="form-input" type="text" id="rec-by" placeholder="Votre nom ou celui de l'entreprise" oninput="updatePreview()">
             </div>
           </div>
@@ -344,7 +354,7 @@
           <div class="form-section">
             <div class="form-section-title">Modèle de Document</div>
             <div class="form-group" style="margin: 0;">
-              <select class="form-input" id="tpl-select" onchange="setTemplate(this.value)">
+              <select class="form-input" id="tpl-select" aria-label="Modèle du document" onchange="setTemplate(this.value)">
                 <option value="">1 · Classique</option>
                 <option value="tpl-gold">2 · Or (Gold)</option>
                 <option value="tpl-corporate">3 · Corporate</option>
@@ -518,14 +528,14 @@
     function updatePreview() {
       // Info
       document.getElementById('p-rec-number').textContent = document.getElementById('rec-number').value || 'RES-001';
-      document.getElementById('p-rec-date').textContent = document.getElementById('rec-date').value || '--/--/----';
+      setField('p-rec-date', dateFr(document.getElementById('rec-date').value), '--/--/----');
       setField('p-client-name', document.getElementById('client-name').value, 'Le client');
       setField('p-rec-desc', document.getElementById('rec-desc').value, 'Description du paiement...');
       document.getElementById('p-rec-method').textContent = document.getElementById('rec-method').value;
       setField('p-rec-by', document.getElementById('rec-by').value, 'Personne ayant reçu');
 
       // Amount
-      const amount = parseFloat(document.getElementById('rec-amount').value) || 0;
+      const amount = parseInput(document.getElementById('rec-amount').value);
       const devise = document.getElementById('rec-devise').value;
       document.getElementById('p-rec-amount').textContent = formatMontant(amount, devise);
       const lettres = phraseMontant('', amount, devise).trim();

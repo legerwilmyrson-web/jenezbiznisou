@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZE70LH5G8"></script>
@@ -31,7 +31,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <!-- Styles -->
   <link rel="stylesheet" href="../../assets/css/global.css">
@@ -145,6 +145,16 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:image" content="https://jenezbiznisou.online/assets/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fòm app (telefon ak tablèt) -->
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="apple-mobile-web-app-title" content="jenezbiznisou">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/app.css" media="screen and (max-width: 1023px)">
+  <script src="/assets/js/app.js" defer></script>
 </head>
 <body>
 
@@ -402,33 +412,33 @@
       if (useNumbers) charSet += numChars;
       if (useSymbols) charSet += symbolChars;
       
-      let password = "";
+      // Rekòmanse jiskaske chak kalite moun nan chwazi parèt omwen yon fwa
+      const voulus = [lowerChars, useUpper && upperChars, useNumbers && numChars, useSymbols && symbolChars].filter(Boolean);
       const array = new Uint32Array(length);
-      window.crypto.getRandomValues(array);
-      
-      for (let i = 0; i < length; i++) {
-        password += charSet.charAt(array[i] % charSet.length);
-      }
+      let password;
+      do {
+        window.crypto.getRandomValues(array);
+        password = Array.from(array, n => charSet[n % charSet.length]).join('');
+      } while (!voulus.every(v => [...password].some(c => v.includes(c))));
       
       passwordOutput.textContent = password;
-      updateStrength(password, useSymbols, useUpper, useNumbers);
+      updateStrength(length * Math.log2(charSet.length));
     }
 
     /**
      * Calculate and display strength
      */
-    function updateStrength(pwd, hasSymbols, hasUpper, hasNumbers) {
-      const len = pwd.length;
+    function updateStrength(bits) {
       let score = ""; // weak, medium, strong, very-strong
       let label = "";
       
-      if (len < 10) {
+      if (bits < 55) {
         score = "weak";
         label = "Faible";
-      } else if (len >= 20 && hasSymbols && hasUpper && hasNumbers) {
+      } else if (bits >= 110) {
         score = "very-strong";
         label = "Très Fort";
-      } else if (len >= 14 && hasSymbols) {
+      } else if (bits >= 75) {
         score = "strong";
         label = "Fort";
       } else {

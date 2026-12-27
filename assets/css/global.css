@@ -246,6 +246,9 @@ h1, h2, h3 { text-wrap: balance; }
   border-bottom: 1px solid var(--border);
 }
 
+/* Pati "app" yo: assets/css/app.css montre yo sou telefon ak tablèt sèlman */
+.app-nav, .app-titre, .app-rond, .app-carte { display: none; }
+
 /* ── BREADCRUMB ── */
 .breadcrumb {
   display: flex;

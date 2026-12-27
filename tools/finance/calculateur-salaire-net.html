@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- ═══ SEO ═══ -->
   <title>Calculateur de Salaire Net Haïti | jenezbiznisou.online</title>
@@ -21,7 +21,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <!-- Styles -->
   <link rel="stylesheet" href="../../assets/css/global.css">
@@ -38,6 +38,16 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:image" content="https://jenezbiznisou.online/assets/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fòm app (telefon ak tablèt) -->
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="apple-mobile-web-app-title" content="jenezbiznisou">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/app.css" media="screen and (max-width: 1023px)">
+  <script src="/assets/js/app.js" defer></script>
 </head>
 <body>
 
@@ -95,7 +105,7 @@
           <label class="form-label" for="salaire-brut">
             Salaire Brut (HTG) <span style="color: var(--error)">*</span>
           </label>
-          <input class="form-input" type="number" id="salaire-brut" placeholder="Ex: 45000" min="0" inputmode="decimal">
+          <input class="form-input" type="text" id="salaire-brut" placeholder="Ex: 45000" inputmode="decimal">
           <span class="form-hint">Le montant qui vous est alloué avant les déductions.</span>
         </div>
 
@@ -104,13 +114,13 @@
             <label class="form-label" for="taux-ona">
               ONA (%)
             </label>
-            <input class="form-input" type="number" id="taux-ona" value="6" min="0" max="100" step="0.1">
+            <input class="form-input" type="text" id="taux-ona" value="6" inputmode="decimal">
           </div>
           <div class="form-group">
             <label class="form-label" for="taux-ofatma">
               OFATMA (%)
             </label>
-            <input class="form-input" type="number" id="taux-ofatma" value="3" min="0" max="100" step="0.1">
+            <input class="form-input" type="text" id="taux-ofatma" value="3" inputmode="decimal">
           </div>
         </div>
 
@@ -257,10 +267,12 @@
       const ofatmaRateInput = document.getElementById('taux-ofatma');
 
       const brut = parseInput(brutInput.value);
-      const onaRate = parseInput(onaRateInput.value);
-      const ofatmaRate = parseInput(ofatmaRateInput.value);
+      const onaRate = parseInput(onaRateInput.value, true);
+      const ofatmaRate = parseInput(ofatmaRateInput.value, true);
 
       if (!validateInput(brutInput, 'Entrez votre salaire brut')) return;
+      if (!validateInput(onaRateInput, '', true, true) || !validateInput(ofatmaRateInput, '', true, true)) return;
+      if (onaRate + ofatmaRate > 100) { showInputError(onaRateInput, 'Le total des taux dépasse 100 %'); return; }
 
       const onaAmount = brut * (onaRate / 100);
       const ofatmaAmount = brut * (ofatmaRate / 100);
@@ -271,7 +283,7 @@
       setResult('result-net', formatHTG(netSalary));
       setResult('result-ona', formatHTG(onaAmount));
       setResult('result-ofatma', formatHTG(ofatmaAmount));
-      setResult('result-total-deductions', `${formatHTG(totalDeductions)} (${totalPercent.toFixed(1)}%)`);
+      setResult('result-total-deductions', `${formatHTG(totalDeductions)} (${formatPercent(totalPercent, 1)})`);
 
       showResult('result');
 

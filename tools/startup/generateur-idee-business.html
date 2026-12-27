@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- ═══ SEO ═══ -->
   <title>Idées de Business en Haïti par Budget | jenezbiznisou.online</title>
@@ -21,7 +21,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <!-- Styles -->
   <link rel="stylesheet" href="../../assets/css/global.css">
@@ -102,6 +102,16 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:image" content="https://jenezbiznisou.online/assets/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fòm app (telefon ak tablèt) -->
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="apple-mobile-web-app-title" content="jenezbiznisou">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/app.css" media="screen and (max-width: 1023px)">
+  <script src="/assets/js/app.js" defer></script>
 </head>
 <body>
 
@@ -157,7 +167,7 @@
       <div class="tool-card" style="max-width: 700px; margin: 0 auto;">
         <div class="form-grid" style="display: grid; grid-template-columns: 1fr; gap: 20px;">
           <div class="form-group">
-            <label class="form-label">Budget Disponible (HTG)</label>
+            <label for="budget" class="form-label">Budget Disponible (HTG)</label>
             <select class="form-input" id="budget">
               <option value="0">Moins de 10 000 HTG</option>
               <option value="1">10 000 - 50 000 HTG</option>
@@ -167,7 +177,7 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label">Vos Compétences</label>
+            <label for="skill" class="form-label">Vos Compétences</label>
             <select class="form-input" id="skill">
               <option value="V">Vente & Commerce</option>
               <option value="T">Tech & Digital</option>
@@ -180,7 +190,7 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label">Localisation</label>
+            <label for="location" class="form-label">Localisation</label>
             <select class="form-input" id="location">
               <option value="K">Capitale (P-au-P)</option>
               <option value="P">Province</option>

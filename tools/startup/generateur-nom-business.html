@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- ═══ SEO ═══ -->
   <title>Générateur de Nom d'Entreprise Haïti | jenezbiznisou.online</title>
@@ -21,7 +21,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <!-- Styles -->
   <link rel="stylesheet" href="../../assets/css/global.css">
@@ -96,6 +96,16 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:image" content="https://jenezbiznisou.online/assets/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fòm app (telefon ak tablèt) -->
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="apple-mobile-web-app-title" content="jenezbiznisou">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/app.css" media="screen and (max-width: 1023px)">
+  <script src="/assets/js/app.js" defer></script>
 </head>
 <body>
 
@@ -150,7 +160,7 @@
 
       <div class="tool-card" style="max-width: 600px; margin: 0 auto;">
         <div class="form-group">
-          <label class="form-label">Secteur d'Activité</label>
+          <label for="sector" class="form-label">Secteur d'Activité</label>
           <select class="form-input" id="sector">
             <option value="Commerce">Commerce</option>
             <option value="Services">Services</option>
@@ -163,12 +173,12 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label">Mots-clés (2-3 mots)</label>
+          <label for="keywords" class="form-label">Mots-clés (2-3 mots)</label>
           <input class="form-input" type="text" id="keywords" placeholder="Ex: livraison rapide" onkeydown="if(event.key==='Enter') generateNames()">
         </div>
 
         <div class="form-group">
-          <label class="form-label">Style du Nom</label>
+          <label for="style" class="form-label">Style du Nom</label>
           <select class="form-input" id="style">
             <option value="Moderne">Moderne (Court & Épuré)</option>
             <option value="Classique">Classique (Pro & Confiance)</option>
@@ -312,7 +322,7 @@
       const sector = document.getElementById('sector').value;
       const style = document.getElementById('style').value;
       const keywordsRaw = document.getElementById('keywords').value.trim();
-      const mots = keywordsRaw.split(/\s+/).map(m => m.replace(/[^\p{L}\p{N}'’-]/gu, '')).filter(m => /[\p{L}\p{N}]/u.test(m));
+      const mots = keywordsRaw.split(/\s+/).map(m => m.replace(/[^\p{L}\p{N}'’-]/gu, '')).filter(m => /[\p{L}\p{N}]/u.test(m) && !/^(de|du|des|la|le|les|et|en|à|au|aux|un|une|pour|nan|yo|ak|pou)$/i.test(m));
       const keywords = mots.length ? mots : ['Business'];
       
       const container = document.getElementById('names-container');
