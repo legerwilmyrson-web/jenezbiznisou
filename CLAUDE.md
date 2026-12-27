@@ -11,7 +11,7 @@
 **Objektif:** Platfòm tools gratis pou entrepreneurs — trafik SEO → monetizasyon AdSense + funnel pou Kolonih.com
 
 ### Kisa sit la ye
-Yon koleksyon de 41 tools gratis pou entrepreneurs (Ayiti, dyaspora, Afrik, entènasyonal). Chak tool = yon paj HTML endepandan optimizé pou SEO. Modèl: iLovePDF / Small SEO Tools — men pou bizniss.
+Yon koleksyon de 42 tools gratis pou entrepreneurs (Ayiti, dyaspora, Afrik, entènasyonal). Chak tool = yon paj HTML endepandan optimizé pou SEO. Modèl: iLovePDF / Small SEO Tools — men pou bizniss.
 
 ### Objektif Prensipal
 1. Rale trafik SEO masif (Google)
@@ -118,6 +118,11 @@ Tèm klè depi desanm 2026. Tout koulè yo se varyab nan `assets/css/global.css`
 ### Fòm app (telefon ak tablèt, anba 1024 px)
 - `assets/css/app.css` (chaje ak `media`, òdinatè pa wè l) + `assets/js/app.js`: ba anba, fèy, zouti resan, enstalasyon. Chak nouvo paj dwe gen blòk « Fòm app » ki nan `<head>` la ak `viewport-fit=cover`.
 - `manifest.webmanifest` + `sw.js`: enstalab, zouti ki deja louvri mache san entènèt. Si w chanje lojik `sw.js`, monte `CACHE` (`jenez-v3`...).
+
+### Kanè kredi kliyan
+- `tools/finance/carnet-credit-client.html` + `assets/js/carnet-credit.js`: kliyan, kredi, peman, rapèl WhatsApp. Kle localStorage `jb-carnet-credit`, montan yo an santim.
+- Eksepsyon ke pwopriyetè a dakò (desanm 2026): non ak dèt kliyan yo nan localStorage. Yo pa janm ale sou sèvè ni nan Analytics.
+- Si w chanje fòma done yo, `lireCarnet()` dwe toujou li ansyen kanè ak ansyen kopi yo.
 
 ### Vitès (moun ki gen move koneksyon)
 - **Anvan chak push:** `node scripts/version.js`. Li mete `?v=` sou CSS ak JS yo; san sa, moun ka wè ansyen vèsyon an.

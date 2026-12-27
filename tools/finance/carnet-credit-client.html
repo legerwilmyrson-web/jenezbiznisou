@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- ═══ SEO ═══ -->
+  <title>Carnet de Crédit Client Gratuit | jenezbiznisou.online</title>
+  <meta name="description"
+    content="Notez qui vous doit de l'argent, combien et depuis quand. Rappel WhatsApp prêt à envoyer, sans compte et sans internet. Tout reste sur votre téléphone.">
+  <meta name="keywords" content="carnet de crédit client, cahier de dettes, suivi des dettes clients, crédit boutique haïti, rappel de paiement whatsapp">
+  <link rel="canonical" href="https://jenezbiznisou.online/tools/finance/carnet-credit-client">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Carnet de Crédit Client Gratuit">
+  <meta property="og:description" content="Notez qui vous doit de l'argent, combien et depuis quand. Rappel WhatsApp prêt à envoyer, sans compte et sans internet. Tout reste sur votre téléphone.">
+  <meta property="og:url" content="https://jenezbiznisou.online/tools/finance/carnet-credit-client">
+  <meta property="og:site_name" content="jenezbiznisou.online">
+
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../assets/css/global.css?v=ef98732f">
+
+  <style>
+    .options-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0 16px; }
+    .choix { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 16px; padding: 0; border: 0; }
+    .choix label { position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px; text-align: center; font-weight: 600; font-size: var(--text-sm); cursor: pointer; border: 1px solid var(--border); border-radius: var(--radius-md); }
+    .choix input { position: absolute; opacity: 0; }
+    .choix label:has(:checked) { background: var(--encre); border-color: var(--encre); color: #fff; }
+    .choix label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .suivi { max-width: 700px; margin: 24px auto 0; }
+    .bloc { padding: 20px; margin-bottom: 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); }
+    .bloc h2 { font-size: var(--text-base); margin: 0 0 12px; }
+    .total { background: var(--jaune); border-color: transparent; }
+    .total span { display: block; font-size: var(--text-sm); }
+    .total strong { display: block; font-size: 2rem; line-height: 1.2; overflow-wrap: anywhere; }
+    .liste { list-style: none; margin: 0; padding: 0; }
+    .liste li { border-top: 1px solid var(--border); }
+    .client { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+    .client:hover .client-nom { color: var(--accent); }
+    .client-nom, .op-quoi { min-width: 0; overflow-wrap: anywhere; }
+    .client small, .op small { display: block; color: var(--text-secondary); font-size: var(--text-sm); }
+    .client strong, .op-montant { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .client small.retard, .retard { color: var(--error); font-weight: 600; }
+    .solde-ok { color: var(--success); }
+    .op { display: grid; grid-template-columns: minmax(0, 1fr) auto 44px; gap: 10px; align-items: center; padding: 8px 0; font-size: var(--text-sm); }
+    .op button, #fiche-fermer { width: 44px; height: 44px; font-size: 1.2rem; cursor: pointer; color: var(--text-secondary); background: none; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    .op button:hover { color: var(--error); border-color: var(--error); }
+    .note { font-size: var(--text-sm); color: var(--text-secondary); margin: 12px 0 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .actions .btn { flex: 1 1 180px; white-space: normal; }
+    .fichier { position: relative; }
+    .fichier input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+    .fichier:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .alerte { border-left: 4px solid var(--or); }
+    .alerte p { margin: 0 0 12px; font-size: var(--text-sm); }
+    #fiche { width: min(560px, calc(100% - 24px)); max-height: 88dvh; margin: auto; padding: 20px; overflow: auto; overscroll-behavior: contain; color: var(--text-primary); background: var(--bg-surface); border: 0; border-radius: var(--radius-lg); }
+    #fiche::backdrop { background: rgba(17, 18, 20, .5); }
+    html:has(#fiche[open]) { overflow: hidden; }
+    .fiche-tete { display: flex; justify-content: space-between; gap: 12px; }
+    .fiche-tete h2 { margin: 0; font-size: var(--text-xl); overflow-wrap: anywhere; }
+    .fiche-solde { margin: 8px 0 16px; }
+    .fiche-solde strong { display: block; font-size: 1.75rem; line-height: 1.2; overflow-wrap: anywhere; }
+    .fiche-partie { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .fiche-partie h3 { font-size: var(--text-base); margin: 0 0 12px; }
+    #modifier summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
+    #btn-supprimer, #btn-vider { color: var(--error); }
+  </style>
+
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-8ZE70LH5G8');
+    // Analytics chaje apre paj la fin parèt: li pa dwe ralanti moun ki gen move koneksyon
+    addEventListener('load', () => setTimeout(() => { const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-8ZE70LH5G8'; document.head.append(s); }, 2500));
+  </script>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:image" content="https://jenezbiznisou.online/assets/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fòm app (telefon ak tablèt) -->
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="apple-mobile-web-app-title" content="jenezbiznisou">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/app.css?v=b98d6e53" media="screen and (max-width: 1023px)">
+  <script src="/assets/js/app.js?v=5066a7c6" defer></script>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Navigation principale">
+      <div class="container">
+        <a href="/" class="navbar-logo"><img src="/assets/images/logo.svg" alt="jenezbiznisou" width="161" height="34"></a>
+
+        <ul class="navbar-links" role="list">
+          <li><a href="/#finance">Finance</a></li>
+          <li><a href="/#documents">Documents</a></li>
+          <li><a href="/#pdf">PDF</a></li>
+          <li><a href="/#startup">Startup</a></li>
+          <li><a href="/#digital">Digital</a></li>
+          <li><a href="/#ia">IA</a></li>
+        </ul>
+
+        <button class="navbar-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" role="menu">
+      <a href="/#finance" role="menuitem">Finance</a>
+      <a href="/#documents" role="menuitem">Documents</a>
+      <a href="/#pdf" role="menuitem">PDF</a>
+      <a href="/#startup" role="menuitem">Startup</a>
+      <a href="/#digital" role="menuitem">Digital</a>
+      <a href="/#ia" role="menuitem">IA</a>
+      <a href="https://kolonih.com" target="_blank" rel="noopener" role="menuitem">Kolonih.com</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a>
+        <span aria-hidden="true">›</span>
+        <a href="/#finance">Finance</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Carnet de crédit</span>
+      </nav>
+
+      <section class="tool-hero">
+        <h1>Carnet de Crédit Client Gratuit</h1>
+        <p>
+          Notez ce que chaque client vous doit, puis envoyez-lui un rappel sur WhatsApp.
+        </p>
+      </section>
+
+      <div class="tool-card" style="max-width: 700px; margin: 0 auto;">
+        <form id="form-credit" novalidate autocomplete="off">
+          <fieldset class="choix">
+            <legend class="sr-only">Que voulez-vous noter ?</legend>
+            <label><input type="radio" name="type" value="credit" checked>Vente à crédit</label>
+            <label><input type="radio" name="type" value="paiement">Paiement reçu</label>
+          </fieldset>
+          <div class="options-row">
+            <div class="form-group">
+              <label class="form-label" for="in-client">Nom du client</label>
+              <input class="form-input" type="text" id="in-client" maxlength="60" list="noms" placeholder="Ex : Marie Joseph">
+              <datalist id="noms"></datalist>
+              <span class="form-hint" id="client-info" aria-live="polite"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="in-montant">Montant</label>
+              <input class="form-input" type="text" inputmode="decimal" id="in-montant" placeholder="Ex : 1 500">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="in-tel">WhatsApp du client (facultatif)</label>
+              <input class="form-input" type="tel" id="in-tel" maxlength="20" placeholder="Ex : 3712 3456">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="in-note">Note (facultatif)</label>
+              <input class="form-input" type="text" id="in-note" maxlength="80" placeholder="Ex : 2 sacs de riz">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="in-date">Date</label>
+              <input class="form-input" type="date" id="in-date">
+            </div>
+            <div class="form-group" id="groupe-echeance">
+              <label class="form-label" for="in-echeance">À payer le (facultatif)</label>
+              <input class="form-input" type="date" id="in-echeance">
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full" id="btn-ajouter" type="submit">Noter le crédit</button>
+        </form>
+        <p class="note">Le carnet reste sur cet appareil. Nous ne voyons ni vos clients ni leurs dettes.</p>
+      </div>
+
+      <div id="carnet" class="suivi hidden">
+        <div class="bloc total" aria-live="polite"><span>On vous doit</span><strong id="total"></strong><span id="total-info"></span></div>
+        <div class="bloc alerte hidden" id="rappel-copie">
+          <p>Votre carnet a changé et vous n'avez pas de copie récente. Si le téléphone se perd, le carnet se perd aussi.</p>
+          <button class="btn btn-secondary btn-copie" type="button">Sauver une copie</button>
+        </div>
+        <div class="bloc">
+          <h2>Vos clients</h2>
+          <div class="form-group hidden" id="zone-recherche">
+            <label class="sr-only" for="cherche">Chercher un client</label>
+            <input class="form-input" type="search" id="cherche" placeholder="Chercher un nom ou un numéro" autocomplete="off">
+          </div>
+          <ul class="liste" id="clients"></ul>
+          <p class="note hidden" id="aucun">Aucun client ne correspond.</p>
+        </div>
+      </div>
+
+      <div class="suivi">
+        <div class="bloc">
+          <h2>Copie et réglages</h2>
+          <div class="actions">
+            <button class="btn btn-secondary btn-copie" type="button">Sauver une copie</button>
+            <button class="btn btn-secondary hidden" id="btn-partager" type="button">Envoyer la copie</button>
+            <label class="btn btn-secondary fichier">Restaurer une copie<input type="file" id="in-fichier" accept=".txt,.json,text/plain,application/json"></label>
+            <button class="btn btn-secondary" id="btn-csv" type="button">Exporter pour Excel</button>
+          </div>
+          <p class="note" id="copie-info"></p>
+          <div class="form-group" style="margin-top: 16px;">
+            <label class="form-label" for="in-devise">Devise du carnet</label>
+            <select class="form-select" id="in-devise">
+              <option>HTG</option><option>USD</option><option>EUR</option><option>CAD</option><option>XOF</option><option>XAF</option>
+            </select>
+          </div>
+          <button class="btn btn-ghost" id="btn-vider" type="button">Effacer tout le carnet</button>
+        </div>
+      </div>
+
+      <dialog id="fiche" aria-labelledby="fiche-nom">
+        <div class="fiche-tete">
+          <h2 id="fiche-nom"></h2>
+          <button type="button" id="fiche-fermer" aria-label="Fermer">×</button>
+        </div>
+        <p class="fiche-solde"><strong id="fiche-solde"></strong><span id="fiche-info"></span></p>
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-paiement" type="button">Noter un paiement</button>
+          <button class="btn btn-secondary" id="btn-credit" type="button">Ajouter un crédit</button>
+        </div>
+        <div class="fiche-partie" id="zone-rappel">
+          <h3>Rappel WhatsApp</h3>
+          <div class="options-row">
+            <div class="form-group">
+              <label class="form-label" for="in-boutique">Votre nom ou votre boutique</label>
+              <input class="form-input" type="text" id="in-boutique" maxlength="60" placeholder="Ex : Boutique Rose">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="in-langue">Langue du message</label>
+              <select class="form-select" id="in-langue"><option value="fr">Français</option><option value="ht">Créole haïtien</option></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="in-message">Message</label>
+            <textarea class="form-textarea" id="in-message" rows="4"></textarea>
+          </div>
+          <button class="btn btn-full" id="btn-whatsapp" type="button" style="background: #0B7A3F; color: #fff;">Ouvrir WhatsApp</button>
+          <p class="note">Rien ne part tout seul : vous relisez et vous envoyez depuis WhatsApp.</p>
+        </div>
+        <div class="fiche-partie">
+          <h3>Historique</h3>
+          <ul class="liste" id="historique"></ul>
+          <button class="btn btn-secondary btn-full" id="btn-releve" type="button" style="margin-top: 12px;">Copier le relevé</button>
+        </div>
+        <details class="fiche-partie" id="modifier">
+          <summary>Modifier ou supprimer ce client</summary>
+          <form id="form-client" novalidate autocomplete="off">
+            <div class="form-group">
+              <label class="form-label" for="ed-nom">Nom</label>
+              <input class="form-input" type="text" id="ed-nom" maxlength="60">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ed-tel">WhatsApp</label>
+              <input class="form-input" type="tel" id="ed-tel" maxlength="20">
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="submit">Enregistrer</button>
+              <button class="btn btn-secondary" id="btn-supprimer" type="button">Supprimer le client</button>
+            </div>
+          </form>
+        </details>
+      </dialog>
+
+      <div class="cta-kolonih" style="margin-top: 60px;">
+        <div class="cta-kolonih-text">
+          <p>Vous vendez un ebook, une formation ou un modèle ?</p>
+          <strong>Ouvrez une boutique sur Kolonih.com</strong>
+        </div>
+        <a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-primary">Voir Kolonih.com</a>
+      </div>
+
+      <!-- ── CTA WHATSAPP ── -->
+      <div class="cta-kolonih cta-ajantika">
+        <div class="cta-kolonih-text">
+          <p>Des messages sur WhatsApp, des commentaires sur Instagram ?</p>
+          <strong>Ajantika y répond à votre place</strong>
+        </div>
+        <a href="https://ajantika.app/?utm_source=jenezbiznisou" target="_blank" rel="noopener" class="btn btn-primary">Essai de 7 jours</a>
+      </div>
+
+      <div class="cta-whatsapp">
+        
+        <p style="margin:0; color: var(--text-secondary); font-size: var(--text-sm);">
+          Recevez <strong style="color: var(--text-primary);">1 conseil business gratuit par semaine</strong> sur WhatsApp
+        </p>
+        <a
+          href="https://wa.me/50932049515?text=Bonjour%2C+je+veux+recevoir+les+conseils+business+gratuits"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-sm"
+          style="background: #0B7A3F; color: #fff;"
+          onclick="trackEvent('whatsapp_click', {page: location.pathname})"
+        >
+          Rejoindre
+        </a>
+      </div>
+
+      <section class="seo-content">
+        <h2>Comment tenir un carnet de crédit client ?</h2>
+        <ul>
+          <li>À chaque vente à crédit, notez le nom, le montant et la date promise pour le paiement.</li>
+          <li>Quand le client paie, choisissez « Paiement reçu ». Un versement partiel est accepté : le solde se recalcule.</li>
+          <li>Touchez le nom d'un client pour voir son historique ou préparer un rappel.</li>
+        </ul>
+        <p>Les clients en retard passent en premier dans la liste. Un paiement couvre d'abord le crédit le plus ancien, comme dans un cahier papier.</p>
+
+        <h2>Exemple</h2>
+        <p>Marie prend 2 500 gourdes de marchandises le lundi et promet de payer vendredi. Mercredi, elle verse 1 000 gourdes. Le carnet affiche 1 500 gourdes à payer pour vendredi. Le samedi, si rien n'est venu, son nom remonte en haut de la liste avec la mention « En retard ».</p>
+
+        <h2>Où est gardé mon carnet ?</h2>
+        <p>Sur votre appareil, dans le navigateur où vous l'avez rempli. Aucun nom, numéro ou montant n'est envoyé sur nos serveurs. Il y a trois conséquences :</p>
+        <ul>
+          <li>Le carnet de votre téléphone n'apparaît pas sur votre ordinateur, sauf si vous y restaurez une copie.</li>
+          <li>Il disparaît si vous effacez les données du navigateur. Sur iPhone, Safari peut aussi l'effacer après sept jours sans visite. Ajoutez le site à l'écran d'accueil et ouvrez toujours le carnet de là.</li>
+          <li>Une personne qui utilise votre téléphone peut le lire. Gardez un code de verrouillage.</li>
+        </ul>
+        <p>Sauvez une copie chaque semaine et gardez-la ailleurs, par exemple dans vos messages WhatsApp ou votre email. Ce fichier contient les noms et les dettes de vos clients : ne l'envoyez qu'à vous-même.</p>
+
+        <h2>Comment réclamer sans perdre le client ?</h2>
+        <p>Fixez la date de paiement au moment de la vente, pas après. Envoyez le rappel en message privé, jamais dans un groupe ni en statut. Donnez le montant exact et laissez au client la possibilité de payer en plusieurs fois.</p>
+      </section>
+
+      <section class="related-tools">
+        <h3>Autres outils</h3>
+        <div class="related-tools-grid">
+          <a href="../documents/generateur-recu" class="tool-card">
+            <span class="tool-card-title">Reçu</span>
+            <span class="tool-card-desc">Une preuve de paiement à remettre au client.</span>
+          </a>
+          <a href="tracker-depenses" class="tool-card">
+            <span class="tool-card-title">Suivi des dépenses</span>
+            <span class="tool-card-desc">Ce qui sort de la caisse, par catégorie.</span>
+          </a>
+          <a href="../digital/generateur-lien-whatsapp" class="tool-card">
+            <span class="tool-card-title">Lien WhatsApp</span>
+            <span class="tool-card-desc">Un lien qui ouvre la conversation avec vous.</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <strong>jenezbiznisou.online</strong> — Outils gratuits pour entrepreneurs<br>
+          <span>© 2026 Créé par <a href="https://redprintsolution.com" target="_blank" rel="noopener">REDPRINT SOLUTION</a> | Haïti</span>
+        </div>
+        <nav class="footer-links" aria-label="Liens footer">
+          <a href="https://kolonih.com" target="_blank" rel="noopener">Kolonih.com</a>
+          <a href="/">Tous les outils</a>
+          <a href="/#finance">Finance</a>
+          <a href="/politique-confidentialite">Confidentialité</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/global.js?v=10be66d3" defer></script>
+  <script src="../../assets/js/montant-lettres.js?v=4d0cf187" defer></script>
+  <script src="../../assets/js/qr-tools.js?v=037f644d" defer></script>
+  <script src="../../assets/js/carnet-credit.js?v=cc83e014" defer></script>
+</body>
+</html>
