@@ -2,128 +2,170 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jenezbiznisou.online/</loc>
-    <lastmod>2025-05-07</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/finance/calculateur-benefice.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/finance/calculateur-benefice</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/finance/calculateur-prix-vente.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/finance/calculateur-marge</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/finance/calculateur-marge.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/finance/calculateur-prix-vente</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/finance/calculateur-seuil-rentabilite.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/finance/calculateur-salaire-net</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/finance/calculateur-salaire-net.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/finance/calculateur-seuil-rentabilite</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/finance/calculateur-tva.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/finance/calculateur-tva</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/finance/convertisseur-devises.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/finance/convertisseur-devises</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/documents/generateur-facture.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/documents/generateur-bon-commande</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/documents/generateur-devis.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/documents/generateur-business-plan</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/documents/generateur-recu.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/documents/generateur-carte-visite</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/documents/generateur-bon-commande.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/documents/generateur-devis</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/documents/generateur-business-plan.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/documents/generateur-facture</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/startup/generateur-nom-business.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/documents/generateur-recu</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/startup/generateur-slogan.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/startup/calculateur-budget-pub</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/startup/generateur-bio-instagram.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/startup/generateur-bio-instagram</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/startup/generateur-idee-business.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/startup/generateur-caption-reseaux-sociaux</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/digital/generateur-qr-code.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/startup/generateur-faq</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/digital/generateur-mot-de-passe.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/startup/generateur-idee-business</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/digital/generateur-email-alias.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/startup/generateur-nom-business</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jenezbiznisou.online/tools/digital/generateur-lien-whatsapp.html</loc>
-    <lastmod>2025-05-07</lastmod>
+    <loc>https://jenezbiznisou.online/tools/startup/generateur-slogan</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jenezbiznisou.online/tools/digital/compteur-de-caracteres</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jenezbiznisou.online/tools/digital/generateur-email-alias</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jenezbiznisou.online/tools/digital/generateur-lien-whatsapp</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jenezbiznisou.online/tools/digital/generateur-linktree</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jenezbiznisou.online/tools/digital/generateur-mot-de-passe</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jenezbiznisou.online/tools/digital/generateur-qr-code</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jenezbiznisou.online/politique-confidentialite</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>
