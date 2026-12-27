@@ -64,7 +64,7 @@
     }
 
     .btn-copy {
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       color: var(--text-secondary);
       padding: 8px 16px;
@@ -76,7 +76,7 @@
 
     .btn-copy:hover {
       background: var(--accent);
-      color: #000;
+      color: #fff;
       border-color: var(--accent);
     }
 
@@ -187,7 +187,7 @@
         </ul>
 
         <h2>Comment utiliser les réponses proposées ?</h2>
-        <p>Ce sont des modèles. Vérifiez chaque phrase et remplacez les délais, les prix et les conditions de retour par ceux que vous appliquez vraiment. Un client peut vous rappeler ce que vous avez écrit : ne promettez pas une livraison en 24 heures si vous en faites deux par semaine.</p>
+        <p>Ce sont des modèles. Remplacez ce qui est entre crochets : les délais, les prix et les conditions que vous appliquez vraiment. Un client peut vous rappeler ce que vous avez écrit : ne promettez pas une livraison en 24 heures si vous en faites deux par semaine.</p>
         <p>Répondez dès le premier mot. « Oui, à Delmas et Pétion-Ville, 250 HTG » est plus utile que trois lignes d'introduction.</p>
 
         <h2>Où la publier ?</h2>
@@ -239,86 +239,65 @@
 
   <script src="../../assets/js/global.js" defer></script>
   <script>
+    // Sa ki ant [ ] yo, se antrepriz la ki pou ranpli yo: nou pa envante delè, pri ni kondisyon.
     const FAQ_DATA = {
       Commerce: [
-        { q: "Quels sont vos modes de paiement ?", a: "Nous acceptons MonCash, les virements bancaires (SOGEBANK/UNIBANK) et le paiement à la livraison dans certaines zones." },
-        { q: "Faites-vous la livraison en province ?", a: "Oui, nous livrons dans toutes les grandes villes d'Haïti via des services de transport partenaires. Les frais dépendent de votre localisation." },
-        { q: "Quels sont vos délais de livraison ?", a: "Pour Port-au-Prince, la livraison se fait généralement sous 24h à 48h. Pour la province, prévoyez 3 à 5 jours ouvrables." },
-        { q: "Puis-je retourner un produit s'il ne me convient pas ?", a: "Oui, vous avez 48h pour signaler un défaut de fabrication. Le produit doit être retourné dans son emballage d'origine." }
+        ["Comment puis-je payer ?", "Par [MonCash, NatCash, virement ou comptant]. Le paiement se fait [à la commande ou à la livraison]."],
+        ["Livrez-vous dans ma zone ?", "Nous livrons à [zones]. Les frais sont de [montant] HTG."],
+        ["Combien de temps faut-il pour recevoir ma commande ?", "[Nombre] jours après la confirmation. Nous vous écrivons si la date change."],
+        ["Puis-je échanger un article ?", "Oui, pendant [nombre] jours, si l'article n'a pas été porté et avec le reçu. Les frais de retour sont payés par [vous ou nous]."],
+        ["Où est la boutique ?", "[Adresse et point de repère]. Nous sommes ouverts [jours et heures]."]
       ],
       Services: [
-        { q: "Comment se déroule la collaboration ?", a: "Nous commençons par un appel de diagnostic gratuit pour comprendre vos besoins, suivi d'un devis détaillé et d'un contrat de service." },
-        { q: "Quels sont vos tarifs ?", a: "Nos tarifs sont personnalisés en fonction de la complexité de votre projet. Contactez-nous pour recevoir une offre sur mesure." },
-        { q: "Travaillez-vous à distance ?", a: "Oui, la majorité de nos services peuvent être réalisés à distance via Zoom, WhatsApp et email." },
-        { q: "Fournissez-vous une facture légale ?", a: "Absolument. Pour chaque prestation, nous remettons une facture professionnelle détaillée." }
-      ],
-      Food: [
-        { q: "Livrez-vous les repas chauds ?", a: "Oui, notre service de livraison utilise des sacs isothermes pour garantir que votre repas arrive à la température idéale." },
-        { q: "Proposez-vous un service de traiteur pour événements ?", a: "Oui, nous avons des menus spéciaux pour mariages, baptêmes et réunions d'entreprise. Contactez-nous 7 jours à l'avance." },
-        { q: "Quelles sont vos heures d'ouverture ?", a: "Nous sommes ouverts du lundi au samedi, de 10h00 à 20h00, et le dimanche de 11h00 à 17h00." },
-        { q: "Puis-je commander via WhatsApp ?", a: "Oui, c'est le moyen le plus rapide ! Envoyez-nous simplement votre choix et votre adresse de livraison." }
+        ["Combien coûte le service ?", "À partir de [montant] HTG. Le prix final dépend de [ce qui change le prix] et figure sur un devis."],
+        ["Comment se passe le travail ?", "Vous expliquez le besoin, nous envoyons un devis, puis nous commençons après [accord écrit ou acompte]."],
+        ["Faut-il payer un acompte ?", "Oui, [pourcentage] à la commande et le reste [à la livraison]."],
+        ["Travaillez-vous à distance ?", "[Oui ou non]. Nous échangeons par [WhatsApp, appel ou courriel]."],
+        ["Donnez-vous une facture ?", "Oui, une facture est remise pour chaque paiement."]
       ],
       Tech: [
-        { q: "Offrez-vous un support technique après la vente ?", a: "Oui, tous nos services incluent une période de maintenance gratuite de 30 jours pour répondre à vos questions techniques." },
-        { q: "Quels langages de programmation utilisez-vous ?", a: "Nous travaillons principalement avec JavaScript (React, Node.js), Python et PHP selon les besoins de votre projet." },
-        { q: "Combien de temps faut-il pour créer un site web ?", a: "Un site vitrine simple prend environ 1 à 2 semaines, tandis qu'une boutique en ligne demande 3 à 4 semaines." },
-        { q: "Mes données sont-elles sécurisées ?", a: "La sécurité est notre priorité. Nous utilisons les protocoles SSL et les meilleures pratiques de chiffrement pour protéger vos informations." }
+        ["Combien de temps faut-il ?", "Environ [nombre] semaines après réception de vos textes et de vos photos."],
+        ["Que dois-je fournir ?", "Votre logo, vos textes, vos photos et la liste de vos produits ou services."],
+        ["Qui est propriétaire du site et du domaine ?", "[Le client]. Les accès sont remis à la fin du projet."],
+        ["Que se passe-t-il après la livraison ?", "Les corrections sont comprises pendant [nombre] jours. Ensuite, l'entretien coûte [montant] par mois."],
+        ["Combien faut-il payer chaque année ?", "[Montant] pour le domaine et l'hébergement."]
       ],
-      Beauté: [
-        { q: "Faut-il prendre rendez-vous ?", a: "Oui, pour vous garantir un service de qualité sans attente, nous recommandons de réserver au moins 24h à l'avance." },
-        { q: "Quelles marques de produits utilisez-vous ?", a: "Nous utilisons uniquement des produits certifiés professionnels, respectueux de votre peau et de vos cheveux." },
-        { q: "Proposez-vous des cartes cadeaux ?", a: "Oui ! C'est le cadeau idéal. Nos cartes cadeaux sont valables 3 mois sur tous nos services." },
-        { q: "Avez-vous des promotions pour les nouveaux clients ?", a: "Oui, bénéficiez de -10% sur votre première prestation en vous inscrivant à notre liste WhatsApp." }
+      'Beauté': [
+        ["Faut-il prendre rendez-vous ?", "Oui, au moins [nombre] heures avant, par [WhatsApp ou téléphone]."],
+        ["Combien de temps dure le service ?", "[Durée] selon la longueur des cheveux ou le modèle choisi."],
+        ["Que se passe-t-il si je suis en retard ?", "Après [nombre] minutes, le rendez-vous peut être déplacé."],
+        ["Quels produits utilisez-vous ?", "[Marques]. Dites-nous si vous avez une allergie."],
+        ["Allez-vous à domicile ?", "[Oui ou non]. Le déplacement coûte [montant] HTG à [zones]."]
+      ],
+      Food: [
+        ["Comment commander ?", "Par [WhatsApp ou téléphone] avant [heure] pour une livraison le jour même."],
+        ["Livrez-vous ?", "Oui, à [zones], pour [montant] HTG."],
+        ["Quel est le menu du jour ?", "Il est publié chaque jour à [heure] sur [réseau]."],
+        ["Acceptez-vous les grandes commandes ?", "Oui, avec [nombre] jours d'avance et un acompte de [pourcentage]."],
+        ["Je suis allergique, que faire ?", "Dites-le avant de commander. Nos plats peuvent contenir [arachide, poisson, lait ou œuf]."]
+      ],
+      Construction: [
+        ["Le devis est-il gratuit ?", "[Oui ou non]. Une visite du chantier est nécessaire avant de donner un prix."],
+        ["Les matériaux sont-ils compris ?", "Le devis sépare les matériaux et la main-d'œuvre. Vous pouvez acheter les matériaux vous-même."],
+        ["Comment se font les paiements ?", "En [nombre] versements, liés à l'avancement des travaux."],
+        ["Combien de temps durent les travaux ?", "[Durée], sauf en cas de pluie ou de retard de livraison. Nous vous prévenons si la date change."],
+        ["Donnez-vous une garantie ?", "[Durée et ce qui est couvert], écrite dans le contrat."]
       ]
     };
 
     function generateFAQ() {
       const sector = document.getElementById('sector').value;
-      const container = document.getElementById('faq-container');
-      container.innerHTML = '';
+      document.getElementById('faq-container').innerHTML = FAQ_DATA[sector].map(([q, r]) => `
+        <div class="faq-card">
+          <div class="faq-question">${q}</div>
+          <div class="faq-answer">${r}</div>
+          <button class="btn-copy" onclick="copyText(this)" data-copy="${q}\n${r}">Copier</button>
+        </div>`).join('');
 
-      const items = FAQ_DATA[sector] || FAQ_DATA['Commerce'];
-
-      items.forEach((item, index) => {
-        const card = document.createElement('div');
-        card.className = 'faq-card';
-        card.innerHTML = `
-          <div class="faq-question">
-            <span>❓</span> ${item.q}
-          </div>
-          <div class="faq-answer">
-            ${item.a}
-          </div>
-          <button class="btn-copy" onclick="copyFAQ(this)">Kopye Q&A</button>
-        `;
-        container.appendChild(card);
-      });
-
-      document.getElementById('results-area').classList.remove('hidden');
-      document.getElementById('results-area').scrollIntoView({ behavior: 'smooth' });
-
-      if (window.trackEvent) {
-        trackEvent('tool_used', { tool_name: 'generateur_faq', sector });
-      }
-    }
-
-    function copyFAQ(btn) {
-      const card = btn.closest('.faq-card');
-      const q = card.querySelector('.faq-question').innerText.replace('❓ ', '');
-      const a = card.querySelector('.faq-answer').innerText;
-      const text = `Question: ${q}\nRéponse: ${a}`;
-
-      navigator.clipboard.writeText(text).then(() => {
-        const oldText = btn.innerText;
-        btn.innerText = "Kopye !";
-        btn.style.background = "#25D366";
-        btn.style.color = "#fff";
-        setTimeout(() => {
-          btn.innerText = oldText;
-          btn.style.background = "";
-          btn.style.color = "";
-        }, 2000);
-      });
+      const zone = document.getElementById('results-area');
+      zone.classList.remove('hidden');
+      zone.scrollIntoView({ behavior: 'smooth' });
+      trackEvent('tool_used', { tool_name: 'generateur_faq' });
     }
   </script>
 </body>

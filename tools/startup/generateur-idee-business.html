@@ -7,14 +7,14 @@
   <!-- ═══ SEO ═══ -->
   <title>Idées de Business en Haïti par Budget | jenezbiznisou.online</title>
   <meta name="description"
-    content="Trouvez des idées de business en Haïti selon votre budget et vos compétences, puis testez votre projet avant d&#x27;investir. Coût de départ indiqué pour chaque idée.">
+    content="Trouvez des idées de business en Haïti selon votre budget et vos compétences, puis testez votre projet avant d&#x27;investir. 60 idées avec une tranche de budget.">
   <meta name="keywords" content="idée business haïti, comment lancer business haïti, idée business peu d'argent haïti, jenezbiznisou.online, entreprendre en haïti">
   <link rel="canonical" href="https://jenezbiznisou.online/tools/startup/generateur-idee-business">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Idées de Business en Haïti par Budget">
-  <meta property="og:description" content="Trouvez des idées de business en Haïti selon votre budget et vos compétences, puis testez votre projet avant d&#x27;investir. Coût de départ indiqué pour chaque idée.">
+  <meta property="og:description" content="Trouvez des idées de business en Haïti selon votre budget et vos compétences, puis testez votre projet avant d&#x27;investir. 60 idées avec une tranche de budget.">
   <meta property="og:url" content="https://jenezbiznisou.online/tools/startup/generateur-idee-business">
   <meta property="og:site_name" content="jenezbiznisou.online">
 
@@ -45,7 +45,6 @@
 
     .idea-card:hover {
       border-color: var(--accent);
-      transform: translateY(-4px);
     }
 
     .idea-header {
@@ -67,12 +66,12 @@
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 20px;
-      background: rgba(255, 255, 255, 0.1);
+      background: var(--bg-elevated);
     }
 
-    .diff-fasil { color: #25D366; border: 1px solid #25D366; }
-    .diff-mwayen { color: #FFD700; border: 1px solid #FFD700; }
-    .diff-difisil { color: #FF4444; border: 1px solid #FF4444; }
+    .diff-fasil { color: var(--success); border: 1px solid var(--success); }
+    .diff-mwayen { color: var(--or-texte); border: 1px solid var(--or-texte); }
+    .diff-difisil { color: var(--error); border: 1px solid var(--error); }
 
     .idea-desc {
       font-size: 0.9375rem;
@@ -81,29 +80,10 @@
       margin-bottom: 24px;
     }
 
-    .idea-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      padding: 16px;
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 8px;
-      margin-bottom: 24px;
-    }
-
-    .stat-item label {
-      display: block;
-      font-size: 0.6875rem;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
-    }
-
-    .stat-item span {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
+    .idea-points { margin: 0; display: grid; gap: 12px; }
+    .idea-points dt { font-size: 0.8125rem; font-weight: 600; color: var(--text-primary); }
+    .idea-points dd { font-size: 0.9375rem; color: var(--text-secondary); }
+    .idea-card .btn { margin-top: 20px; }
 
     .hidden {
       display: none;
@@ -175,33 +155,33 @@
           <div class="form-group">
             <label class="form-label">Budget Disponible (HTG)</label>
             <select class="form-input" id="budget">
-              <option value="mwens 10k">Moins de 10 000 HTG</option>
-              <option value="10k-50k">10 000 - 50 000 HTG</option>
-              <option value="50k-200k">50 000 - 200 000 HTG</option>
-              <option value="200k+">Plus de 200 000 HTG</option>
+              <option value="0">Moins de 10 000 HTG</option>
+              <option value="1">10 000 - 50 000 HTG</option>
+              <option value="2">50 000 - 200 000 HTG</option>
+              <option value="3">Plus de 200 000 HTG</option>
             </select>
           </div>
 
           <div class="form-group">
             <label class="form-label">Vos Compétences</label>
             <select class="form-input" id="skill">
-              <option value="Vann & Komès">Vente & Commerce</option>
-              <option value="Tech & Digital">Tech & Digital</option>
-              <option value="Kuizin & Manje">Cuisine & Gastronomie</option>
-              <option value="Bote & Mode">Beauté & Mode</option>
-              <option value="Edikasyon & Fòmasyon">Éducation & Formation</option>
-              <option value="Konstriksyon & Reparasyon">Construction & Réparation</option>
-              <option value="Lòt">Autre</option>
+              <option value="V">Vente & Commerce</option>
+              <option value="T">Tech & Digital</option>
+              <option value="C">Cuisine & Gastronomie</option>
+              <option value="B">Beauté & Mode</option>
+              <option value="E">Éducation & Formation</option>
+              <option value="R">Construction & Réparation</option>
+              <option value="L">Autre</option>
             </select>
           </div>
 
           <div class="form-group">
             <label class="form-label">Localisation</label>
             <select class="form-input" id="location">
-              <option value="Kapital">Capitale (P-au-P)</option>
-              <option value="Pwovens">Province</option>
-              <option value="Dyaspora">Diaspora</option>
-              <option value="Anliy sèlman">En ligne seulement</option>
+              <option value="K">Capitale (P-au-P)</option>
+              <option value="P">Province</option>
+              <option value="D">Diaspora</option>
+              <option value="W">En ligne seulement</option>
             </select>
           </div>
         </div>
@@ -241,7 +221,7 @@
           target="_blank"
           rel="noopener"
           class="btn btn-sm"
-          style="background: #25D366; color: #fff; min-width: auto;"
+          style="background: #0B7A3F; color: #fff; min-width: auto;"
           onclick="trackEvent('whatsapp_click', {page: location.pathname})"
         >
           Rejwenn
@@ -250,7 +230,7 @@
 
       <section class="seo-content">
         <h2>Comment lire les résultats ?</h2>
-        <p>Chaque idée affiche un coût de départ, un revenu possible et un niveau de difficulté. Ces montants sont des ordres de grandeur, et non des promesses. Le vrai résultat dépend de votre zone, de vos prix et du temps que vous y passez. Refaites le calcul avec les prix de vos fournisseurs.</p>
+        <p>La liste contient 60 idées. Chaque fiche donne une tranche de budget, ce qu'il faut acheter d'abord et un point à vérifier. La tranche est notre estimation pour un petit départ : refaites le calcul avec les prix de vos fournisseurs. Nous n'affichons pas de revenu mensuel, car il dépend de votre zone, de vos prix et du temps que vous y passez.</p>
 
         <h2>Comment tester une idée avant d'investir ?</h2>
         <ul>
@@ -310,163 +290,47 @@
   </footer>
 
   <script src="../../assets/js/global.js" defer></script>
+  <script src="../../assets/js/idees-business.js"></script>
   <script>
-    const IDEAS = [
-      {
-        nom: "Boutique WhatsApp",
-        desc: "Vendez des produits (vêtements, accessoires, tech) via le catalogue WhatsApp sans avoir besoin de site web ou de local physique.",
-        budget: ["mwens 10k", "10k-50k"],
-        skill: ["Vann & Komès", "Lòt"],
-        invest: "5 000 HTG+",
-        revni: "15 000 - 40 000 HTG/mois",
-        diff: "Facile"
-      },
-      {
-        nom: "Service de Livraison Local",
-        desc: "Effectuez des livraisons de repas ou de documents pour les petites entreprises de votre zone avec une moto ou un vélo.",
-        budget: ["mwens 10k", "10k-50k"],
-        skill: ["Lòt", "Services"],
-        invest: "2 000 HTG+",
-        revni: "20 000 - 50 000 HTG/mois",
-        diff: "Facile"
-      },
-      {
-        nom: "Agence Marketing Digital",
-        desc: "Gérez les pages Facebook et Instagram pour les petites entreprises qui n'ont pas le temps de le faire.",
-        budget: ["mwens 10k", "10k-50k"],
-        skill: ["Tech & Digital"],
-        invest: "0 HTG (Laptop seulement)",
-        revni: "30 000 - 100 000 HTG/mois",
-        diff: "Moyen"
-      },
-      {
-        nom: "Cours en ligne sur Kolonih",
-        desc: "Vendez vos connaissances (langues, couture, cuisine) sous forme de vidéos ou de PDF sur la plateforme Kolonih.",
-        budget: ["mwens 10k", "10k-50k"],
-        skill: ["Edikasyon & Fòmasyon", "Tech & Digital"],
-        invest: "1 500 HTG",
-        revni: "10 000 - 60 000 HTG/mois",
-        diff: "Moyen"
-      },
-      {
-        nom: "Atelier de Réparation Téléphone",
-        desc: "Réparez des écrans et changez des batteries de téléphones. Vous pouvez commencer chez vous avant de trouver un local.",
-        budget: ["10k-50k"],
-        skill: ["Konstriksyon & Reparasyon", "Tech & Digital"],
-        invest: "15 000 HTG",
-        revni: "25 000 - 70 000 HTG/mois",
-        diff: "Moyen"
-      },
-      {
-        nom: "Service Traiteur à domicile",
-        desc: "Préparez des paniers repas pour les employés de bureau et faites-les livrer chaque jour.",
-        budget: ["10k-50k", "50k-200k"],
-        skill: ["Kuizin & Manje"],
-        invest: "10 000 HTG",
-        revni: "30 000 - 90 000 HTG/mois",
-        diff: "Moyen"
-      },
-      {
-        nom: "Salon de Beauté à Domicile",
-        desc: "Allez chez les gens pour faire les ongles, les cheveux ou le maquillage. Pas de frais de local.",
-        budget: ["mwens 10k", "10k-50k"],
-        skill: ["Bote & Mode"],
-        invest: "7 500 HTG",
-        revni: "20 000 - 60 000 HTG/mois",
-        diff: "Facile"
-      },
-      {
-        nom: "Importation de petits produits",
-        desc: "Achetez de petits gadgets ou du maquillage sur des sites internationaux et revendez-les sur le marché local.",
-        budget: ["50k-200k"],
-        skill: ["Vann & Komès"],
-        invest: "60 000 HTG",
-        revni: "40 000 - 150 000 HTG/mois",
-        diff: "Difficile"
-      },
-      {
-        nom: "Agriculture Hors-Sol (Piment/Tomate)",
-        desc: "Plantez des légumes dans des pots ou des sacs dans votre cour pour les revendre au marché ou au supermarché.",
-        budget: ["10k-50k", "50k-200k"],
-        skill: ["Lòt"],
-        invest: "20 000 HTG",
-        revni: "15 000 - 50 000 HTG/mois",
-        diff: "Moyen"
-      },
-      {
-        nom: "Centre de Formation Professionnelle",
-        desc: "Lancez une petite école pour apprendre aux gens des métiers rapides (informatique, anglais, cuisine).",
-        budget: ["50k-200k", "200k+"],
-        skill: ["Edikasyon & Fòmasyon"],
-        invest: "100 000 HTG",
-        revni: "50 000 - 200 000 HTG/mois",
-        diff: "Difficile"
-      },
-      {
-        nom: "Boutique de Produits Locaux",
-        desc: "Rassemblez toutes les belles choses faites en Haïti (café, sirop, confiture) pour les vendre professionnellement.",
-        budget: ["50k-200k", "200k+"],
-        skill: ["Vann & Komès", "Bote & Mode"],
-        invest: "150 000 HTG",
-        revni: "60 000 - 180 000 HTG/mois",
-        diff: "Moyen"
-      }
-    ];
+    const TRANCHES = ['Moins de 10 000 HTG', '10 000 à 50 000 HTG', '50 000 à 200 000 HTG', 'Plus de 200 000 HTG'];
+    const NIVEAUX = { 1: ['Facile', 'diff-fasil'], 2: ['Moyen', 'diff-mwayen'], 3: ['Difficile', 'diff-difisil'] };
+    let dernierChoix = '';
+    let file = [];
+
+    // Pi pwòch la an premye: menm konpetans, epi bidjè ki pi pre a. Kote a toujou respekte.
+    function classer(budget, skill, lieu) {
+      const possibles = shuffle(IDEES.filter(i => i.b <= budget && i.l.includes(lieu)));
+      const score = i => (i.s.includes(skill) ? 0 : i.s.includes('L') ? 10 : 20) + (budget - i.b);
+      return possibles.sort((x, y) => score(x) - score(y));
+    }
 
     function generateIdeas() {
-      const budget = document.getElementById('budget').value;
+      const budget = Number(document.getElementById('budget').value);
       const skill = document.getElementById('skill').value;
-      
-      const container = document.getElementById('ideas-container');
-      container.innerHTML = '';
+      const lieu = document.getElementById('location').value;
+      const choix = [budget, skill, lieu].join();
+      if (choix !== dernierChoix || !file.length) file = classer(budget, skill, lieu);
+      dernierChoix = choix;
 
-      // Filter ideas
-      let filtered = IDEAS.filter(item => 
-        item.budget.includes(budget) && (item.skill.includes(skill) || item.skill.includes("Lòt"))
-      );
-
-      // If not enough ideas, fill with others from same budget
-      if (filtered.length < 5) {
-        const others = IDEAS.filter(item => item.budget.includes(budget) && !filtered.includes(item));
-        filtered = filtered.concat(others);
-      }
-
-      // Shuffle and take 5
-      const shuffled = filtered.sort(() => 0.5 - Math.random());
-      const selected = shuffled.slice(0, 5);
-
-      selected.forEach(idea => {
-        const diffClass = idea.diff === 'Facile' ? 'diff-fasil' : (idea.diff === 'Moyen' ? 'diff-mwayen' : 'diff-difisil');
-        
-        const card = document.createElement('div');
-        card.className = 'idea-card';
-        card.innerHTML = `
+      document.getElementById('ideas-container').innerHTML = file.splice(0, 5).map(i => `
+        <div class="idea-card">
           <div class="idea-header">
-            <h3 class="idea-title">${idea.nom}</h3>
-            <span class="idea-difficulty ${diffClass}">${idea.diff}</span>
+            <h3 class="idea-title">${i.n}</h3>
+            <span class="idea-difficulty ${NIVEAUX[i.f][1]}">${NIVEAUX[i.f][0]}</span>
           </div>
-          <p class="idea-desc">${idea.desc}</p>
-          <div class="idea-stats">
-            <div class="stat-item">
-              <label>Investissement</label>
-              <span>${idea.invest}</span>
-            </div>
-            <div class="stat-item">
-              <label>Revenu Potentiel</label>
-              <span>${idea.revni}</span>
-            </div>
-          </div>
-          <a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-primary btn-full">
-            Voir sur Kolonih
-          </a>
-        `;
-        container.appendChild(card);
-      });
+          <p class="idea-desc">${i.d}</p>
+          <dl class="idea-points">
+            <div><dt>Budget de départ estimé</dt><dd>${TRANCHES[i.b]}</dd></div>
+            <div><dt>À acheter d'abord</dt><dd>${i.a}</dd></div>
+            <div><dt>À vérifier</dt><dd>${i.v}</dd></div>
+          </dl>
+          ${i.k ? '<a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-secondary btn-full">Vendre sur Kolonih.com</a>' : ''}
+        </div>`).join('');
 
-      document.getElementById('results-area').classList.remove('hidden');
-      document.getElementById('results-area').scrollIntoView({ behavior: 'smooth' });
-
-      trackEvent('generate_ideas', { budget, skill });
+      const zone = document.getElementById('results-area');
+      zone.classList.remove('hidden');
+      zone.scrollIntoView({ behavior: 'smooth' });
+      trackEvent('tool_used', { tool_name: 'generateur_idees' });
     }
   </script>
 </body>

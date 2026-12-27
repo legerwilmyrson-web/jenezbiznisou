@@ -93,7 +93,7 @@
     }
 
     .btn-copy {
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       color: var(--text-secondary);
       padding: 8px 16px;
@@ -106,12 +106,12 @@
 
     .btn-copy:hover {
       background: var(--accent);
-      color: var(--bg-main);
+      color: #fff;
       border-color: var(--accent);
     }
 
     .explanation-box {
-      background: rgba(245, 166, 35, 0.05);
+      background: var(--tuile);
       border: 1px solid var(--accent-border);
       border-radius: var(--radius-md);
       padding: 20px;
@@ -262,7 +262,7 @@
           target="_blank"
           rel="noopener"
           class="btn btn-sm"
-          style="background: #25D366; color: #fff; min-width: auto;"
+          style="background: #0B7A3F; color: #fff; min-width: auto;"
           onclick="trackEvent('whatsapp_click', {page: location.pathname})"
         >
           Rejwenn
@@ -339,12 +339,13 @@
         return;
       }
 
-      if (!email.toLowerCase().includes('gmail.com') && !email.toLowerCase().includes('googlemail.com')) {
-        alert('Seuls Gmail et Googlemail supportent cette fonctionnalité.');
+      if (!/^[a-z0-9][a-z0-9.]*(\+[^@\s]*)?@(gmail|googlemail)\.com$/i.test(email)) {
+        alert('Cet outil est prévu pour les adresses Gmail (gmail.com ou googlemail.com).');
+        return;
       }
 
       const parts = email.split('@');
-      const local = parts[0].replace(/\+/g, '').replace(/\./g, ''); // Clean local part
+      const local = parts[0].split('+')[0].replace(/\./g, ''); // Clean local part
       const domain = parts[1];
 
       const plusContainer = document.getElementById('plus-aliases');
@@ -358,8 +359,8 @@
         { suffix: goal.toLowerCase(), desc: `Idéal pour filtrer les messages ${goal.toLowerCase()}.` },
         { suffix: `${goal.toLowerCase()}2026`, desc: 'Utile pour suivre les abonnements faits cette année.' },
         { suffix: 'vip', desc: 'Donnez cet alias uniquement aux clients les plus importants.' },
-        { suffix: 'secure', desc: 'Pour les inscriptions à des services exigeant plus de sécurité.' },
-        { suffix: 'test', desc: 'Pour tester des formulaires ou services sans salir votre boîte principale.' }
+        { suffix: 'secure', desc: 'Pour les comptes importants, comme la banque.' },
+        { suffix: 'test', desc: 'Pour essayer un formulaire ou un service.' }
       ];
 
       plusVariations.forEach(v => {
@@ -389,26 +390,12 @@
       card.className = 'alias-card';
       card.innerHTML = `
         <div class="alias-info">
-          <div class="alias-text">${alias}</div>
+          <div class="alias-text">${escapeHtml(alias)}</div>
           <div class="alias-desc">${desc}</div>
         </div>
-        <button class="btn-copy" onclick="copyAlias('${alias}', this)">Copier</button>
+        <button class="btn-copy" onclick="copyText(this)" data-copy="${escapeHtml(alias)}">Copier</button>
       `;
       return card;
-    }
-
-    function copyAlias(text, btn) {
-      navigator.clipboard.writeText(text).then(() => {
-        const oldText = btn.textContent;
-        btn.textContent = 'Copié !';
-        btn.style.background = '#25D366';
-        btn.style.color = '#fff';
-        setTimeout(() => {
-          btn.textContent = oldText;
-          btn.style.background = '';
-          btn.style.color = '';
-        }, 2000);
-      });
     }
   </script>
 </body>

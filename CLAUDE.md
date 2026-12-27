@@ -11,7 +11,7 @@
 **Objektif:** Platfòm tools gratis pou entrepreneurs — trafik SEO → monetizasyon AdSense + funnel pou Kolonih.com
 
 ### Kisa sit la ye
-Yon koleksyon de 20 tools gratis pou entrepreneurs (Ayiti, dyaspora, Afrik, entènasyonal). Chak tool = yon paj HTML endepandan optimizé pou SEO. Modèl: iLovePDF / Small SEO Tools — men pou bizniss.
+Yon koleksyon de 32 tools gratis pou entrepreneurs (Ayiti, dyaspora, Afrik, entènasyonal). Chak tool = yon paj HTML endepandan optimizé pou SEO. Modèl: iLovePDF / Small SEO Tools — men pou bizniss.
 
 ### Objektif Prensipal
 1. Rale trafik SEO masif (Google)
@@ -87,34 +87,15 @@ jenezbiznissou/
 
 ## 🎨 DESIGN SYSTEM
 
-### Koulè
-```css
---color-primary:     #1A1A2E;   /* Background fonse */
---color-secondary:   #16213E;   /* Cards fonse */
---color-accent:      #F5A623;   /* Gold — koulè aksyon */
---color-accent-hover:#E09015;   /* Gold foncé hover */
---color-white:       #FFFFFF;
---color-text:        #E8E8E8;   /* Tèks sou fonse */
---color-text-muted:  #9BA3AF;   /* Tèks segondè */
---color-success:     #10B981;   /* Vert rezilta */
---color-border:      #2D3748;   /* Bòd */
---color-card:        #1E2A3A;   /* Background card */
-```
+Tèm klè depi desanm 2026. Tout koulè yo se varyab nan `assets/css/global.css`: itilize varyab yo, pa ekri koulè nan paj yo.
 
-### Tipografi
-```css
-Font prensipal: 'Inter', sans-serif (Google Fonts — gratis)
-H1: 2.5rem, bold
-H2: 1.8rem, semibold
-Body: 1rem, regular
-Small: 0.875rem
-```
-
-### Konposant Estanda
-- **Bouton Prensipal:** background gold (#F5A623), tèks nwa, border-radius 8px
-- **Card Tool:** background #1E2A3A, bòd #2D3748, hover shadow gold
-- **Input:** background #0F1923, bòd #2D3748, focus bòd gold
-- **Rezilta:** background #0D2137, bòd goch 4px solid gold
+- **Fon:** `--bg-base` #FAFAFA, bwat blan, tèks `--encre` #111214
+- **Lavi koulè** anba tit yo: jòn sab, vèt pal, ble dlo
+- **Tuiles ikòn:** `--tuile-orange` (finance), `--tuile-bleue` (documents), `--jaune` (startup), `--tuile-verte` (digital)
+- **Bouton prensipal:** nwa, tèks blan. **Lyen ak fokis:** `--accent` #2F56A8
+- **Lò mak la** `--or` #F5A623: fon sèlman. Pou tèks: `--or-texte` #9A5B00 (kontras)
+- **Rezilta:** bwat `--jaune`
+- **Font:** Plus Jakarta Sans, gwo tit pwa 500
 
 ### Prensip Design
 - Mobile-first TOUJOU
@@ -136,15 +117,15 @@ Chak tool HTML dwe genyen **egzakteman** striktire sa:
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
   <!-- SEO OBLIGATWA -->
-  <title>[Non Tool] Gratuit | JenezBiznissou</title>
+  <title>[Non Tool] | jenezbiznisou.online</title>
   <meta name="description" content="[Description 150-160 karaktè, rich keyword]">
   <meta name="keywords" content="[keywords relevan]">
-  <link rel="canonical" href="https://jenezbiznisou.online/tools/[kategori]/[non-tool].html">
+  <link rel="canonical" href="https://jenezbiznisou.online/tools/[kategori]/[non-tool]">
   
   <!-- Open Graph -->
   <meta property="og:title" content="[Non Tool] — JenezBiznissou">
   <meta property="og:description" content="[Menm deskripsyon]">
-  <meta property="og:url" content="https://jenezbiznisou.online/tools/[kategori]/[non-tool].html">
+  <meta property="og:url" content="https://jenezbiznisou.online/tools/[kategori]/[non-tool]">
   
   <link rel="stylesheet" href="../../assets/css/global.css">
   <link rel="stylesheet" href="../../assets/css/components.css">
@@ -271,10 +252,11 @@ Chak tool HTML dwe genyen **egzakteman** striktire sa:
 - **Input:** Salaire brut, % cotisations (ONA, OFATMA default Ayiti)
 - **Output:** Salaire net, détail déductions
 - **URL:** `/tools/finance/calculateur-salaire-net.html`
-- **NB:** Mete valè default pou Ayiti (ONA 6%, OFATMA 2%)
+- **NB:** Mete valè default pou Ayiti (ONA 6%, OFATMA 3%)
 
 #### 6. Calculateur TVA/Taxes
-- **Input:** Montant HT, Taux TVA (default 10% pou Ayiti)
+- **Input:** Montant HT, Taux TCA (10% an Ayiti)
+- **NB:** Depi 1ye oktòb 2026, yon biznis ki vann mwens pase 10 milyon HTG pa ane gen franchiz TCA (atik 193 Kòd fiskal la). Fakti, devis ak proforma kòmanse san TCA.
 - **Output:** TVA, Montant TTC
 - **URL:** `/tools/finance/calculateur-tva.html`
 
@@ -332,8 +314,8 @@ Chak tool HTML dwe genyen **egzakteman** striktire sa:
 
 #### 15. Générateur Idée Business
 - **Input:** Budget disponible, Compétences, Secteur préféré
-- **Output:** 5 idées biznis detayé (nom, description, marché cible, revenus potentiels)
-- **NB:** Baz done JavaScript — 50+ idées kategorizé
+- **Output:** 5 idées (deskripsyon, bidjè, sa pou achte, sa pou verifye). Pa mete revni: pa gen sous serye.
+- **NB:** 60 idées nan `assets/js/idees-business.js`
 - **URL:** `/tools/startup/generateur-idee-business.html`
 
 #### 16. Générateur Slogan
@@ -475,4 +457,4 @@ Fase 4 (Semèn 4):  SEO final, sitemap.xml, Google Analytics, AdSense apply
 ---
 
 *Dokiman sa kreye pa REDPRINT SOLUTION — Pou pwojè JENEZBIZNISSOU*  
-*Dènye update: 2025*
+*Dènye update: desanm 2026*

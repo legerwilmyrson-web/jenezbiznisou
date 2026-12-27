@@ -54,7 +54,6 @@
 
     .name-card:hover {
       border-color: var(--accent);
-      transform: translateY(-2px);
     }
 
     .name-text {
@@ -64,7 +63,7 @@
     }
 
     .btn-copy {
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       color: var(--text-secondary);
       padding: 6px 12px;
@@ -76,7 +75,7 @@
 
     .btn-copy:hover {
       background: var(--accent);
-      color: var(--bg-main);
+      color: #fff;
       border-color: var(--accent);
     }
 
@@ -209,7 +208,7 @@
           target="_blank"
           rel="noopener"
           class="btn btn-sm"
-          style="background: #25D366; color: #fff; min-width: auto;"
+          style="background: #0B7A3F; color: #fff; min-width: auto;"
           onclick="trackEvent('whatsapp_click', {page: location.pathname})"
         >
           Rejwenn
@@ -282,16 +281,16 @@
     const DATA = {
       prefixes: {
         Tech: ['Nex', 'Cyber', 'Digi', 'Bit', 'Logi', 'Smart', 'Core', 'Tech', 'Cloud', 'Data'],
-        Commerce: ['Maison', 'Boutique', 'Grand', 'Elite', 'Global', 'Prime', 'Select', 'Omni', 'Market'],
+        Commerce: ['Maison', 'Boutique', 'Grand', 'Élite', 'Global', 'Prime', 'Select', 'Omni', 'Market'],
         Services: ['Expert', 'Pro', 'Swift', 'Direct', 'Nova', 'Flex', 'Zenith', 'Reliant', 'Prime'],
-        Food: ['Delice', 'Gou', 'Chef', 'Tasty', 'Green', 'Fresh', 'Urban', 'Soleil', 'Kitchen'],
-        Beauté: ['Belle', 'Eclat', 'Pure', 'Glam', 'Luxe', 'Style', 'Vogue', 'Aura', 'Grace'],
+        Food: ['Délice', 'Gou', 'Chef', 'Tasty', 'Green', 'Fresh', 'Urban', 'Soleil', 'Kitchen'],
+        Beauté: ['Belle', 'Éclat', 'Pure', 'Glam', 'Luxe', 'Style', 'Vogue', 'Aura', 'Grace'],
         Construction: ['Build', 'Solid', 'Apex', 'Terra', 'Struc', 'Titan', 'Safe', 'Haut', 'Fond'],
-        Autre: ['General', 'Hub', 'Plus', 'Multi', 'Group', 'Union', 'Way', 'Star', 'Flow']
+        Autre: ['Général', 'Hub', 'Plus', 'Multi', 'Group', 'Union', 'Way', 'Star', 'Flow']
       },
       suffixes: {
         Moderne: ['Flow', 'Pulse', 'Node', 'Grid', 'Link', 'Up', 'Next', 'Sphere', 'Way', 'Vibe'],
-        Classique: ['& Co', 'Group', 'Associes', 'International', 'Solutions', 'Frères', 'Héritage', 'Compagnie'],
+        Classique: ['& Co', 'Group', 'Associés', 'International', 'Solutions', 'Frères', 'Héritage', 'Compagnie'],
         Créatif: ['Lab', 'Mind', 'Forge', 'Spark', 'Studio', 'Loop', 'Wave', 'Verse', 'Junction'],
         Kreyòl: ['Lakay', 'Ayiti', 'Lakou', 'Solèy', 'Pwòp', 'Gou', 'Bèl', 'Kreyòl', 'Gran', 'Konekte']
       }
@@ -301,7 +300,8 @@
       const sector = document.getElementById('sector').value;
       const style = document.getElementById('style').value;
       const keywordsRaw = document.getElementById('keywords').value.trim();
-      const keywords = keywordsRaw ? keywordsRaw.split(/\s+/) : ['Business'];
+      const mots = keywordsRaw.split(/\s+/).map(m => m.replace(/[^\p{L}\p{N}'’-]/gu, '')).filter(m => /[\p{L}\p{N}]/u.test(m));
+      const keywords = mots.length ? mots : ['Business'];
       
       const container = document.getElementById('names-container');
       container.innerHTML = '';
@@ -340,7 +340,7 @@
         }
 
         // Clean name
-        name = name.replace(/[^a-zA-Z0-9\s&]/g, '').trim();
+        name = name.replace(/[^\p{L}\p{N}\s&'’-]/gu, '').trim();
         if (name.length > 3) generated.add(name);
       }
 
@@ -348,8 +348,8 @@
         const card = document.createElement('div');
         card.className = 'name-card';
         card.innerHTML = `
-          <span class="name-text">${name}</span>
-          <button class="btn-copy" onclick="copyName('${name}', this)">Copier</button>
+          <span class="name-text">${escapeHtml(name)}</span>
+          <button class="btn-copy" onclick="copyText(this)" data-copy="${escapeHtml(name)}">Copier</button>
         `;
         container.appendChild(card);
       });
@@ -358,20 +358,6 @@
       document.getElementById('results-area').scrollIntoView({ behavior: 'smooth' });
       
       trackEvent('generate_names', { sector, style });
-    }
-
-    function copyName(text, btn) {
-      navigator.clipboard.writeText(text).then(() => {
-        const oldText = btn.textContent;
-        btn.textContent = 'Copié !';
-        btn.style.background = '#25D366';
-        btn.style.color = '#fff';
-        setTimeout(() => {
-          btn.textContent = oldText;
-          btn.style.background = '';
-          btn.style.color = '';
-        }, 2000);
-      });
     }
   </script>
 </body>

@@ -82,8 +82,8 @@
       padding: 60px;
       border-radius: 8px;
       margin-top: 40px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-      font-family: 'Inter', system-ui, sans-serif;
+      box-shadow: 0 0 0 1px var(--border), var(--ombre);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       line-height: 1.8;
       display: none;
     }
@@ -342,7 +342,7 @@
           target="_blank"
           rel="noopener"
           class="btn btn-sm"
-          style="background: #25D366; color: #fff; min-width: auto;"
+          style="background: #0B7A3F; color: #fff; min-width: auto;"
           onclick="trackEvent('whatsapp_click', {page: location.pathname})"
         >
           Rejwenn
@@ -414,45 +414,30 @@
   <script src="../../assets/js/global.js" defer></script>
   <script>
     function generateBP() {
-      const name = document.getElementById('biz-name').value || 'Votre Entreprise';
-      const sector = document.getElementById('biz-sector').value;
-      const desc = document.getElementById('biz-desc').value || '[Description des produits/services]';
-      const target = document.getElementById('mkt-target').value || '[Cible de clientèle]';
-      const comp = document.getElementById('mkt-comp').value || '[Concurrents principaux]';
-      const advantage = document.getElementById('mkt-advantage').value || '[Avantage concurrentiel]';
-      const invest = document.getElementById('fin-invest').value || '0';
-      const costs = document.getElementById('fin-costs').value || '0';
-      const rev1 = document.getElementById('fin-rev1').value || '0';
-      const rev3 = document.getElementById('fin-rev3').value || '0';
-      const rev6 = document.getElementById('fin-rev6').value || '0';
-      const ads = document.getElementById('strat-ads').value || '[Canaux publicitaires]';
-      const channels = document.getElementById('strat-channels').value;
+      const lire = (id, vide) => escapeHtml(document.getElementById(id).value.trim() || vide);
+      const somme = id => (parseFloat(document.getElementById(id).value) || 0).toLocaleString('fr-FR') + ' HTG';
+      const nomBrut = document.getElementById('biz-name').value.trim() || '[Nom de l\'entreprise]';
+      const name = escapeHtml(nomBrut);
 
-      // Update Output
-      document.getElementById('out-title').textContent = `BUSINESS PLAN : ${name.toUpperCase()}`;
+      document.getElementById('out-title').textContent = `BUSINESS PLAN : ${nomBrut.toUpperCase()}`;
 
       document.getElementById('out-summary').innerHTML = `
-        <strong>${name}</strong> est une entreprise évoluant dans le secteur <strong>${sector.toLowerCase()}</strong>. 
-        Notre mission principale est de fournir des solutions de qualité à travers nos services de : ${desc}. 
-        Nous nous positionnons comme un acteur dynamique prêt à répondre aux besoins du marché haïtien.
-      `;
+        <strong>${name}</strong> travaille dans le secteur : ${lire('biz-sector', '[Secteur]')}.
+        Produits et services : ${lire('biz-desc', '[Description des produits ou services]')}.`;
 
       document.getElementById('out-market').innerHTML = `
-        Nous ciblons principalement <strong>${target}</strong>. Malgré la présence de concurrents tels que <strong>${comp}</strong>, 
-        notre entreprise se distingue par <strong>${advantage}</strong>. Cette proposition de valeur nous permet de capter une part de marché significative dès le lancement.
-      `;
+        Clients visés : <strong>${lire('mkt-target', '[Clientèle]')}</strong>.
+        Concurrents : <strong>${lire('mkt-comp', '[Concurrents principaux]')}</strong>.
+        Ce qui nous distingue : <strong>${lire('mkt-advantage', '[Votre différence, avec une preuve]')}</strong>.`;
 
       document.getElementById('out-strategy').innerHTML = `
-        Pour attirer nos clients, nous utiliserons une stratégie basée sur ${ads}. 
-        Nos ventes s'effectueront via <strong>${channels}</strong>, ce qui garantit une proximité maximale avec nos utilisateurs et une efficacité logistique optimale.
-      `;
+        Publicité : ${lire('strat-ads', '[Moyens utilisés]')}.
+        Vente : <strong>${lire('strat-channels', '[Lieux de vente]')}</strong>.`;
 
       document.getElementById('out-finance').innerHTML = `
-        Le projet nécessite un investissement initial de <strong>${parseFloat(invest).toLocaleString()} HTG</strong> pour couvrir les équipements et le fonds de roulement. 
-        Avec des charges fixes mensuelles estimées à <strong>${parseFloat(costs).toLocaleString()} HTG</strong>, nos prévisions de revenus sont progressives : 
-        ${parseFloat(rev1).toLocaleString()} HTG le premier mois, ${parseFloat(rev3).toLocaleString()} HTG au troisième mois, et une croissance atteignant 
-        <strong>${parseFloat(rev6).toLocaleString()} HTG</strong> d'ici le sixième mois.
-      `;
+        Investissement de départ : <strong>${somme('fin-invest')}</strong>.
+        Dépenses fixes par mois : <strong>${somme('fin-costs')}</strong>.
+        Ventes prévues : ${somme('fin-rev1')} le premier mois, ${somme('fin-rev3')} le troisième et <strong>${somme('fin-rev6')}</strong> le sixième.`;
 
       document.getElementById('bp-result').style.display = 'block';
       document.getElementById('bp-result').scrollIntoView({ behavior: 'smooth' });
@@ -462,9 +447,7 @@
 
     function copyBP() {
       const text = document.getElementById('bp-result').innerText;
-      navigator.clipboard.writeText(text).then(() => {
-        alert('Business Plan copié dans le presse-papier !');
-      });
+      copyToClipboard(text);
     }
   </script>
 </body>

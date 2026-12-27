@@ -85,15 +85,15 @@
       margin-top: 4px;
     }
 
-    .strength-weak { background-color: #ef4444; width: 25%; }
-    .strength-medium { background-color: #f59e0b; width: 50%; }
-    .strength-strong { background-color: #10b981; width: 75%; }
-    .strength-very-strong { background-color: #facc15; width: 100%; box-shadow: 0 0 10px rgba(250, 204, 21, 0.4); }
+    .strength-weak { background-color: var(--error); width: 25%; }
+    .strength-medium { background-color: var(--or); width: 50%; }
+    .strength-strong { background-color: #10976C; width: 75%; }
+    .strength-very-strong { background-color: var(--success); width: 100%; }
 
-    .text-weak { color: #ef4444; }
-    .text-medium { color: #f59e0b; }
-    .text-strong { color: #10b981; }
-    .text-very-strong { color: #facc15; }
+    .text-weak { color: var(--error); }
+    .text-medium { color: var(--or-texte); }
+    .text-strong { color: var(--success); }
+    .text-very-strong { color: var(--success); }
 
     .options-grid {
       display: grid;
@@ -261,7 +261,7 @@
           target="_blank"
           rel="noopener"
           class="btn btn-sm"
-          style="background: #25D366; color: #fff; min-width: auto;"
+          style="background: #0B7A3F; color: #fff; min-width: auto;"
           onclick="trackEvent('whatsapp_click', {page: location.pathname})"
         >
           Rejwenn

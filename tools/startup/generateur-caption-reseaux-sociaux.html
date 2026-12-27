@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- ═══ SEO ═══ -->
-  <title>Générateur de Caption Réseaux Sociaux Haïti | jenezbiznisou.online</title>
+  <title>Caption pour Réseaux Sociaux | jenezbiznisou.online</title>
   <meta name="description"
     content="Créez des légendes pour vos publications Instagram, Facebook, TikTok et LinkedIn. Choisissez le ton, copiez le texte et ajoutez votre prix et votre contact.">
   <meta name="keywords" content="générateur caption instagram haïti, caption facebook business, créer caption réseaux sociaux, jenezbiznisou.online, marketing haïti">
@@ -47,7 +47,6 @@
 
     .caption-card:hover {
       border-color: var(--accent);
-      transform: translateY(-2px);
     }
 
     .caption-header {
@@ -86,7 +85,7 @@
 
     .btn-copy {
       align-self: flex-end;
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       color: var(--text-secondary);
       padding: 10px 20px;
@@ -99,7 +98,7 @@
 
     .btn-copy:hover {
       background: var(--accent);
-      color: #000;
+      color: #fff;
       border-color: var(--accent);
     }
 
@@ -201,18 +200,33 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label">Sujet du Post</label>
-          <input class="form-input" type="text" id="topic" placeholder="Ex: Lancement de ma nouvelle collection d'été">
+          <label class="form-label" for="topic">Produit ou sujet</label>
+          <input class="form-input" type="text" id="topic" placeholder="Ex : sandales en cuir, tailles 36 à 41">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="prix">Prix (facultatif)</label>
+          <input class="form-input" type="text" id="prix" placeholder="Ex : 2 500 HTG">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="lieu">Ville ou livraison (facultatif)</label>
+          <input class="form-input" type="text" id="lieu" placeholder="Ex : Delmas, livraison à Pétion-Ville">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="contact">Comment commander (facultatif)</label>
+          <input class="form-input" type="text" id="contact" placeholder="Ex : WhatsApp 3200 0000">
         </div>
 
         <div class="form-group">
           <label class="form-label">Ton</label>
           <select class="form-input" id="tone">
             <option value="Professional">Professionnel</option>
-            <option value="Fun">Fun & Kreyatif</option>
-            <option value="Motivational">Motivasyon</option>
-            <option value="Promo">Promo & Vant</option>
-            <option value="Kreyòl">Lokal Kreyòl</option>
+            <option value="Fun">Léger</option>
+            <option value="Motivational">Coulisses et histoire</option>
+            <option value="Promo">Promotion</option>
+            <option value="Kreyòl">Kreyòl</option>
           </select>
         </div>
 
@@ -222,7 +236,7 @@
         </label>
 
         <button class="btn btn-primary btn-full" onclick="generateCaptions()">
-          Générer 3 Captions
+          Créer 3 textes
         </button>
       </div>
 
@@ -249,7 +263,7 @@
         <p style="margin:0; color: var(--text-secondary); font-size: var(--text-sm);">
           Resevwa <strong style="color: var(--text-primary);">1 tip business gratis chak semèn</strong> sou WhatsApp
         </p>
-        <a href="https://wa.me/50932049515?text=Mwen+vle+tips+business+gratis" target="_blank" rel="noopener" class="btn btn-sm" style="background: #25D366; color: #fff; min-width: auto;">Rejwenn</a>
+        <a href="https://wa.me/50932049515?text=Mwen+vle+tips+business+gratis" target="_blank" rel="noopener" class="btn btn-sm" style="background: #0B7A3F; color: #fff; min-width: auto;">Rejwenn</a>
       </div>
 
       <section class="seo-content">
@@ -275,7 +289,7 @@
         </ul>
 
         <h2>Relisez avant de publier</h2>
-        <p>Les textes proposés sont des modèles. Remplacez les phrases générales par vos informations et ne promettez que ce que vous pouvez faire : un délai de livraison, une garantie ou une remise doivent être vrais. Notez les publications qui apportent des messages et réutilisez la même structure.</p>
+        <p>Les textes proposés sont des modèles. Remplacez ce qui est entre crochets par vos informations et ne promettez que ce que vous pouvez faire : un délai de livraison, une garantie ou une remise doivent être vrais. Notez les publications qui apportent des messages et réutilisez la même structure.</p>
       </section>
 
       <section class="related-tools">
@@ -317,155 +331,77 @@
 
   <script src="../../assets/js/global.js" defer></script>
   <script>
-    const SECTOR_HASHTAGS = {
-      Commerce: "#commerce #haiti #vente #boutique #businesshaiti #entrepreneur",
-      Services: "#services #haiti #professionnel #business #expertise #solutions",
-      Tech: "#techhaiti #digital #innovation #startup #technologie #haititech",
-      Beauté: "#beaute #mode #haiti #style #fashionhaiti #soins #elegance",
-      Food: "#foodhaiti #gastronomie #manje #restoran #haiti #delicieux",
-      Construction: "#construction #haiti #immobilier #architecture #batihaiti",
-      Autre: "#haiti #business #entreprendre #succes #viktwa"
+    const HASHTAGS = {
+      Commerce: ['#boutiquehaiti', '#achathaiti'], Services: ['#servicehaiti', '#entreprisehaiti'], Tech: ['#techhaiti', '#haiti'],
+      'Beauté': ['#beautehaiti', '#modehaiti'], Food: ['#manjelakay', '#foodhaiti'], Construction: ['#constructionhaiti', '#kayayiti'], Autre: ['#haiti', '#ayiti']
     };
-
-    const TEMPLATES = {
-      Instagram: {
-        Professional: [
-          "{topic} | L'excellence au service de votre projet.\n\nChez nous, nous croyons que chaque détail compte. C'est pourquoi nous mettons tout en œuvre pour vous offrir {topic} avec la meilleure qualité du marché.\n\nFaites confiance à notre expertise en {sector} pour vous accompagner.",
-          "Élevez vos standards avec {topic}.\n\nDans le secteur de {sector}, la rigueur et le professionnalisme font la différence. Découvrez comment nous transformons vos besoins en solutions concrètes.\n\nContactez-nous pour en savoir plus.",
-          "Focus sur {topic}.\n\nLa satisfaction client est notre priorité absolue. Nous sommes fiers de vous présenter {topic}, conçu spécialement pour répondre aux exigences de nos clients les plus sélectifs."
-        ],
-        Fun: [
-          "Alerte pépite ! {topic} est enfin là !\n\nOn a hâte de vous montrer ce qu'on a préparé en {sector}. Spoiler : vous allez adorer.\n\nTag un ami qui a besoin de voir ça !",
-          "Mood du jour : {topic}.\n\nParce que la vie est trop courte pour ne pas profiter de ce qu'il y a de mieux en {sector}. On s'occupe de tout pour vous simplifier la vie !\n\nLaissez-nous un commentaire.",
-          "POV : Tu viens de découvrir {topic}.\n\nSi tu cherches du nouveau et du frais en {sector}, tu es au bon endroit. On ne rigole pas avec le plaisir de nos clients !"
-        ],
-        Kreyòl: [
-          "Jan nou te pwomèt la, men {topic} la deyò !\n\nNou konnen jan nou renmen bon bagay, se sa k fè nou pote pi bon kalite a pou nou nan {sector}.\n\nPa kite chans sa a pase, kontakte nou kounye a !",
-          "Nou tounen ak plis fòs pou {topic} !\n\nNan bizniss {sector} nou an, se satisfaksyon nou ki konte anvan tout bagay. Nou travay di pou n toujou ba nou sa k pi bon an.\n\nPataje pòs sa ak yon moun ou renmen !",
-          "Bon nouvèl pou tout fanatik nou yo : {topic} rive !\n\nVin dekouvri kisa n prepare pou ou jodi a. Paske nou merite pi bon sèvis {sector} ki genyen.\n\nEkri nou sou WhatsApp pou plis enfòmasyon."
-        ]
-      },
-      Facebook: {
-        Professional: [
-          "Chers clients, nous avons le plaisir de vous annoncer {topic}.\n\nDepuis le début de notre aventure en {sector}, nous nous efforçons d'innover pour mieux vous servir. Cette nouvelle étape marque notre engagement continu envers la qualité et la fiabilité.\n\nNous restons à votre entière disposition pour toute information complémentaire.",
-          "Le succès est le fruit d'un travail d'équipe et d'une vision claire. Aujourd'hui, nous mettons en avant {topic}.\n\nQue vous soyez un particulier ou une entreprise, nos solutions en {sector} sont conçues pour s'adapter à vos contraintes et booster votre croissance.\n\nMerci de votre confiance renouvelée.",
-          "Pourquoi choisir notre expertise en {sector} ? La réponse tient en un mot : {topic}.\n\nNous ne nous contentons pas de fournir un service, nous bâtissons des relations durables basées sur la confiance et l'excellence. Découvrez nos offres dès aujourd'hui."
-        ],
-        Kreyòl: [
-          "Èske w t ap chèche yon solisyon pou {topic} ? Nou la pou sa !\n\nNan bizniss nou an, nou konnen pwoblèm n ap rankontre chak jou nan {sector}. Se sa k fè nou kreye {topic} pou n ka fè lavi w pi fasil.\n\nPa ezite poze nou kesyon nan kòmantè yo, n ap kontan reponn ou !",
-          "Men kijan {topic} ap ede w grandi jodi a.\n\nAnpil moun panse {sector} se yon bagay ki konplike, men ak bon akonpayman, tout bagay vin posib. Nou la pou n ba w kout men w bezwen an.\n\nRele nou oswa ekri nou sou WhatsApp pou n pale plis.",
-          "Yon gwo mèsi ak tout moun ki toujou sipòte nou. Jodi a nou kontan prezante nou {topic}.\n\nSe gras ak fidbak nou ke nou rive amelyore sèvis nou nan {sector}. Vin wè sa nou prepare pou nou fwa sa a !\n\nPataje eksperyans ou ak nou !"
-        ]
-      },
-      TikTok: {
-        Fun: [
-          "Wait for it... {topic} is here ! #haiti #fyp",
-          "This is your sign to get {topic} right now ! #sector #viral",
-          "Day in the life with {topic}. Tell me you need it without telling me you need it !"
-        ],
-        Kreyòl: [
-          "Gade sa k rive ! {topic} ap kraze brize ! #haititiktok",
-          "Si w te konnen kijan {topic} fasil, ou t ap fè l depi lontan !",
-          "Men sekrè a pou {sector} an Ayiti ! Chwazi {topic}."
-        ]
-      },
-      LinkedIn: {
-        Professional: [
-          "Ravi de partager avec mon réseau le lancement de {topic}. \n\nDans un marché de {sector} en constante évolution, l'agilité et l'innovation sont les clés de la pérennité. Ce nouveau projet vise à optimiser nos processus pour offrir une valeur ajoutée réelle à nos partenaires.\n\n#Business #Haiti #Strategy",
-          "Comment {topic} redéfinit-il les standards du {sector} ? \n\nÀ travers une approche centrée sur l'utilisateur et une rigueur opérationnelle, nous avons développé une solution qui répond aux défis actuels du marché haïtien. \n\n#Professionalism #Innovation",
-          "L'importance de la vision stratégique dans le secteur de {sector}. \n\nNous avons récemment implémenté {topic} avec des résultats probants. Partager ces avancées est essentiel pour stimuler l'écosystème entrepreneurial en Haïti.\n\n#Leadership #Entrepreneurship"
-        ]
-      },
-      Twitter: {
-        Professional: [
-          "On lance {topic} aujourd'hui ! Le futur du {sector} en Haïti est en marche. #BusinessHaiti",
-          "Besoin de booster votre {sector} ? Découvrez {topic}. Simple, efficace, pro.",
-          "Focus sur l'excellence. {topic} est là pour transformer vos résultats en {sector}."
-        ],
-        Kreyòl: [
-          "Men li ! {topic} la pou n sèvi w pi byen nan {sector}. #Haiti",
-          "Pa pèdi tan, {topic} se solisyon w t ap chèche a pou bizniss ou !",
-          "Siksè w nan {sector} kòmanse ak {topic}. Kontakte nou !"
-        ]
-      }
+    // Yon liy ki bezwen yon enfòmasyon moun nan pa bay disparèt. Sa ki ant [ ] yo, se moun nan ki pou ranpli yo.
+    const MODELES = {
+      Professional: [
+        ['{t}.', 'Prix : {p}.', '{l}.', 'Pour commander : {c}.'],
+        ['Disponible : {t}.', '{l}.', 'Prix : {p}. Paiement : [MonCash, NatCash ou comptant].', 'Commande : {c}.'],
+        ['{t}.', 'Prix : {p}.', 'Délai : [nombre de jours].', 'Lieu : {l}.', 'Contact : {c}.'],
+        ['On nous demande souvent : {t}, c\'est combien ?', 'Réponse : {p}.', '{l}.', 'Pour réserver : {c}.'] ],
+      Fun: [
+        ['Vous l\'avez demandé, le voici : {t}.', '{p}, et c\'est tout.', '{l}.', 'On vous attend ici : {c}.'],
+        ['Pour vous ou pour offrir ?', '{t}.', '{p}.', '{l}.', 'Dites-nous en commentaire. Pour commander : {c}.'],
+        ['Taguez la personne qui en parle depuis un mois.', '{t}.', '{p}.', '{c}.'],
+        ['On a failli tout garder pour nous.', '{t}.', '{p}. {l}.', '{c}.'] ],
+      Motivational: [
+        ['Comment nous préparons ça : {t}.', 'D\'abord, [première étape].', 'Ensuite, [deuxième étape].', 'Des questions ? {c}.'],
+        ['Au début, nous avions [ce que vous aviez].', 'Aujourd\'hui, nous proposons ceci : {t}.', 'Merci à ceux qui ont commandé les premiers.', '{c}.'],
+        ['Ce que ce travail nous a appris : [une leçon concrète].', 'Le résultat : {t}.', '{l}.', '{c}.'] ],
+      Promo: [
+        ['Promotion : {t}.', '{p} jusqu\'au [date].', '{l}.', 'Réservez : {c}.'],
+        ['Jusqu\'au [date] : {t}.', 'Ancien prix : [montant]. Prix actuel : {p}.', '{l}.', '{c}.'],
+        ['Il en reste [nombre].', '{t}.', '{p}.', '{l}.', 'Pour réserver : {c}.'],
+        ['Deux achetés, [avantage].', '{t}.', 'Offre valable jusqu\'au [date].', '{c}.'] ],
+      'Kreyòl': [
+        ['Men sa nou genyen: {t}.', 'Pri: {p}.', '{l}.', 'Pou kòmande: {c}.'],
+        ['Nou resevwa: {t}.', '{p}.', '{l}.', 'Ekri nou: {c}.'],
+        ['Moun toujou mande nou: {t}, konbyen?', 'Repons: {p}.', '{l}.', 'Rezève pa w: {c}.'],
+        ['Pa tann dènye minit.', '{t}.', '{p}. {l}.', '{c}.'] ]
     };
+    const LIMITE = { Twitter: 280, TikTok: 4000, Instagram: 2200, LinkedIn: 3000 };
 
-    // Generic fallbacks for missing tone/platform combos
-    const FALLBACKS = [
-      "Découvrez {topic} dès maintenant. Le meilleur de {sector} pour vous.",
-      "Prêt pour {topic} ? On vous attend pour vous offrir le meilleur service en {sector}.",
-      "Le moment est arrivé pour {topic}. Profitez de notre expertise en {sector}."
-    ];
-
-    function generateCaptions() {
-      const platform = document.getElementById('platform').value;
-      const sector = document.getElementById('sector').value;
-      const topic = document.getElementById('topic').value.trim() || 'mon projet';
-      const tone = document.getElementById('tone').value;
-      const addHashtags = document.getElementById('add-hashtags').checked;
-
-      const container = document.getElementById('captions-container');
-      container.innerHTML = '';
-
-      // Logic: Try exact platform/tone, else fallback to platform/Professional, else global fallback
-      let templates = [];
-      if (TEMPLATES[platform] && TEMPLATES[platform][tone]) {
-        templates = TEMPLATES[platform][tone];
-      } else if (TEMPLATES[platform] && TEMPLATES[platform].Professional) {
-        templates = TEMPLATES[platform].Professional;
-      } else {
-        templates = FALLBACKS;
-      }
-
-      // Generate 3 captions
-      templates.slice(0, 3).forEach((tpl, index) => {
-        let text = tpl
-          .replace(/{topic}/g, topic)
-          .replace(/{sector}/g, sector);
-
-        const hashtags = addHashtags ? SECTOR_HASHTAGS[sector] || "" : "";
-        const fullText = text + (hashtags ? "\n\n" + hashtags : "");
-        const charCount = fullText.length;
-
-        const card = document.createElement('div');
-        card.className = 'caption-card';
-        card.innerHTML = `
-          <div class="caption-header">
-            <span class="caption-tag">Option ${index + 1} — ${platform}</span>
-            <span class="caption-count">${charCount} caractères</span>
-          </div>
-          <div class="caption-body">${text}</div>
-          ${hashtags ? `<div class="caption-hashtags">${hashtags}</div>` : ''}
-          <button class="btn-copy" onclick="copyCaption(this)">Copier le texte</button>
-        `;
-        container.appendChild(card);
-      });
-
-      document.getElementById('results-area').classList.remove('hidden');
-      document.getElementById('results-area').scrollIntoView({ behavior: 'smooth' });
-
-      if (window.trackEvent) {
-        trackEvent('tool_used', { tool_name: 'generateur_caption', platform, tone, sector });
-      }
+    function ecrire(lignes, val, reseau) {
+      let texte = lignes.map(ligne => {
+        const morceaux = ligne.split(/(?<=\.) (?=\{|Pri|Pay|Pai)/);
+        return morceaux.filter(m => [...m.matchAll(/\{(\w)\}/g)].every(x => val[x[1]]))
+          .map(m => { const t = m.replace(/\{(\w)\}/g, (x, k) => val[k]); return t.charAt(0).toUpperCase() + t.slice(1); }).join(' ');
+      }).filter(Boolean).map(t => t.replace(/([?!…])\s*[.,]/g, '$1'));
+      return texte.join(reseau === 'TikTok' || reseau === 'Twitter' ? ' ' : '\n');
     }
 
-    function copyCaption(btn) {
-      const card = btn.closest('.caption-card');
-      const body = card.querySelector('.caption-body').innerText;
-      const hashtags = card.querySelector('.caption-hashtags') ? card.querySelector('.caption-hashtags').innerText : "";
-      const textToCopy = body + (hashtags ? "\n\n" + hashtags : "");
+    function generateCaptions() {
+      const sujet = document.getElementById('topic');
+      if (!sujet.value.trim()) { showInputError(sujet, 'Écrivez le produit ou le sujet.'); return; }
+      const lire = id => document.getElementById(id).value.trim().replace(/[.\s]+$/, '');
+      const val = { t: lire('topic'), p: lire('prix'), l: lire('lieu'), c: lire('contact') };
+      const reseau = document.getElementById('platform').value;
+      const sector = document.getElementById('sector').value;
+      const tone = document.getElementById('tone').value;
+      const tags = document.getElementById('add-hashtags').checked ? HASHTAGS[sector].join(' ') : '';
 
-      navigator.clipboard.writeText(textToCopy).then(() => {
-        const originalText = btn.innerText;
-        btn.innerText = "Copié !";
-        btn.style.background = "#25D366";
-        btn.style.color = "#fff";
-        setTimeout(() => {
-          btn.innerText = originalText;
-          btn.style.background = "";
-          btn.style.color = "";
-        }, 2000);
-      });
+      document.getElementById('captions-container').innerHTML = shuffle(MODELES[tone]).slice(0, 3).map((m, i) => {
+        const complet = ecrire(m, val, reseau) + (tags ? '\n\n' + tags : '');
+        const taille = [...complet].length;
+        const trop = LIMITE[reseau] && taille > LIMITE[reseau];
+        const texte = escapeHtml(complet);
+        return `<div class="caption-card">
+          <div class="caption-header">
+            <span class="caption-tag">Texte ${i + 1}</span>
+            <span class="caption-count">${taille} caractères${trop ? ` (limite ${LIMITE[reseau]})` : ''}</span>
+          </div>
+          <div class="caption-body">${texte}</div>
+          <button class="btn-copy" onclick="copyText(this)" data-copy="${texte}">Copier le texte</button>
+        </div>`;
+      }).join('');
+
+      const zone = document.getElementById('results-area');
+      zone.classList.remove('hidden');
+      zone.scrollIntoView({ behavior: 'smooth' });
+      trackEvent('tool_used', { tool_name: 'generateur_caption' });
     }
   </script>
 </body>

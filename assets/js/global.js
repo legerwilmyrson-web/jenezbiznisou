@@ -104,7 +104,7 @@ function copyToClipboard(text, btn = null) {
   // Feedback vizil sou bouton
   if (btn) {
     const original = btn.innerHTML;
-    btn.innerHTML = '✓ Kopye!';
+    btn.innerHTML = 'Copié !';
     btn.disabled = true;
     setTimeout(() => {
       btn.innerHTML = original;
@@ -112,7 +112,7 @@ function copyToClipboard(text, btn = null) {
     }, 2000);
   }
 
-  showToast('Kopye nan clipboard!', 'success');
+  showToast('Texte copié.', 'success');
   trackEvent('result_copied', { page: window.location.pathname });
 }
 
@@ -120,6 +120,20 @@ function copyToClipboard(text, btn = null) {
  * Bouton kopye senp — itilize sou yon eleman ki gen data-copy
  * <button class="btn btn-sm btn-secondary" onclick="copyText(this)" data-copy="valè pou kopye">Kopye</button>
  */
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+/** Melanje yon lis san modifye orijinal la */
+function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 function copyText(btn) {
   const text = btn.getAttribute('data-copy') || btn.closest('[data-copy]')?.getAttribute('data-copy');
   if (text) copyToClipboard(text, btn);

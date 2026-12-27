@@ -19,6 +19,8 @@ Pa okenn animation ki itilize backdrop-blur sou kontèn ki scroll
 
 ---
 
+> **Desanm 2026:** sit la pase nan tèm klè. Koulè ak konpozan ki anba yo se ansyen vèsyon an; sa ki valab la nan `CLAUDE.md` (Design System) ak `assets/css/global.css`. Règ pèfòmans yo toujou valab.
+
 ## 🎨 SYSTÈME KOULÈ
 
 ### Koulè Prensipal (Dark Theme)

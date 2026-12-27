@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- ═══ SEO ═══ -->
-  <title>Générateur Bio Instagram Business Gratuit | jenezbiznisou.online</title>
+  <title>Générateur de Bio Instagram | jenezbiznisou.online</title>
   <meta name="description"
     content="Créez une bio Instagram de 150 caractères pour votre entreprise : activité, ville et moyen de commander. Style professionnel, créatif ou kreyòl, à copier.">
   <meta name="keywords" content="bio instagram business haïti, créer bio instagram professionnel, bio instagram entrepreneur haïti, jenezbiznisou.online, marketing réseaux sociaux">
@@ -51,7 +51,7 @@
     }
 
     .bio-text-area {
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 16px;
@@ -75,12 +75,12 @@
     }
 
     .char-counter.warning {
-      color: #ff4444;
+      color: var(--error);
       font-weight: 700;
     }
 
     .btn-copy {
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       color: var(--text-secondary);
       padding: 8px 16px;
@@ -92,7 +92,7 @@
 
     .btn-copy:hover {
       background: var(--accent);
-      color: var(--bg-main);
+      color: #fff;
       border-color: var(--accent);
     }
 
@@ -181,17 +181,27 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label">Votre spécialité (1 phrase courte)</label>
-          <input class="form-input" type="text" id="specialty" placeholder="Ex: vente de vêtements pour femmes professionnelles">
+          <label class="form-label">Ce que vous vendez</label>
+          <input class="form-input" type="text" id="specialty" placeholder="Ex : gâteaux d'anniversaire sur commande" maxlength="90">
         </div>
 
         <div class="form-group">
-          <label class="form-label">CTA (Appel à l'action)</label>
+          <label class="form-label" for="ville">Ville ou zone (facultatif)</label>
+          <input class="form-input" type="text" id="ville" placeholder="Ex : Delmas" maxlength="40">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="detail">Prix ou délai (facultatif)</label>
+          <input class="form-input" type="text" id="detail" placeholder="Ex : dès 1 500 HTG, prêt en 48 h" maxlength="50">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Ce que le client doit faire</label>
           <select class="form-input" id="cta">
-            <option value="Cliquez sur le lien">Cliquer sur le lien bio</option>
-            <option value="Envoyez un WhatsApp">Envoyer un WhatsApp</option>
-            <option value="Visitez la boutique">Visiter la boutique</option>
-            <option value="Contactez-nous maintenant">Contactez-nous</option>
+            <option value="whatsapp">Écrire sur WhatsApp</option>
+            <option value="lien">Ouvrir le lien</option>
+            <option value="boutique">Passer à la boutique</option>
+            <option value="message">Envoyer un message Instagram</option>
           </select>
         </div>
 
@@ -206,18 +216,13 @@
         </div>
 
         <button class="btn btn-primary btn-full" onclick="generateBios()">
-          Générer 3 Bios
+          Créer la bio
         </button>
       </div>
 
       <div id="results-area" class="hidden">
         <div class="results-grid" id="bios-container">
           <!-- Bios will appear here -->
-        </div>
-        <div style="text-align: center; margin-top: 24px;">
-          <button class="btn btn-secondary" onclick="generateBios()">
-            Générer à nouveau
-          </button>
         </div>
       </div>
 
@@ -240,7 +245,7 @@
           target="_blank"
           rel="noopener"
           class="btn btn-sm"
-          style="background: #25D366; color: #fff; min-width: auto;"
+          style="background: #0B7A3F; color: #fff; min-width: auto;"
           onclick="trackEvent('whatsapp_click', {page: location.pathname})"
         >
           Rejwenn
@@ -311,84 +316,66 @@
 
   <script src="../../assets/js/global.js" defer></script>
   <script>
-    const TEMPLATES = {
-      Professional: [
-        "{name} | Expert {sector}\nOn vous aide à {specialty}\n{cta}",
-        "{sector} Solutions - {name}\nSpécialiste en {specialty}\nContactez-nous : {cta}",
-        "{name} : Votre partenaire {sector}\nService de qualité & {specialty}\nCliquez ici : {cta}"
-      ],
-      Fun: [
-        "{name} - Magie du {sector}\n{specialty}\nFaisons équipe ! {cta}",
-        "Plus qu'un {sector}, une passion.\n{name} - {specialty}\nViens voir ça ! {cta}",
-        "On fait du {sector} autrement.\n{name} : {specialty}\nRejoins l'aventure : {cta}"
-      ],
-      Kreyòl: [
-        "{name} - Lidè nan {sector}\nNou la pou nou {specialty}\nKlike la a : {cta}",
-        "Lakay se lakay ak {name}\nPi bon solisyon pou {specialty}\nVoye yon mesaj : {cta}",
-        "Bèl {sector}, pi bon pri ! {name}\nNou ede w nan {specialty}\nRejwenn nou sou : {cta}"
-      ],
-      Minimalist: [
-        "{name} • {sector}\n{specialty}\n{cta}",
-        "{name}\n{specialty}\n{cta}",
-        "L'essentiel du {sector}.\n{name} | {specialty}\n{cta}"
-      ]
+    const ACTIONS = {
+      whatsapp: { fr: 'Commandes sur WhatsApp', ht: 'Kòmande sou WhatsApp', fun: 'On prend les commandes sur WhatsApp' },
+      lien: { fr: 'Tout est dans le lien', ht: 'Klike sou lyen an', fun: 'La suite est dans le lien' },
+      boutique: { fr: 'Passez à la boutique', ht: 'Pase nan boutik la', fun: 'Passez nous voir à la boutique' },
+      message: { fr: 'Écrivez-nous en message', ht: 'Voye yon mesaj', fun: 'Un message et on vous répond' }
+    };
+    // Chak liy se yon moso. Liy ki manke enfòmasyon pa parèt.
+    const MODELES = {
+      Professional: [['{s}', '{v}', '{d}', '{cta}'], ['{n} | {v}', '{s}', '{d}', '{cta}'], ['{s}, {d}', '{v}', '{cta}']],
+      Fun: [['Ici : {s}', '📍 {v}', '{d}', '{cta}'], ['{s} ? Vous êtes au bon endroit', '{v} · {d}', '{cta}'], ['👋 {n}', '{s}', '{v} · {d}', '{cta}']],
+      'Kreyòl': [['{s}', 'Nou nan {v}', '{d}', '{cta}'], ['{n} | {v}', '{s}', '{d}', '{cta}'], ['W ap chèche {s}?', '{v} · {d}', '{cta}']],
+      Minimalist: [['{s} · {v}', '{cta}'], ['{n}', '{s}', '{cta}'], ['{s}', '{d}', '{v}']]
     };
 
-    function generateBios() {
-      const name = document.getElementById('name').value.trim() || 'Votre Business';
-      const sector = document.getElementById('sector').value;
-      const specialty = document.getElementById('specialty').value.trim() || 'le meilleur service de la zone';
-      const cta = document.getElementById('cta').value;
-      const style = document.getElementById('style').value;
-
-      const container = document.getElementById('bios-container');
-      container.innerHTML = '';
-
-      const selectedTemplates = TEMPLATES[style];
-      
-      selectedTemplates.forEach((tpl, index) => {
-        let bio = tpl
-          .replace(/{name}/g, name)
-          .replace(/{sector}/g, sector)
-          .replace(/{specialty}/g, specialty)
-          .replace(/{cta}/g, cta);
-
-        // Ensure max 150 chars (simple trim if needed, but templates are short)
-        if (bio.length > 150) {
-          bio = bio.substring(0, 147) + '...';
-        }
-
-        const card = document.createElement('div');
-        card.className = 'bio-card';
-        card.innerHTML = `
-          <div class="bio-text-area" id="bio-text-${index}">${bio}</div>
-          <div class="bio-meta">
-            <span class="char-counter ${bio.length > 140 ? 'warning' : ''}">${bio.length} / 150 caractères</span>
-            <button class="btn-copy" onclick="copyText('bio-text-${index}', this)">Copier la Bio</button>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-
-      document.getElementById('results-area').classList.remove('hidden');
-      document.getElementById('results-area').scrollIntoView({ behavior: 'smooth' });
-
-      trackEvent('generate_bios', { sector, style });
+    function composer(lignes, val) {
+      return lignes.map(ligne => {
+        if (!/\{/.test(ligne)) return ligne;
+        let texte = ligne;
+        ['v', 'd'].forEach(k => {
+          if (!val[k]) texte = texte.replace(new RegExp(`( \\| | · |, )\\{${k}\\}`), '').replace(new RegExp(`\\{${k}\\} · `), '');
+        });
+        if ((!val.v && texte.includes('{v}')) || (!val.d && texte.includes('{d}'))) return '';
+        texte = texte.replace(/\{(\w+)\}/g, (x, k) => val[k]);
+        return texte.charAt(0).toUpperCase() + texte.slice(1);
+      }).filter(Boolean);
     }
 
-    function copyText(id, btn) {
-      const text = document.getElementById(id).innerText;
-      navigator.clipboard.writeText(text).then(() => {
-        const oldText = btn.textContent;
-        btn.textContent = 'Copié !';
-        btn.style.background = '#25D366';
-        btn.style.color = '#fff';
-        setTimeout(() => {
-          btn.textContent = oldText;
-          btn.style.background = '';
-          btn.style.color = '';
-        }, 2000);
-      });
+    function generateBios() {
+      const nom = document.getElementById('name');
+      const spec = document.getElementById('specialty');
+      let ok = true;
+      if (!nom.value.trim()) { showInputError(nom, 'Écrivez un nom.'); ok = false; }
+      if (!spec.value.trim()) { showInputError(spec, 'Écrivez ce que vous vendez.'); ok = false; }
+      if (!ok) return;
+
+      const style = document.getElementById('style').value;
+      const langue = style === 'Kreyòl' ? 'ht' : style === 'Fun' ? 'fun' : 'fr';
+      const val = {
+        n: nom.value.trim(), s: spec.value.trim().replace(/[.\s]+$/, ''),
+        v: document.getElementById('ville').value.trim(), d: document.getElementById('detail').value.trim(),
+        cta: ACTIONS[document.getElementById('cta').value][langue]
+      };
+
+      const bios = [...new Set(MODELES[style].map(m => composer(m, val).join('\n')))];
+      document.getElementById('bios-container').innerHTML = bios.map(bio => {
+        const taille = [...bio].length;
+        const texte = escapeHtml(bio);
+        return `<div class="bio-card">
+          <div class="bio-text-area">${texte}</div>
+          <div class="bio-meta">
+            <span class="char-counter ${taille > 150 ? 'warning' : ''}">${taille} / 150 caractères${taille > 150 ? ' : trop long, raccourcissez un champ' : ''}</span>
+            <button class="btn-copy" onclick="copyText(this)" data-copy="${texte}">Copier la bio</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      const zone = document.getElementById('results-area');
+      zone.classList.remove('hidden');
+      zone.scrollIntoView({ behavior: 'smooth' });
+      trackEvent('tool_used', { tool_name: 'generateur_bio' });
     }
   </script>
 </body>

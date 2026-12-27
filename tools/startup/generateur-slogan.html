@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- ═══ SEO ═══ -->
-  <title>Générateur de Slogan d'Entreprise Haïti | jenezbiznisou.online</title>
+  <title>Générateur de Slogan d'Entreprise | jenezbiznisou.online</title>
   <meta name="description"
     content="Trouvez un slogan pour votre entreprise à partir de son nom, de son secteur et de ses valeurs. Huit propositions en français ou en kreyòl, prêtes à copier.">
   <meta name="keywords" content="générateur slogan entreprise, slogan business haïti gratuit, trouver slogan créatif, jenezbiznisou.online, marketing haïti">
@@ -69,7 +69,7 @@
       text-transform: uppercase;
       padding: 2px 8px;
       border-radius: 4px;
-      background: rgba(255, 255, 255, 0.1);
+      background: var(--bg-elevated);
       color: var(--text-secondary);
       margin-bottom: 8px;
     }
@@ -82,7 +82,7 @@
     }
 
     .btn-copy {
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
       color: var(--text-secondary);
       padding: 8px 16px;
@@ -95,7 +95,7 @@
 
     .btn-copy:hover {
       background: var(--accent);
-      color: var(--bg-main);
+      color: #fff;
       border-color: var(--accent);
     }
 
@@ -184,8 +184,8 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label">3 Valeurs Principales (séparées par une virgule)</label>
-          <input class="form-input" type="text" id="keywords" placeholder="Ex: rapide, professionnel, abordable" onkeydown="if(event.key==='Enter') generateSlogans()">
+          <label class="form-label">3 mots qui décrivent votre service (séparés par une virgule)</label>
+          <input class="form-input" type="text" id="keywords" placeholder="Ex : rapide, propre, ponctuel" onkeydown="if(event.key==='Enter') generateSlogans()">
         </div>
 
         <div class="form-group">
@@ -199,7 +199,7 @@
         </div>
 
         <button class="btn btn-primary btn-full" onclick="generateSlogans()">
-          📣 Générer des Slogans
+          Générer des Slogans
         </button>
       </div>
 
@@ -233,7 +233,7 @@
           target="_blank"
           rel="noopener"
           class="btn btn-sm"
-          style="background: #25D366; color: #fff; min-width: auto;"
+          style="background: #0B7A3F; color: #fff; min-width: auto;"
           onclick="trackEvent('whatsapp_click', {page: location.pathname})"
         >
           Rejwenn
@@ -303,103 +303,49 @@
 
   <script src="../../assets/js/global.js" defer></script>
   <script>
-    const TEMPLATES = {
-      Professional: [
-        "{name}, {v1} et {v2}.",
-        "{name} : Votre partenaire {v1}.",
-        "L'excellence du {sector} avec {name}.",
-        "{name}, l'engagement {v1}.",
-        "Innover pour votre {v1}. {name}.",
-        "{name} : La référence {sector} en Haïti.",
-        "Votre succès, notre priorité. {name}.",
-        "{name} — Professionnalisme {v1}."
-      ],
-      Emotional: [
-        "Où {v1} rencontre {v2}. C'est {name}.",
-        "Le coeur du {sector}, c'est {name}.",
-        "{name} : Parce que vous méritez le meilleur.",
-        "Plus qu'un {sector}, une famille. {name}.",
-        "{name} — Créateur de bonheur {v1}.",
-        "Vivre l'expérience {v2} avec {name}.",
-        "{name}, pour les moments qui comptent.",
-        "Votre sourire, notre mission. {name}."
-      ],
-      Energetic: [
-        "Booster votre {sector} avec {name}.",
-        "Passez à l'action. Choisissez {name} !",
-        "{name} : L'énergie {v1} au service du {sector}.",
-        "Visez plus haut. Visez {name}.",
-        "Dépassez vos limites avec {name}.",
-        "{name} : Rapidité, efficacité, {v1}.",
-        "Explosez vos résultats. {name}.",
-        "L'avenir du {sector} commence ici. {name}."
-      ],
-      Kreyòl: [
-        "{name} — paske {v1} se dwa pa w!",
-        "{name} : Pi {v1}, pi {v2}.",
-        "Lakay se lakay ak {name}.",
-        "{name} : Bizniss pa w, fyète pa n.",
-        "Nou la pou n sèvi w pi {v1}. {name}.",
-        "{name} — Solisyon {v1} pou tout Ayiti.",
-        "Ansanm pou n prive pi lwen. {name}.",
-        "{name} : Pi bon chwa pou {sector} ou."
-      ]
+    // {n}: non biznis la. {a} {b} {c}: mo moun nan bay yo.
+    const TONS = {
+      Professional: ["{n}. {A}, {b}, {c}.", "{n}, un service {a} et {b}.", "Un travail {a}, un prix annoncé d'avance. {n}.", "{A} aujourd'hui, {a} demain. {n}.", "{n}. Le travail {b}, chaque fois."],
+      Emotional: ["{n}, comme si c'était pour nous.", "{n}. On connaît votre nom, pas seulement votre commande.", "{A} et {b}, comme on le ferait pour la famille. {n}.", "Vous demandez, {n} écoute.", "Chez {n}, vous revenez parce que c'est {a}."],
+      Energetic: ["{n}. {A}, sans attendre.", "C'est {a}. C'est {b}. C'est {n}.", "Demandez. C'est fait. {n}.", "{n} : {a} du matin au soir.", "Plus {a} ? Essayez {n}."],
+      'Kreyòl': ["{n}. {A}, {b}, {c}.", "{n} : pi {a}, pi {b}.", "Ou mande, {n} fè l.", "{n}, sèvis {a}, pawòl serye.", "Lè w bezwen l {a}, rele {n}."]
+    };
+    const SECTEURS = {
+      Commerce: { fr: ["{n}. Le prix est écrit dessus.", "Vous le cherchez ? {n} l'a.", "{n}, la boutique qui répond.", "Commandez le matin, passez l'après-midi. {n}.", "{n}. Voyez, essayez, choisissez."], ht: ["{n}. Pri a ekri sou li.", "Sa w ap chèche a, {n} genyen l.", "{n}, boutik ki reponn ou.", "Gade, eseye, chwazi. {n}."] },
+      Services: { fr: ["{n}. Vous avez mieux à faire, on s'en occupe.", "Un appel, un devis, un rendez-vous. {n}.", "{n}, à l'heure prévue.", "Ce qui est promis est écrit. {n}.", "{n}. On finit ce qu'on commence."], ht: ["{n}. Nou vini lè nou di a.", "Yon apèl, epi {n} okipe rès la.", "Sa nou pwomèt, nou ekri l. {n}.", "{n}. Nou fini sa nou kòmanse."] },
+      Tech: { fr: ["{n}. La technologie expliquée simplement.", "Ça marche, même sur votre téléphone. {n}.", "{n}. Moins de clics, plus de ventes.", "Votre commerce en ligne, avec {n}.", "{n}. Un problème ? Une personne répond."], ht: ["{n}. Teknoloji san tèt chaje.", "Li mache sou telefòn ou. {n}.", "Mete biznis ou anliy ak {n}.", "Gen yon pwoblèm? {n} reponn."] },
+      'Beauté': { fr: ["{n}. Sortez comme vous aimez être vue.", "Votre rendez-vous commence à l'heure. {n}.", "{n}. Vos cheveux, votre choix.", "Prête pour samedi ? {n}.", "{n}. Le soin avant le style."], ht: ["{n}. Bèl jan w vle l la.", "Randevou w kòmanse alè. {n}.", "Ou pare pou samdi? {n}.", "{n}. Swen anvan stil."] },
+      Food: { fr: ["{n}. Votre repas chaud à midi pile.", "Le goût de la maison, sans la vaisselle. {n}.", "{n}. Cuisiné ce matin.", "Faim ? {n} est déjà en cuisine.", "{n}. Peu de plats, bien faits."], ht: ["{n}. Manje cho, midi tapan.", "Gou lakay, san lave veso. {n}.", "{n}. Nou kwit li maten an.", "Ou grangou? {n} deja sou dife a."] },
+      Construction: { fr: ["{n}. Mesuré deux fois, construit une fois.", "Un devis clair, un chantier propre. {n}.", "{n}. Des murs droits, des dates tenues.", "Votre maison avance chaque semaine. {n}.", "{n}. On vous montre où va votre argent."], ht: ["{n}. Nou mezire de fwa, nou bati yon fwa.", "Devi klè, chantye pwòp. {n}.", "{n}. Mi dwat, dat respekte.", "Kay ou avanse chak semèn. {n}."] },
+      Autre: { fr: ["{n}. On répond le jour même.", "Dites-nous le besoin, {n} fait le reste.", "{n}. Simple à demander, bien fait.", "Passez une fois, vous saurez. {n}.", "{n}. Du quartier, pour le quartier."], ht: ["{n}. Nou reponn menm jou a.", "Di nou sa w bezwen. {n} fè rès la.", "Pase yon fwa, w ap konnen. {n}.", "{n}. Moun katye a, pou katye a."] }
     };
 
     function generateSlogans() {
-      const name = document.getElementById('biz-name').value.trim() || 'Votre Business';
+      const champ = document.getElementById('biz-name');
+      const name = champ.value.trim();
+      if (!name) { showInputError(champ, "Écrivez le nom de l'entreprise."); return; }
       const sector = document.getElementById('sector').value;
       const tone = document.getElementById('tone').value;
-      const kwRaw = document.getElementById('keywords').value.trim();
-      
-      const kws = kwRaw ? kwRaw.split(',').map(s => s.trim()) : ['rapide', 'professionnel', 'abordable'];
-      const v1 = kws[0] || 'bon';
-      const v2 = kws[1] || 'sérieux';
-      const v3 = kws[2] || 'utile';
+      const ht = tone === 'Kreyòl';
+      const mots = document.getElementById('keywords').value.split(',').map(m => m.trim().toLowerCase()).filter((m, i, t) => m && t.indexOf(m) === i);
+      const defaut = ht ? ['rapid', 'pwòp', 'serye'] : ['rapide', 'propre', 'ponctuel'];
+      const [a, b, c] = [0, 1, 2].map(i => mots[i] || defaut.filter(d => !mots.some(m => m.startsWith(d)))[i - Math.min(i, mots.length)]);
+      const majuscule = t => t.charAt(0).toUpperCase() + t.slice(1);
+      const valeurs = { n: name, a, b, c, A: majuscule(a) };
 
-      const container = document.getElementById('slogans-container');
-      container.innerHTML = '';
+      const modeles = [...shuffle(SECTEURS[sector][ht ? 'ht' : 'fr']).slice(0, 4), ...shuffle(TONS[tone]).slice(0, 4)];
+      document.getElementById('slogans-container').innerHTML = modeles.map(m => {
+        const slogan = escapeHtml(majuscule(m.replace(/\{(\w)\}/g, (x, k) => valeurs[k])));
+        return `<div class="slogan-card">
+          <div class="slogan-text">${slogan}</div>
+          <button class="btn-copy" onclick="copyText(this)" data-copy="${slogan}">Copier</button>
+        </div>`;
+      }).join('');
 
-      // We generate 8 slogans
-      const selectedTemplates = TEMPLATES[tone];
-      
-      selectedTemplates.forEach(tpl => {
-        let slogan = tpl
-          .replace(/{name}/g, name)
-          .replace(/{sector}/g, sector.toLowerCase())
-          .replace(/{v1}/g, v1)
-          .replace(/{v2}/g, v2);
-
-        const card = document.createElement('div');
-        card.className = 'slogan-card';
-        card.innerHTML = `
-          <div class="slogan-content">
-            <span class="slogan-tag">${tone}</span>
-            <div class="slogan-text">${slogan}</div>
-          </div>
-          <button class="btn-copy" onclick="copyText('${slogan}', this)">Copier</button>
-        `;
-        container.appendChild(card);
-      });
-
-      document.getElementById('results-area').classList.remove('hidden');
-      document.getElementById('results-area').scrollIntoView({ behavior: 'smooth' });
-
-      trackEvent('generate_slogans', { sector, tone });
-    }
-
-    function copyText(text, btn) {
-      navigator.clipboard.writeText(text).then(() => {
-        const oldText = btn.textContent;
-        btn.textContent = 'Copié !';
-        btn.style.background = '#25D366';
-        btn.style.color = '#fff';
-        setTimeout(() => {
-          btn.textContent = oldText;
-          btn.style.background = '';
-          btn.style.color = '';
-        }, 2000);
-      });
+      const zone = document.getElementById('results-area');
+      zone.classList.remove('hidden');
+      zone.scrollIntoView({ behavior: 'smooth' });
+      trackEvent('tool_used', { tool_name: 'generateur_slogan' });
     }
   </script>
 </body>
