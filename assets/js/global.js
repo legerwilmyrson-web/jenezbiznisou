@@ -350,6 +350,7 @@ function trackEvent(eventName, params = {}) {
 const EVENTS = {
   TOOL_USED:         'tool_used',
   KOLONIH_CLICK:     'cta_kolonih_click',
+  AJANTIKA_CLICK:    'cta_ajantika_click',
   WHATSAPP_CLICK:    'whatsapp_click',
   RESULT_COPIED:     'result_copied',
   DOCUMENT_PRINTED:  'document_printed',
@@ -391,6 +392,13 @@ function initCTATracking() {
   document.querySelectorAll('a[href*="kolonih.com"]').forEach(link => {
     link.addEventListener('click', () => {
       trackEvent(EVENTS.KOLONIH_CLICK, {
+        page: window.location.pathname
+      });
+    });
+  });
+  document.querySelectorAll('a[href*="ajantika.app"]').forEach(link => {
+    link.addEventListener('click', () => {
+      trackEvent(EVENTS.AJANTIKA_CLICK, {
         page: window.location.pathname
       });
     });

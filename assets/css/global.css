@@ -28,6 +28,7 @@
   --tuile-bleue:    #DCE3FA;
   --tuile-verte:    #C9F3F1;
   --tuile-rouge:    #FBD9DC;
+  --tuile-violette: #E6DCFA;
 
   /* Tèks */
   --text-primary:   #111214;
@@ -555,6 +556,8 @@ h1, h2, h3 { text-wrap: balance; }
   margin-top: var(--space-10);
 }
 
+.cta-kolonih.cta-ajantika { background: #DDF5EA; margin-top: var(--space-4); }
+
 .cta-kolonih-text {
   flex: 1;
   min-width: 200px;
@@ -576,13 +579,21 @@ h1, h2, h3 { text-wrap: balance; }
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 16px 20px;
+  padding: 20px 24px;
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  justify-content: space-between;
+  gap: var(--space-4);
   flex-wrap: wrap;
   margin-top: var(--space-4);
 }
+
+.cta-whatsapp p { flex: 1; min-width: 200px; }
+
+/* Menm lajè pou 2 bouton yo: yo aliyen youn anba lòt */
+.cta-kolonih .btn,
+.cta-whatsapp a.btn,
+.cta-whatsapp a.btn-whatsapp { min-width: 184px; min-height: 48px; justify-content: center; font-size: var(--text-base); text-decoration: none; }
 
 .cta-whatsapp a {
   color: #0B6B3A;

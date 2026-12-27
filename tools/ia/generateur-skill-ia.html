@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ═══ SEO ═══ -->
+  <title>Créer une Skill pour IA (SKILL.md) | jenezbiznisou</title>
+  <meta name="description"
+    content="Créez une skill pour Claude, Codex ou Cursor sans écrire de code. Partez d&#x27;un modèle, décrivez vos étapes et téléchargez le fichier SKILL.md prêt à installer.">
+  <meta name="keywords" content="créer skill claude, générateur skill.md, agent skills français, skill ia gratuit">
+  <link rel="canonical" href="https://jenezbiznisou.online/tools/ia/generateur-skill-ia">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Créer une Skill pour IA (SKILL.md)">
+  <meta property="og:description" content="Créez une skill pour Claude, Codex ou Cursor sans écrire de code. Partez d&#x27;un modèle, décrivez vos étapes et téléchargez le fichier SKILL.md prêt à installer.">
+  <meta property="og:url" content="https://jenezbiznisou.online/tools/ia/generateur-skill-ia">
+  <meta property="og:site_name" content="jenezbiznisou.online">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../assets/css/global.css">
+
+  <style>
+    .atelier { display: grid; gap: 20px; }
+    .atelier > * { min-width: 0; }
+    @media (min-width: 960px) { .atelier { grid-template-columns: 1fr 1fr; align-items: start; } .resultat { position: sticky; top: 84px; } }
+    .modeles { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; border: 0; }
+    .modeles legend { margin-bottom: 8px; }
+    .modeles button { min-height: 44px; padding: 8px 16px; border: 1px solid var(--border-accent); border-radius: 999px; background: var(--bg-card); color: var(--text-primary); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+    .modeles button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+    .form-textarea.court { min-height: 72px; max-height: 320px; field-sizing: content; }
+    .etapes { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 10px; }
+    .etape { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .etape-boutons { display: flex; gap: 4px; align-items: start; }
+    .etape-boutons button { width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elevated); color: var(--text-primary); cursor: pointer; }
+    .etape-boutons button:disabled { opacity: .35; cursor: default; }
+    @media (max-width: 520px) { .etape { grid-template-columns: 1fr; } .etape-boutons { justify-content: flex-end; } .etape-boutons button { width: 44px; height: 44px; } }
+    .fichier { margin: 0 0 16px; padding: 16px; max-height: 460px; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-elevated); font-family: ui-monospace, Consolas, monospace; font-size: .8125rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .controles { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 6px; font-size: var(--text-sm); }
+    .controles li { padding-left: 24px; position: relative; color: var(--text-secondary); }
+    .controles li::before { content: '✓'; position: absolute; left: 0; color: var(--success); }
+    .controles li.a-revoir { color: var(--or-texte); }
+    .controles li.a-revoir::before { content: '!'; left: 4px; font-weight: 700; color: inherit; }
+    .boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+    .titre-bloc { margin: 0 0 14px; font-size: 1.125rem; font-weight: 600; }
+  </style>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZE70LH5G8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-8ZE70LH5G8');
+  </script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23F5A623'/><text y='.9em' font-size='80' x='50%' text-anchor='middle' fill='white'>J</text></svg>">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Navigation principale">
+      <div class="container">
+        <a href="/" class="navbar-logo">
+          jenezbiznisou<span>.online</span>
+        </a>
+
+        <ul class="navbar-links" role="list">
+          <li><a href="/#finance">Finance</a></li>
+          <li><a href="/#documents">Documents</a></li>
+          <li><a href="/#pdf">PDF</a></li>
+          <li><a href="/#startup">Startup</a></li>
+          <li><a href="/#digital">Digital</a></li>
+          <li><a href="/#ia">IA</a></li>
+        </ul>
+
+        <button class="navbar-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" role="menu">
+      <a href="/#finance" role="menuitem">Finance</a>
+      <a href="/#documents" role="menuitem">Documents</a>
+      <a href="/#pdf" role="menuitem">PDF</a>
+      <a href="/#startup" role="menuitem">Startup</a>
+      <a href="/#digital" role="menuitem">Digital</a>
+      <a href="/#ia" role="menuitem">IA</a>
+      <a href="https://kolonih.com" target="_blank" rel="noopener" role="menuitem">Kolonih.com</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a>
+        <span aria-hidden="true">›</span>
+        <a href="/#ia">IA</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Créer une skill</span>
+      </nav>
+
+      <section class="tool-hero">
+        <h1>Créer une Skill pour votre IA</h1>
+        <p>Expliquez une tâche une seule fois. Votre IA la refait ensuite avec vos règles, sans tout redemander.</p>
+      </section>
+
+      <fieldset class="modeles" id="modeles">
+        <legend class="form-label">Partir d'un modèle</legend>
+        <button type="button" data-modele="whatsapp" aria-pressed="false">Répondre aux clients</button>
+        <button type="button" data-modele="devis" aria-pressed="false">Préparer un devis</button>
+        <button type="button" data-modele="publications" aria-pressed="false">Écrire des publications</button>
+        <button type="button" data-modele="relance" aria-pressed="false">Relancer un impayé</button>
+        <button type="button" data-modele="produit" aria-pressed="false">Fiche produit</button>
+        <button type="button" data-modele="reunion" aria-pressed="false">Compte rendu</button>
+        <button type="button" data-modele="vide" aria-pressed="false">Page blanche</button>
+      </fieldset>
+
+      <div class="atelier">
+        <form class="tool-card" id="formulaire" onsubmit="return false">
+          <h2 class="titre-bloc">Votre skill</h2>
+          <div class="form-group">
+            <label class="form-label" for="nom">Nom</label>
+            <input class="form-input" type="text" id="nom" maxlength="64" placeholder="Ex : preparer-devis" autocomplete="off">
+            <span class="form-hint">Lettres sans accent, chiffres et tirets. Le reste est corrigé tout seul.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="quoi">Que fait-elle ?</label>
+            <textarea class="form-textarea court" id="quoi" maxlength="500" placeholder="Ex : Prépare un devis clair avec quantités, prix et conditions."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="quand">Quand l'IA doit-elle s'en servir ?</label>
+            <textarea class="form-textarea court" id="quand" maxlength="480" placeholder="Ex : un client demande un prix ou envoie une liste d&#x27;articles"></textarea>
+            <span class="form-hint">Mettez les mots que vous tapez vraiment : l'IA les cherche pour savoir quand ouvrir la skill.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contexte">Ce qu'elle doit savoir (facultatif)</label>
+            <textarea class="form-textarea court" id="contexte" maxlength="3000" placeholder="Ex : Nous vendons des tentes et des chaises à Delmas. Prix en gourdes."></textarea>
+          </div>
+          <div class="form-group" role="group" aria-labelledby="titre-etapes">
+            <span class="form-label" id="titre-etapes">Les étapes, dans l'ordre</span>
+            <ol class="etapes" id="etapes"></ol>
+            <button class="btn btn-sm btn-secondary" id="btn-etape" type="button">Ajouter une étape</button>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regles">Règles à respecter (une par ligne)</label>
+            <textarea class="form-textarea court" id="regles" maxlength="3000" placeholder="Ex : Ne jamais inventer un prix."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="demande">Exemple de demande (facultatif)</label>
+            <textarea class="form-textarea court" id="demande" maxlength="1500" placeholder="Ex : Combien pour 50 chaises samedi ?"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reponse">Bonne réponse à cette demande</label>
+            <textarea class="form-textarea court" id="reponse" maxlength="3000" placeholder="Ex : Bonjour ! 50 chaises pour samedi, c&#x27;est possible…"></textarea>
+          </div>
+        </form>
+
+        <section class="tool-card resultat" aria-labelledby="titre-fichier">
+          <h2 class="titre-bloc" id="titre-fichier">SKILL.md</h2>
+          <pre class="fichier" id="fichier" tabindex="0" aria-labelledby="titre-fichier"></pre>
+          <ul class="controles" id="controles"></ul>
+          <div class="boutons">
+            <button class="btn btn-primary" id="btn-zip" type="button">Télécharger la skill</button>
+            <button class="btn btn-secondary" id="btn-copier" type="button">Copier le texte</button>
+            <button class="btn btn-ghost" id="btn-effacer" type="button">Tout effacer</button>
+          </div>
+          <p class="form-hint" style="margin-top: 12px;">Rien n'est envoyé. Le brouillon reste dans ce navigateur jusqu'à « Tout effacer ».</p>
+        </section>
+      </div>
+
+      <div class="cta-kolonih" style="margin-top: 60px;">
+        <div class="cta-kolonih-text">
+          <p>Vous vendez un ebook, une formation ou un modèle ?</p>
+          <strong>Ouvrez une boutique sur Kolonih.com</strong>
+        </div>
+        <a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-primary">Voir Kolonih.com</a>
+      </div>
+
+      <!-- ── CTA WHATSAPP ── -->
+      <div class="cta-kolonih cta-ajantika">
+        <div class="cta-kolonih-text">
+          <p>Des messages sur WhatsApp, des commentaires sur Instagram ?</p>
+          <strong>Ajantika y répond à votre place</strong>
+        </div>
+        <a href="https://ajantika.app/?utm_source=jenezbiznisou" target="_blank" rel="noopener" class="btn btn-primary">Essai de 7 jours</a>
+      </div>
+
+      <div class="cta-whatsapp">
+        
+        <p style="margin:0; color: var(--text-secondary); font-size: var(--text-sm);">
+          Recevez <strong style="color: var(--text-primary);">1 conseil business gratuit par semaine</strong> sur WhatsApp
+        </p>
+        <a
+          href="https://wa.me/50932049515?text=Bonjour%2C+je+veux+recevoir+les+conseils+business+gratuits"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-sm"
+          style="background: #0B7A3F; color: #fff;"
+          onclick="trackEvent('whatsapp_click', {page: location.pathname})"
+        >
+          Rejoindre
+        </a>
+      </div>
+
+      <section class="seo-content">
+        <h2>Qu'est-ce qu'une skill ?</h2>
+        <p>Une skill est un dossier qui contient un fichier de consignes, SKILL.md. L'IA lit d'abord son nom et sa description. Quand votre demande correspond, elle ouvre le reste et suit vos étapes. C'est comme montrer un travail à un nouvel employé : vous l'expliquez bien une fois, puis il le refait de la même façon.</p>
+
+        <h2>Comment installer la skill ?</h2>
+        <ul>
+          <li><strong>Claude (site et application) :</strong> envoyez le fichier ZIP depuis <a href="https://claude.ai/plugins" target="_blank" rel="noopener">claude.ai/plugins</a>, ou depuis Customize &gt; Skills si vous voyez ce menu. L'exécution de code doit être activée dans les réglages.</li>
+          <li><strong>Claude Code :</strong> décompressez le dossier dans <code>.claude/skills/</code> de votre projet, ou dans <code>~/.claude/skills/</code> pour tous vos projets.</li>
+          <li><strong>Codex :</strong> décompressez-le dans <code>.agents/skills/</code>.</li>
+          <li><strong>Autre IA :</strong> utilisez « Copier le texte » et collez-le au début de la conversation.</li>
+        </ul>
+
+        <h2>Comment écrire une bonne skill ?</h2>
+        <p>Choisissez une seule tâche. Une skill « marketing » reste vague, une skill « écrire une publication pour un nouveau produit » donne un résultat régulier. Écrivez les étapes comme vous les feriez vous-même, puis ajoutez un vrai exemple de demande avec la réponse que vous auriez donnée : c'est souvent la partie la plus utile. Testez ensuite avec trois demandes réelles et corrigez l'étape qui pose problème.</p>
+
+        <h2>Ce qu'il ne faut pas mettre dedans</h2>
+        <p>N'écrivez ni mot de passe, ni clé d'accès, ni données privées d'un client : toute personne qui reçoit le fichier peut le lire. Une IA peut aussi se tromper malgré de bonnes consignes. Relisez toujours un prix, une date ou un message important avant l'envoi.</p>
+
+        <h2>Où trouver des skills déjà faites ?</h2>
+        <p>Le site <a href="https://www.skills.sh/" target="_blank" rel="noopener">skills.sh</a> classe des skills publiques, surtout pour les développeurs. Lisez le contenu avant d'en installer une : elle peut demander à votre IA d'exécuter des commandes. Le format suit le <a href="https://agentskills.io/specification" target="_blank" rel="noopener">standard ouvert Agent Skills</a>.</p>
+      </section>
+
+      <section class="related-tools">
+        <h3>Autres outils</h3>
+        <div class="related-tools-grid">
+          <a href="../startup/generateur-caption-reseaux-sociaux.html" class="tool-card">
+            <span class="tool-card-title">Captions</span>
+            <span class="tool-card-desc">Des textes pour vos publications.</span>
+          </a>
+          <a href="../documents/generateur-devis.html" class="tool-card">
+            <span class="tool-card-title">Devis</span>
+            <span class="tool-card-desc">Prix, quantités et conditions pour un client.</span>
+          </a>
+          <a href="../startup/generateur-idee-business.html" class="tool-card">
+            <span class="tool-card-title">Idées de business</span>
+            <span class="tool-card-desc">Selon votre budget et vos compétences.</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <strong>jenezbiznisou.online</strong> — Outils gratuits pour entrepreneurs<br>
+          <span>© 2026 Créé par <a href="https://redprintsolution.com" target="_blank" rel="noopener">REDPRINT SOLUTION</a> | Haïti</span>
+        </div>
+        <nav class="footer-links" aria-label="Liens footer">
+          <a href="https://kolonih.com" target="_blank" rel="noopener">Kolonih.com</a>
+          <a href="/">Tous les outils</a>
+          <a href="/#finance">Finance</a>
+          <a href="/politique-confidentialite.html">Confidentialité</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="../../assets/js/global.js" defer></script>
+  <script>
+    /* Modèl yo: tèks ki nan [ ] se sa moun nan dwe ranpli */
+    const MODELES = {
+      vide: { nom: '', quoi: '', quand: '', contexte: '', etapes: ['', ''], regles: '', demande: '', reponse: '' },
+      whatsapp: {
+        nom: 'repondre-clients',
+        quoi: 'Rédige une réponse courte et polie au message d\'un client, avec les informations de l\'entreprise.',
+        quand: 'l\'utilisateur colle un message de client, ou demande de répondre sur WhatsApp, Instagram ou Facebook',
+        contexte: 'Entreprise : [nom et activité]\nHoraires : [jours et heures]\nLivraison : [zones, prix, délai]\nPaiement : [moyens acceptés]',
+        etapes: ['Repérer ce que le client demande : prix, stock, livraison, délai ou plainte.', 'Répondre d\'abord à sa question, avec les informations ci-dessus.', 'S\'il manque une information pour vendre, poser une seule question.', 'Finir par la prochaine action : réserver, payer ou envoyer l\'adresse.'],
+        regles: 'Écrire dans la langue du client.\nCinq lignes maximum.\nNe jamais inventer un prix, un stock ou un délai : écrire [à vérifier].\nPour une plainte, s\'excuser une fois et proposer une solution.',
+        demande: 'Bonjour, vous livrez à Pétion-Ville ? C\'est combien le sac noir ?',
+        reponse: 'Bonjour ! Oui, nous livrons à Pétion-Ville. Le sac noir est à [prix] et la livraison à [prix]. Voulez-vous que je vous en réserve un ?'
+      },
+      devis: {
+        nom: 'preparer-devis',
+        quoi: 'Prépare un devis clair avec quantités, prix unitaires, total et conditions.',
+        quand: 'l\'utilisateur demande un devis, une proforma ou un prix pour une liste d\'articles ou un travail',
+        contexte: 'Entreprise : [nom, téléphone, adresse]\nPrix habituels : [article : prix]\nMonnaie : gourdes (HTG)\nAcompte demandé : [pourcentage]',
+        etapes: ['Relever le nom du client, les articles ou travaux, les quantités et la date voulue.', 'Demander les informations manquantes avant de calculer.', 'Faire un tableau : description, quantité, prix unitaire, montant.', 'Calculer le sous-total, la livraison, la taxe si elle s\'applique, puis le total.', 'Ajouter l\'acompte, le délai et la durée de validité du devis.', 'Refaire l\'addition une deuxième fois avant de donner le résultat.'],
+        regles: 'Utiliser seulement les prix donnés.\nNe pas ajouter de taxe sans demander.\nSignaler tout prix manquant au lieu de l\'estimer.',
+        demande: 'Devis pour Mme Pierre : 50 chaises et 5 tables, samedi 12.',
+        reponse: 'Tableau avec les deux lignes, total, acompte de [pourcentage], validité de 15 jours, puis une phrase pour confirmer la date.'
+      },
+      publications: {
+        nom: 'ecrire-publications',
+        quoi: 'Écrit une publication pour Facebook, Instagram ou un statut WhatsApp à partir d\'un produit ou d\'une nouvelle.',
+        quand: 'l\'utilisateur demande un post, une légende, un statut ou un texte pour les réseaux',
+        contexte: 'Entreprise : [nom et activité]\nClients : [qui achète et pourquoi]\nTon : [simple, chaleureux, sérieux]\nCommander : [numéro ou lien]',
+        etapes: ['Demander le produit, le prix et le but de la publication s\'ils manquent.', 'Écrire une première ligne qui dit l\'avantage concret pour le client.', 'Donner deux ou trois détails vérifiables : taille, matière, délai, prix.', 'Finir par une seule action : écrire, commander ou passer.', 'Proposer deux versions différentes.'],
+        regles: 'Pas de promesse exagérée ni de fausse urgence.\nDeux emojis maximum.\nTrois hashtags maximum.\nPhrases courtes, lisibles sur un téléphone.',
+        demande: 'Un post pour les nouvelles sandales en cuir, 2 500 HTG.',
+        reponse: 'Des sandales en cuir cousues à la main, faites pour marcher toute la journée. Du 36 au 42, 2 500 HTG. Écrivez-nous votre pointure sur WhatsApp.'
+      },
+      relance: {
+        nom: 'relancer-impayes',
+        quoi: 'Écrit un message de relance adapté au retard de paiement d\'un client.',
+        quand: 'l\'utilisateur parle d\'une facture impayée, d\'un retard de paiement ou d\'un client qui n\'a pas payé',
+        contexte: 'Entreprise : [nom]\nMoyens de paiement : [liste]\nPersonne à contacter : [nom et téléphone]',
+        etapes: ['Demander le nom du client, le montant, la date prévue et les relances déjà faites.', 'Moins de 7 jours de retard : rappel amical.', 'De 7 à 30 jours : message ferme avec une nouvelle date précise.', 'Plus de 30 jours : proposer un paiement en plusieurs fois et demander une réponse écrite.', 'Rappeler le montant, le numéro de facture et le moyen de payer.'],
+        regles: 'Rester respectueux, sans menace ni humiliation.\nNe jamais écrire à une autre personne que le client.\nNe pas citer de loi ou de frais sans mon accord.',
+        demande: 'Jean doit 15 000 HTG depuis 10 jours, facture 042.',
+        reponse: 'Bonjour Jean, la facture 042 de 15 000 HTG était prévue il y a 10 jours. Pouvez-vous la régler avant vendredi ? S\'il y a une difficulté, dites-le-moi et nous trouverons une date.'
+      },
+      produit: {
+        nom: 'fiche-produit',
+        quoi: 'Rédige une fiche produit complète pour une boutique en ligne ou un catalogue.',
+        quand: 'l\'utilisateur demande une description, une fiche ou un texte de vente pour un produit',
+        contexte: 'Boutique : [nom et type de produits]\nClients : [qui achète]\nLivraison et retour : [conditions]',
+        etapes: ['Lister ce que je sais du produit et demander les détails manquants.', 'Écrire un titre clair avec le type de produit et sa caractéristique principale.', 'Expliquer en deux phrases à quoi il sert et pour qui.', 'Ajouter une liste : dimensions, matière, contenu, entretien.', 'Répondre aux deux questions que les clients posent le plus.'],
+        regles: 'Ne rien affirmer que je n\'ai pas donné.\nPas de superlatif sans preuve.\n150 mots maximum.',
+        demande: 'Fiche pour un sac en paille fait main, 40 cm, doublure en coton.',
+        reponse: 'Titre, deux phrases de présentation, liste des caractéristiques, puis « Peut-on le laver ? » et « Quel poids supporte-t-il ? » avec [à vérifier] si je n\'ai pas répondu.'
+      },
+      reunion: {
+        nom: 'compte-rendu-reunion',
+        quoi: 'Transforme des notes ou une transcription de réunion en compte rendu avec décisions et tâches.',
+        quand: 'l\'utilisateur colle des notes de réunion ou demande un compte rendu ou un résumé d\'appel',
+        contexte: 'Équipe : [noms et rôles]',
+        etapes: ['Lire toutes les notes avant d\'écrire.', 'Résumer le sujet en deux phrases.', 'Lister les décisions prises.', 'Faire un tableau des tâches : quoi, qui, pour quand.', 'Lister les questions encore ouvertes.'],
+        regles: 'Ne pas transformer une idée en décision.\nÉcrire « non précisé » si une tâche n\'a pas de responsable ou de date.\nUne page maximum.',
+        demande: 'Notes : Marie voit le fournisseur lundi, on garde le prix, logo pas encore choisi.',
+        reponse: 'Décision : prix inchangé. Tâche : Marie contacte le fournisseur, lundi. Question ouverte : choix du logo.'
+      }
+    };
+    const CHAMPS = ['nom', 'quoi', 'quand', 'contexte', 'regles', 'demande', 'reponse'];
+    const CLE = 'brouillon-skill';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const $ = id => document.getElementById(id);
+      let etapes = [], modele = 'vide', modifie = false;
+
+      const nomPropre = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 64).replace(/-+$/, '');
+      const val = id => $(id).value.trim();
+      const ligne = t => t.replace(/\s+/g, ' ').trim();
+      const phrase = t => /[.!?…]$/.test(t) ? t : t + '.';
+
+      function description() {
+        const quoi = ligne(val('quoi')), quand = ligne(val('quand')).replace(/^(à utiliser )?(quand|lorsque|si)\s+/i, '');
+        // Balises XML entèdi nan deskripsyon an
+        return [quoi && phrase(quoi), quand && phrase('À utiliser quand ' + quand)].filter(Boolean).join(' ').replace(/<\/?[a-z][^>]*>/gi, '').replace(/[<>]/g, '');
+      }
+
+      function corps() {
+        const nom = nomPropre(val('nom')).replace(/-/g, ' ');
+        const parties = ['# ' + (nom ? nom[0].toUpperCase() + nom.slice(1) : 'Ma skill')];
+        const liste = etapes.map(ligne).filter(Boolean), regles = val('regles').split('\n').map(r => ligne(r).replace(/^[-*•]\s*/, '')).filter(Boolean);
+        if (val('contexte')) parties.push('## Contexte\n\n' + val('contexte').split('\n').map(l => l.trim()).filter(Boolean).map(l => '- ' + l.replace(/^[-*•]\s*/, '')).join('\n'));
+        if (liste.length) parties.push('## Étapes\n\n' + liste.map((e, i) => `${i + 1}. ${e}`).join('\n'));
+        if (regles.length) parties.push('## Règles\n\n' + regles.map(r => '- ' + r).join('\n'));
+        if (val('demande') || val('reponse')) parties.push('## Exemple' + (val('demande') ? '\n\n**Demande :** ' + val('demande') : '') + (val('reponse') ? '\n\n**Bonne réponse :** ' + val('reponse') : ''));
+        return parties.join('\n\n') + '\n';
+      }
+
+      // JSON.stringify bay yon tèks ant gimè ki toujou valab an YAML
+      const fichier = () => `---\nname: ${nomPropre(val('nom')) || 'ma-skill'}\ndescription: ${JSON.stringify(description())}\n---\n\n${corps()}`;
+
+      function controles() {
+        const tout = CHAMPS.map(val).join('\n') + '\n' + etapes.join('\n');
+        const n = etapes.filter(e => e.trim()).length, trous = (tout.match(/\[[^\]\n]+\]/g) || []).filter(t => !/vérifier/.test(t)).length;
+        const nom = nomPropre(val('nom'));
+        const l = [];
+        l.push(!nom ? [0, 'Donnez un nom à la skill.'] : /claude|anthropic/.test(nom) ? [0, 'Claude refuse les noms qui contiennent « claude » ou « anthropic ».'] : [1, 'Nom valide']);
+        l.push(val('quoi') && val('quand') ? [1, 'La description dit quoi faire et quand'] : [0, 'Dites ce que fait la skill et quand s\'en servir.']);
+        l.push(n >= 2 ? [1, n + ' étapes'] : [0, 'Écrivez au moins deux étapes.']);
+        l.push(val('demande') && val('reponse') ? [1, 'Un exemple complet'] : [0, 'Ajoutez un exemple : l\'IA imite mieux qu\'elle ne devine.']);
+        if (trous) l.push([0, `${trous} passage${trous > 1 ? 's' : ''} entre [ ] à remplacer par vos informations.`]);
+        if (/(\bsk-[\w-]{12,}|\bghp_\w{12,}|\bAKIA[A-Z0-9]{12,}|(mot de passe|password|api[ _-]?key|clé api)\s*[:=]\s*\S+)/i.test(tout)) l.push([0, 'Retirez le mot de passe ou la clé : le fichier est lisible par tous.']);
+        return l;
+      }
+
+      function actualiser() {
+        $('fichier').textContent = fichier();
+        $('controles').replaceChildren(...controles().map(([ok, texte]) => {
+          const li = document.createElement('li');
+          li.textContent = texte;
+          if (!ok) li.className = 'a-revoir';
+          return li;
+        }));
+        document.querySelectorAll('[data-modele]').forEach(b => b.setAttribute('aria-pressed', b.dataset.modele === modele));
+      }
+
+      function garder() {
+        modifie = true;
+        try { localStorage.setItem(CLE, JSON.stringify({ modele, etapes, ...Object.fromEntries(CHAMPS.map(c => [c, $(c).value])) })); } catch (e) { /* navigasyon prive */ }
+      }
+
+      function dessinerEtapes(focus) {
+        $('etapes').replaceChildren(...etapes.map((texte, i) => {
+          const li = document.createElement('li');
+          li.className = 'etape';
+          const zone = document.createElement('textarea');
+          zone.className = 'form-textarea court';
+          zone.maxLength = 1000;
+          zone.value = texte;
+          zone.placeholder = i ? 'Et ensuite ?' : 'Ex : Relever les articles et les quantités.';
+          zone.setAttribute('aria-label', 'Étape ' + (i + 1));
+          zone.addEventListener('input', () => { etapes[i] = zone.value; garder(); actualiser(); });
+          const boutons = document.createElement('div');
+          boutons.className = 'etape-boutons';
+          const bouton = (signe, aria, non, faire) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = signe;
+            b.disabled = non;
+            b.setAttribute('aria-label', `${aria} l'étape ${i + 1}`);
+            b.addEventListener('click', () => { const f = faire(); garder(); dessinerEtapes(f); actualiser(); });
+            boutons.append(b);
+          };
+          const deplacer = d => () => { [etapes[i], etapes[i + d]] = [etapes[i + d], etapes[i]]; return i + d; };
+          bouton('↑', 'Monter', i === 0, deplacer(-1));
+          bouton('↓', 'Descendre', i === etapes.length - 1, deplacer(1));
+          bouton('×', 'Retirer', etapes.length === 1, () => { etapes.splice(i, 1); return Math.min(i, etapes.length - 1); });
+          li.append(zone, boutons);
+          return li;
+        }));
+        if (focus !== undefined) $('etapes').children[focus].querySelector('textarea').focus();
+      }
+
+      function remplir(d, nomModele) {
+        CHAMPS.forEach(c => { $(c).value = typeof d[c] === 'string' ? d[c] : ''; });
+        etapes = Array.isArray(d.etapes) && d.etapes.length ? d.etapes.map(String) : [''];
+        modele = nomModele;
+        clearErrors($('formulaire'));
+        dessinerEtapes();
+        actualiser();
+      }
+
+      const oublier = () => { modifie = false; try { localStorage.removeItem(CLE); } catch (e) { /* navigasyon prive */ } };
+
+      $('modeles').addEventListener('click', e => {
+        const b = e.target.closest('[data-modele]');
+        if (!b || (modifie && !confirm('Remplacer votre texte par ce modèle ?'))) return;
+        oublier();
+        remplir(MODELES[b.dataset.modele], b.dataset.modele);
+      });
+      CHAMPS.forEach(c => $(c).addEventListener('input', () => { garder(); actualiser(); }));
+      $('nom').addEventListener('change', () => { $('nom').value = nomPropre(val('nom')); actualiser(); });
+      $('btn-etape').addEventListener('click', () => { etapes.push(''); garder(); dessinerEtapes(etapes.length - 1); actualiser(); });
+      $('btn-effacer').addEventListener('click', () => {
+        if (modifie && !confirm('Effacer tout votre texte ?')) return;
+        oublier();
+        remplir(MODELES.vide, 'vide');
+      });
+
+      function valide() {
+        clearErrors($('formulaire'));
+        for (const [id, message] of [['nom', 'Donnez un nom à la skill.'], ['quoi', 'Dites ce que fait la skill.'], ['quand', 'Dites quand l\'IA doit s\'en servir.']]) {
+          if (!(id === 'nom' ? nomPropre(val('nom')) : val(id))) { showInputError($(id), message); $(id).focus(); return false; }
+        }
+        if (!etapes.some(t => t.trim())) { showToast('Écrivez au moins une étape.', 'error'); $('etapes').querySelector('textarea').focus(); return false; }
+        return true;
+      }
+
+      $('btn-copier').addEventListener('click', () => {
+        if (!valide()) return;
+        copyToClipboard(fichier(), $('btn-copier'));
+        trackEvent('tool_used', { tool_name: 'skill_ia', type: 'copier' });
+      });
+
+      $('btn-zip').addEventListener('click', async () => {
+        if (!valide()) return;
+        if (!window.JSZip) return showToast('Le module ZIP n\'a pas pu charger. Copiez le texte à la place.', 'error', 5000);
+        const nom = nomPropre(val('nom'));
+        const zip = new JSZip();
+        zip.file(nom + '/SKILL.md', fichier());
+        const url = URL.createObjectURL(await zip.generateAsync({ type: 'blob' }));
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = nom + '.zip';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        showToast('Skill téléchargée. Voyez plus bas comment l\'installer.', 'success', 5000);
+        trackEvent('tool_used', { tool_name: 'skill_ia', type: modele });
+      });
+
+      // Yon modèl nan lyen an pase anvan; bouyon an rete sere jiskaske moun nan chanje yon bagay
+      const voulu = new URLSearchParams(location.search).get('modele');
+      let brouillon = null;
+      try { brouillon = JSON.parse(localStorage.getItem(CLE)); } catch (e) { /* bouyon kase */ }
+      if (Object.hasOwn(MODELES, voulu || '')) remplir(MODELES[voulu], voulu);
+      else if (brouillon) { remplir(brouillon, Object.hasOwn(MODELES, brouillon.modele || '') ? brouillon.modele : 'vide'); modifie = true; }
+      else remplir(MODELES.vide, 'vide');
+    });
+  </script>
+</body>
+</html>

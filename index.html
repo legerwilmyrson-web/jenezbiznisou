@@ -8,7 +8,7 @@
   <!-- ═══ SEO ═══ -->
   <title>Outils Gratuits pour Entrepreneurs | jenezbiznisou.online</title>
   <meta name="description"
-    content="39 outils gratuits pour les entrepreneurs en Haïti : facture, devis, reçu, bénéfice, TCA, QR Code, PDF et photos. Sans compte, directement dans le navigateur.">
+    content="40 outils gratuits pour les entrepreneurs en Haïti : facture, devis, reçu, bénéfice, TCA, QR Code, PDF et photos. Sans compte, directement dans le navigateur.">
   <meta name="keywords"
     content="business haïti, tools entrepreneurs, calcul bénéfice, générateur facture gratuit, jenezbiznisou.online, kolonih">
   <link rel="canonical" href="https://jenezbiznisou.online/">
@@ -17,7 +17,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Outils Gratuits pour Entrepreneurs Haïti">
   <meta property="og:description"
-    content="39 outils gratuits pour les entrepreneurs en Haïti : facture, devis, reçu, bénéfice, TCA, QR Code, PDF et photos. Sans compte, directement dans le navigateur.">
+    content="40 outils gratuits pour les entrepreneurs en Haïti : facture, devis, reçu, bénéfice, TCA, QR Code, PDF et photos. Sans compte, directement dans le navigateur.">
   <meta property="og:url" content="https://jenezbiznisou.online/">
   <meta property="og:site_name" content="jenezbiznisou.online">
 
@@ -74,6 +74,12 @@
     #finance .tuile, .t-orange { background: var(--tuile-orange); color: #A63C10; }
     #documents .tuile, .t-bleue { background: var(--tuile-bleue); color: #2F56A8; }
     #pdf .tuile { background: var(--tuile-rouge); color: #A3262F; }
+    #ia .tuile { background: var(--tuile-violette); color: #5B34A8; }
+    .modeles-ia { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .modeles-ia p { flex-basis: 100%; margin: 0; font-size: var(--text-sm); color: var(--text-secondary); }
+    .modeles-ia a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-card); color: var(--text-primary); font-size: var(--text-sm); }
+    .modeles-ia a:hover { border-color: var(--border-hover); }
+    @media (min-width: 1024px) { .modeles-ia { grid-column: span 2; padding-left: 12px; } }
     #startup .tuile { background: var(--jaune); color: #6F5200; }
     #digital .tuile, .t-verte { background: var(--tuile-verte); color: #0A6A6B; }
 
@@ -113,9 +119,11 @@
 
     .cta-section { padding: 24px 0 0; }
     .cta-section .cta-kolonih { padding: 32px 28px; margin-top: 0; border-radius: 20px; }
+    .cta-section .cta-ajantika { margin-top: 16px; }
+    .cta-section .cta-whatsapp { padding: 24px 28px; border-radius: 20px; }
     .cta-section .cta-kolonih strong { font-size: 1.25rem; font-weight: 600; }
     .cta-section .cta-whatsapp p { flex: 1; min-width: 180px; color: var(--text-secondary); }
-    .cta-whatsapp a.btn-whatsapp { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border-radius: var(--radius-md); background: #0B7A3F; color: #fff; font-size: .875rem; }
+    .cta-whatsapp a.btn-whatsapp { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 20px; border-radius: var(--radius-md); background: #0B7A3F; color: #fff; }
 
     @media (min-width: 600px) {
       .vedettes { grid-template-columns: 1fr 1fr; }
@@ -164,6 +172,7 @@
           <li><a href="#pdf">PDF</a></li>
           <li><a href="#startup">Startup</a></li>
           <li><a href="#digital">Digital</a></li>
+          <li><a href="#ia">IA</a></li>
         </ul>
 
         <button class="navbar-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
@@ -181,6 +190,7 @@
       <a href="#pdf" role="menuitem">PDF</a>
       <a href="#startup" role="menuitem">Startup</a>
       <a href="#digital" role="menuitem">Digital</a>
+      <a href="#ia" role="menuitem">IA</a>
       <a href="https://kolonih.com" target="_blank" rel="noopener" role="menuitem">Kolonih.com</a>
     </div>
   </header>
@@ -201,6 +211,7 @@
             <a href="#pdf" title="PDF" aria-label="PDF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 13h7v7h-7z"/><path d="M15 4h5v5M9 20H4v-5"/></svg></a>
             <a href="#startup" title="Startup" aria-label="Startup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.500 10.900c.6.500.9 1.200.9 2.100h5.200c0-.9.3-1.600.9-2.100A6 6 0 0 0 12 3z"/></svg></a>
             <a href="#digital" title="Digital" aria-label="Digital"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2M20 14v2h-2M14 20h2M18 18v2h2"/></svg></a>
+            <a href="#ia" title="IA" aria-label="IA"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/><path d="M19 16v4M17 18h4"/></svg></a>
           </nav>
           <div class="ecran">
             <div class="recherche" role="search">
@@ -535,6 +546,35 @@
       </div>
     </section>
 
+    <!-- ── IA ── -->
+    <section class="section" id="ia">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="pastille">IA</span>
+          <h2 class="section-title">Apprenez votre travail à l'IA</h2>
+          <p class="section-sub">Pour Claude, Codex et Cursor. Sans écrire de code.</p>
+        </div>
+
+        <div class="tools-grid">
+          <a href="tools/ia/generateur-skill-ia.html" class="tool-card">
+            <span class="tuile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/><path d="M19 16v4M17 18h4"/></svg></span>
+            <h3 class="tool-title">Créer une skill</h3>
+            <p class="tool-desc">Vos étapes et vos règles dans un fichier SKILL.md.</p>
+          </a>
+          <div class="modeles-ia">
+            <p>Commencer avec un modèle :</p>
+            <a href="tools/ia/generateur-skill-ia.html?modele=whatsapp">Répondre aux clients</a>
+            <a href="tools/ia/generateur-skill-ia.html?modele=devis">Préparer un devis</a>
+            <a href="tools/ia/generateur-skill-ia.html?modele=publications">Écrire des publications</a>
+            <a href="tools/ia/generateur-skill-ia.html?modele=relance">Relancer un impayé</a>
+            <a href="tools/ia/generateur-skill-ia.html?modele=produit">Fiche produit</a>
+            <a href="tools/ia/generateur-skill-ia.html?modele=reunion">Compte rendu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ── MÒN YO ── -->
     <section class="mornes hors-recherche">
       <svg class="relief" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -545,7 +585,7 @@
       <div class="mornes-texte">
         <h2 class="section-title">Fait en Haïti, pour ceux qui vendent</h2>
         <ul>
-          <li><strong>39</strong><span>outils gratuits</span></li>
+          <li><strong>40</strong><span>outils gratuits</span></li>
           <li><strong>4</strong><span>monnaies : HTG, USD, EUR, CAD</span></li>
           <li><strong>0</strong><span>compte à créer</span></li>
         </ul>
@@ -566,11 +606,19 @@
           </a>
         </div>
 
+        <div class="cta-kolonih cta-ajantika">
+          <div class="cta-kolonih-text">
+            <p>Des messages sur WhatsApp, des commentaires sur Instagram ?</p>
+            <strong>Ajantika y répond à votre place</strong>
+          </div>
+          <a href="https://ajantika.app/?utm_source=jenezbiznisou" target="_blank" rel="noopener" class="btn btn-primary">Essai de 7 jours</a>
+        </div>
+
         <div class="cta-whatsapp">
           <p>Recevez <strong>1 conseil business gratuit par semaine</strong> sur WhatsApp</p>
           <a href="https://wa.me/50932049515?text=Bonjour%2C+je+veux+recevoir+les+conseils+business+gratuits" target="_blank" rel="noopener"
             class="btn-whatsapp" onclick="trackEvent && trackEvent('whatsapp_click', {page: location.pathname})">
-            Rejoindre sur WhatsApp
+            Rejoindre
           </a>
         </div>
 
@@ -609,7 +657,8 @@
       'calculateur-salaire-net': 'paie employe sale', 'calculateur-tva': 'tva taxe dgi', 'tracker-depenses': 'budget depans caisse',
       'generateur-facture': 'fakti invoice', 'generateur-devis': 'estimation cotation', 'generateur-proforma': 'fakti pro forma',
       'generateur-recu': 'resi preuve', 'generateur-bon-commande': 'achat komand', 'montant-en-lettres': 'cheque chiffre',
-      'image-en-pdf': 'photo jpg convertir foto', 'fusionner-pdf': 'combiner reunir merge',
+      'image-en-pdf': 'photo jpg convertir foto', 'generateur-skill-ia': 'claude codex cursor agent prompt intelligence artificielle ai dev',
+      'fusionner-pdf': 'combiner reunir merge',
       'compresser-pdf': 'reduire taille leger lou konprese', 'signer-pdf': 'signature siyen siyati contrat', 'pdf-en-image': 'jpg png foto photo convertir imaj',
       'diviser-pdf': 'extraire separer couper split separe', 'organiser-pdf': 'tourner pivoter supprimer ordre vire', 'filigrane-pdf': 'watermark copie brouillon', 'numeroter-pdf': 'numero pagination nimewo', 'generateur-carte-visite': 'kat vizit business card',
       'generateur-business-plan': 'plan affaires projet', 'generateur-nom-business': 'marque non biznis', 'generateur-idee-business': 'projet ide',

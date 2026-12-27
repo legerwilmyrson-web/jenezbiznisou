@@ -11,7 +11,7 @@
 **Objektif:** Platfòm tools gratis pou entrepreneurs — trafik SEO → monetizasyon AdSense + funnel pou Kolonih.com
 
 ### Kisa sit la ye
-Yon koleksyon de 39 tools gratis pou entrepreneurs (Ayiti, dyaspora, Afrik, entènasyonal). Chak tool = yon paj HTML endepandan optimizé pou SEO. Modèl: iLovePDF / Small SEO Tools — men pou bizniss.
+Yon koleksyon de 40 tools gratis pou entrepreneurs (Ayiti, dyaspora, Afrik, entènasyonal). Chak tool = yon paj HTML endepandan optimizé pou SEO. Modèl: iLovePDF / Small SEO Tools — men pou bizniss.
 
 ### Objektif Prensipal
 1. Rale trafik SEO masif (Google)
@@ -109,6 +109,10 @@ Tèm klè depi desanm 2026. Tout koulè yo se varyab nan `assets/css/global.css`
 - `assets/js/pdf-pages.js` + `assets/css/pdf.css`: yon sèl PDF (compresser, diviser, organiser, signer, filigrane, numeroter, PDF en image).
 - `assets/js/vendor/`: pdf.js 3.11.174. Toujou kite `isEvalSupported: false` (sekirite).
 - Okenn fichye moun pa janm voye sou sèvè.
+
+### Seksyon IA
+- `tools/ia/generateur-skill-ia.html`: kreye yon SKILL.md (estanda agentskills.io) epi telechaje l an ZIP (`nom/SKILL.md`). `?modele=devis` louvri yon modèl.
+- Bouyon an nan localStorage (`brouillon-skill`). Pa voye tèks moun nan nan Analytics.
 
 ### Prensip Design
 - Mobile-first TOUJOU
@@ -384,6 +388,9 @@ Chak tool HTML dwe genyen **egzakteman** striktire sa:
 | Tous tools Startup | "Mete biznis ou anliy sou Kolonih.com →" |
 | Tools Digital | "Vann fòmasyon dijital ou sou Kolonih.com →" |
 
+### Promo Ajantika
+Ajantika (ajantika.app, pwodwi REDPRINT SOLUTION): ajan IA ki reponn kliyan sou WhatsApp ak kòmantè Instagram, 7 jou esè gratis. Bwat `cta-kolonih cta-ajantika` sou chak paj, ant Kolonih ak WhatsApp.
+
 ### Style CTA
 ```html
 <div class="cta-kolonih">
@@ -438,6 +445,7 @@ Ajoute nan `<head>` chak paj:
 Evènman pou track:
 - `tool_used` — chak fwa kalkil fèt
 - `cta_kolonih_click` — klik sou lyen Kolonih
+- `cta_ajantika_click` — klik sou promo Ajantika
 - `whatsapp_click` — klik sou WhatsApp opt-in
 - `result_copied` — bouton "kopye" klike
 
