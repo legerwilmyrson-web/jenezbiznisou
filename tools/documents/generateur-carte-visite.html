@@ -5,139 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- ═══ SEO ═══ -->
-  <title>Générateur de Carte de Visite Gratuit | jenezbiznisou.online</title>
+  <title>Carte de Visite Gratuite avec QR Code | jenezbiznisou.online</title>
   <meta name="description"
-    content="Créez votre carte de visite professionnelle gratuitement. Choisissez parmi 5 designs, personnalisez vos couleurs et polices. Téléchargez en PDF instantanément.">
+    content="Créez une carte de visite avec logo et QR Code contact. 10 modèles, recto verso, PDF de 10 cartes par feuille ou fichier pour imprimeur, image pour WhatsApp.">
   <meta name="keywords" content="générateur carte de visite gratuit, créer carte de visite haïti, carte de visite pdf, jenezbiznisou.online, branding haïti">
   <link rel="canonical" href="https://jenezbiznisou.online/tools/documents/generateur-carte-visite">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Créez votre Carte de Visite — jenezbiznisou.online">
-  <meta property="og:description" content="5 designs professionnels pour votre business en Haïti.">
+  <meta property="og:title" content="Carte de Visite Gratuite avec QR Code">
+  <meta property="og:description" content="Créez une carte de visite avec logo et QR Code contact. 10 modèles, recto verso, PDF de 10 cartes par feuille ou fichier pour imprimeur, image pour WhatsApp.">
   <meta property="og:url" content="https://jenezbiznisou.online/tools/documents/generateur-carte-visite">
   <meta property="og:site_name" content="jenezbiznisou.online">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&family=Roboto+Mono:wght@400;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Inter:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Roboto+Mono:wght@400;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 
   <!-- Styles -->
   <link rel="stylesheet" href="../../assets/css/global.css">
 
   <style>
-    .card-preview-area {
-      margin-top: 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
+    .carte-outil { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 900px) {
+      .carte-outil { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: start; }
+      .carte-apercu { position: sticky; top: 90px; }
     }
-
-    /* ── BASE CARD ── */
-    .business-card {
-      width: 350px;
-      max-width: 100%;
-      height: 200px;
-      background: #ffffff;
-      color: #1a1d2e;
-      border-radius: 4px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-      position: relative;
-      overflow: hidden;
-      border: 1px solid #eee;
-      padding: 25px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: all 0.3s ease;
-    }
-
-    /* ── TEMPLATE 1 — Classique ── */
-    .style-classic .card-top { display: flex; justify-content: space-between; }
-
-    /* ── TEMPLATE 2 — Minimaliste ── */
-    .style-minimalist { align-items: center; justify-content: center; text-align: center; gap: 10px; }
-    .style-minimalist .card-top { flex-direction: column; align-items: center; }
-    .style-minimalist .card-details { font-size: 0.65rem; margin-top: 10px; }
-    .style-minimalist .card-footer { border: none; padding: 0; }
-
-    /* ── TEMPLATE 3 — Élégant ── */
-    .style-elegant { border-left: 15px solid #f5a623; }
-    .style-elegant .card-top { display: flex; flex-direction: row-reverse; justify-content: space-between; }
-
-    /* ── TEMPLATE 4 — Bold ── */
-    .style-bold { background: #1a1d2e; color: #ffffff; }
-    .style-bold h2 { font-size: 1.5rem; text-transform: uppercase; }
-    .style-bold .card-details { border-left: 2px solid #f5a623; padding-left: 10px; }
-    .style-bold .card-footer { border-top-color: rgba(255,255,255,0.12); }
-
-    /* ── TEMPLATE 5 — Split ── */
-    .style-split::before { content:''; position:absolute; top:0; left:0; width:35%; height:100%; background:rgba(0,0,0,0.04); z-index:0; }
-    .style-split .card-top { position:relative; z-index:1; display:flex; justify-content:space-between; }
-    .style-split .card-details { position:relative; z-index:1; margin-left:35%; }
-    .style-split .card-footer { position:relative; z-index:1; }
-
-    /* ── TEMPLATE 6 — Dégradé Gold ── */
-    .style-gradient { background: linear-gradient(135deg, #0f1117 0%, #1c1200 70%, #3d2800 100%); color: #ffffff; }
-    .style-gradient::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,transparent,#f5a623,#ffdd88,#f5a623,transparent); }
-    .style-gradient .card-top { display:flex; justify-content:space-between; }
-    .style-gradient .card-name-job h2 { color: #f5a623; }
-    .style-gradient .card-name-job span { color: rgba(245,166,35,0.85); opacity:1; }
-    .style-gradient .card-footer { border-top-color: rgba(245,166,35,0.25); color: rgba(255,255,255,0.65); }
-    .style-gradient .card-logo-container { background:rgba(245,166,35,0.12); border:1px solid rgba(245,166,35,0.3); color:#f5a623; }
-
-    /* ── TEMPLATE 7 — Corporate Pro ── */
-    .style-corporate { background: #ffffff; color: #1a1d2e; padding-top: 32px; }
-    .style-corporate::before { content:''; position:absolute; top:0; left:0; right:0; height:8px; background:#f5a623; }
-    .style-corporate .card-top { display:flex; justify-content:space-between; }
-    .style-corporate .card-footer { border-top: 1.5px solid #f5a623; color:#f5a623; }
-    .style-corporate .card-logo-container { background:rgba(245,166,35,0.08); border:1px solid rgba(245,166,35,0.2); color:#f5a623; }
-    .style-corporate .card-name-job span { color:#888; opacity:1; }
-
-    /* ── TEMPLATE 8 — Diagonal ── */
-    .style-diagonal { background: #ffffff; color: #1a1d2e; padding: 0; }
-    .style-diagonal::before { content:''; position:absolute; top:0; right:0; bottom:0; width:45%; background:#1a1d2e; clip-path:polygon(20% 0%,100% 0%,100% 100%,0% 100%); z-index:0; }
-    .style-diagonal .card-top { display:flex; justify-content:space-between; align-items:flex-start; padding:22px 22px 0; position:relative; z-index:1; }
-    .style-diagonal .card-details { padding:0 22px; position:relative; z-index:1; }
-    .style-diagonal .card-footer { padding:0 22px 16px; border:none; position:relative; z-index:1; font-size:0.75rem; color:#777; font-weight:600; }
-    .style-diagonal .card-logo-container { background:rgba(245,166,35,0.15); border:1px solid rgba(245,166,35,0.3); color:#f5a623; }
-
-    /* ── TEMPLATE 9 — Tech Neon ── */
-    .style-neon { background: #080e14; color: #e8f5ff; border:1px solid rgba(34,211,238,0.2); }
-    .style-neon::before { content:''; position:absolute; top:0; left:0; width:3px; height:100%; background:linear-gradient(180deg,#22d3ee,rgba(34,211,238,0.08)); }
-    .style-neon .card-top { display:flex; justify-content:space-between; }
-    .style-neon .card-name-job h2 { color: #22d3ee; text-shadow: 0 0 14px rgba(34,211,238,0.45); }
-    .style-neon .card-name-job span { color:rgba(34,211,238,0.7); opacity:1; }
-    .style-neon .card-footer { border-top-color:rgba(34,211,238,0.15); color:rgba(34,211,238,0.6); }
-    .style-neon .card-logo-container { background:rgba(34,211,238,0.08); border:1px solid rgba(34,211,238,0.25); color:#22d3ee; }
-    .style-neon .detail-item { color: rgba(232,245,255,0.7); }
-
-    /* ── TEMPLATE 10 — Exécutif Luxe ── */
-    .style-executive { background: #fdf9f3; color: #1a1506; }
-    .style-executive::after { content:''; position:absolute; left:25px; right:25px; bottom:38px; height:1px; background:linear-gradient(90deg,transparent,#c9a84c 20%,#c9a84c 80%,transparent); }
-    .style-executive .card-top { display:flex; justify-content:space-between; align-items:flex-start; }
-    .style-executive h2 { font-size: 1.3rem; letter-spacing: -0.02em; }
-    .style-executive .card-name-job span { color:#c9a84c; opacity:1; letter-spacing:0.12em; font-size:0.6rem; }
-    .style-executive .card-footer { border:none; text-align:right; font-size:0.7rem; color:#c9a84c; font-weight:600; letter-spacing:0.05em; }
-    .style-executive .card-logo-container { background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.25); color:#c9a84c; }
-    .style-executive .detail-item { font-size:0.65rem; color:#5a5040; }
-
-    /* ── INNER ELEMENTS ── */
-    .card-name-job h2 { margin: 0; font-size: 1.25rem; font-weight: 700; color: inherit; }
-    .card-name-job span { font-size: 0.75rem; opacity: 0.8; font-weight: 600; text-transform: uppercase; }
-    .card-logo-container { width:45px; height:45px; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.05); border-radius:4px; overflow:hidden; flex-shrink:0; }
-    .card-logo-container img { width:100%; height:100%; object-fit:contain; }
-    .card-details { display:grid; gap:4px; }
-    .detail-item { font-size: 0.7rem; }
-    .card-footer { border-top:1px solid rgba(0,0,0,0.1); padding-top:8px; font-weight:700; font-size:0.85rem; }
-
-    .color-picker-grid { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-    .color-opt { width: 24px; height: 24px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: transform 0.15s; }
-    .color-opt.active { border-color: var(--accent); transform: scale(1.15); }
-
-    .hidden { display: none; }
+    .carte-outil h2 { font-size: var(--text-base); margin: 0 0 16px; }
+    .options-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0 16px; }
+    .carte-apercu canvas { display: block; width: 100%; height: auto; margin-bottom: 6px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+    .carte-apercu figure { margin: 0 0 16px; }
+    .carte-apercu figcaption { font-size: var(--text-xs); color: var(--text-secondary); }
+    .pastilles { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pastille { width: 36px; height: 36px; border-radius: 50%; cursor: pointer; border: 2px solid var(--border); padding: 0; }
+    .pastille[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .pastille-auto { width: auto; border-radius: 18px; padding: 0 12px; background: var(--bg-elevated); color: var(--text-primary); font: inherit; font-size: var(--text-sm); }
+    .pastilles input[type="color"] { width: 44px; height: 36px; padding: 2px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; }
+    .note { font-size: var(--text-sm); color: var(--text-secondary); margin: 8px 0 0; }
+    .actions { display: grid; gap: 10px; }
   </style>
 
   <!-- Google tag (gtag.js) -->
@@ -190,142 +96,134 @@
 
       <section class="tool-hero">
         <h1>Générateur de Carte de Visite</h1>
-        <p>Créez votre carte de visite personnalisée. 10 modèles premium disponibles, choix des couleurs et des polices. Téléchargez gratuitement.</p>
+        <p>Remplissez vos informations, choisissez un modèle et téléchargez le PDF. Un QR Code peut enregistrer votre contact dans le téléphone du client.</p>
       </section>
 
-      <div class="tool-card reveal" style="max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 30px;">
-        <!-- INPUTS SECTION -->
-        <div class="inputs-column">
-          <h3 style="font-size: 1rem; margin-bottom: 20px;">Informations</h3>
-          
-          <div class="form-group">
-            <label class="form-label">Nom & Prénom</label>
-            <input class="form-input" type="text" id="in-name" placeholder="Ex: Jean Dupont" oninput="updateCard()">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Poste</label>
-            <input class="form-input" type="text" id="in-job" placeholder="Ex: CEO" oninput="updateCard()">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Entreprise</label>
-            <input class="form-input" type="text" id="in-company" placeholder="Ex: My Biz" oninput="updateCard()">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Téléphone</label>
-            <input class="form-input" type="text" id="in-phone" placeholder="Ex: +509 0000 0000" oninput="updateCard()">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Email</label>
-            <input class="form-input" type="text" id="in-email" placeholder="Ex: me@biz.com" oninput="updateCard()">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Adresse</label>
-            <input class="form-input" type="text" id="in-address" placeholder="Ex: Haïti" oninput="updateCard()">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Logo</label>
-            <input class="form-input" type="file" accept="image/*" onchange="handleLogo(this)">
+      <div class="carte-outil">
+        <div class="tool-card" style="cursor: default;">
+          <div>
+            <h2>Informations</h2>
+            <div class="options-row">
+              <div class="form-group"><label class="form-label" for="in-name">Nom et prénom</label><input class="form-input" type="text" id="in-name" placeholder="Ex : Rose Pierre" autocomplete="name"></div>
+              <div class="form-group"><label class="form-label" for="in-job">Métier ou poste</label><input class="form-input" type="text" id="in-job" placeholder="Ex : Couturière"></div>
+              <div class="form-group"><label class="form-label" for="in-company">Entreprise</label><input class="form-input" type="text" id="in-company" placeholder="Ex : Atelier Rose" autocomplete="organization"></div>
+              <div class="form-group"><label class="form-label" for="in-phone">Téléphone</label><input class="form-input" type="tel" id="in-phone" placeholder="Ex : +509 3000 0000" autocomplete="tel"></div>
+              <div class="form-group"><label class="form-label" for="in-email">Email</label><input class="form-input" type="email" id="in-email" placeholder="Ex : rose@exemple.com" autocomplete="email"></div>
+              <div class="form-group"><label class="form-label" for="in-site">Site ou page</label><input class="form-input" type="text" id="in-site" placeholder="Ex : atelierrose.com"></div>
+              <div class="form-group"><label class="form-label" for="in-address">Adresse</label><input class="form-input" type="text" id="in-address" placeholder="Ex : Rue Capois, Port-au-Prince"></div>
+              <div class="form-group"><label class="form-label" for="in-slogan">Phrase au verso</label><input class="form-input" type="text" id="in-slogan" maxlength="60" placeholder="Ex : Robes sur mesure"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="in-logo">Logo (PNG ou JPG)</label>
+              <input class="form-input" type="file" id="in-logo" accept="image/*">
+              <button class="btn btn-secondary btn-sm hidden" id="logo-retirer" type="button">Retirer le logo</button>
+            </div>
+
+            <h2 style="margin-top: 24px;">Présentation</h2>
+            <div class="options-row">
+              <div class="form-group">
+                <label class="form-label" for="in-style">Modèle</label>
+                <select class="form-input" id="in-style">
+                  <option value="classic">Classique</option>
+                  <option value="minimalist">Centré</option>
+                  <option value="elegant">Bordure de couleur</option>
+                  <option value="bold">Foncé</option>
+                  <option value="split">Deux zones</option>
+                  <option value="gradient">Dégradé noir et or</option>
+                  <option value="corporate">Bande en haut</option>
+                  <option value="diagonal">Diagonal</option>
+                  <option value="neon">Bleu nuit</option>
+                  <option value="executive">Ivoire</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="in-font">Police</label>
+                <select class="form-input" id="in-font">
+                  <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+                  <option value="'Inter', sans-serif">Inter</option>
+                  <option value="'Playfair Display', serif">Playfair Display</option>
+                  <option value="'Roboto Mono', monospace">Roboto Mono</option>
+                  <option value="'Outfit', sans-serif">Outfit</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="in-format">Format</label>
+                <select class="form-input" id="in-format">
+                  <option value="us">89 × 51 mm (3,5 × 2 pouces)</option>
+                  <option value="eu">85 × 55 mm (Europe)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="in-verso">Verso</label>
+                <select class="form-input" id="in-verso">
+                  <option value="vcard">QR Code : enregistrer le contact</option>
+                  <option value="whatsapp">QR Code : écrire sur WhatsApp</option>
+                  <option value="site">QR Code : ouvrir le site</option>
+                  <option value="simple">Nom et phrase, sans QR Code</option>
+                  <option value="aucun">Pas de verso</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <span class="form-label" id="lab-accent">Couleur principale</span>
+              <div class="pastilles" id="accents" role="group" aria-labelledby="lab-accent"></div>
+            </div>
+            <div class="form-group" id="bloc-fond">
+              <span class="form-label" id="lab-fond">Couleur de fond</span>
+              <div class="pastilles" id="fonds" role="group" aria-labelledby="lab-fond"></div>
+            </div>
           </div>
         </div>
 
-        <!-- STYLE SECTION -->
-        <div class="style-column">
-          <h3 style="font-size: 1rem; margin-bottom: 20px;">Personnalisation</h3>
-
+        <div class="carte-apercu">
+          <h2>Aperçu</h2>
+          <figure><canvas id="apercu-recto" role="img" aria-label="Aperçu du recto de la carte"></canvas><figcaption>Recto</figcaption></figure>
+          <figure id="fig-verso"><canvas id="apercu-verso" role="img" aria-label="Aperçu du verso de la carte"></canvas><figcaption id="cap-verso">Verso</figcaption></figure>
           <div class="form-group">
-            <label class="form-label">Modèle de Design</label>
-            <select class="form-input" id="in-style" onchange="updateCard()">
-              <option value="style-classic">1 · Classique</option>
-              <option value="style-minimalist">2 · Minimaliste</option>
-              <option value="style-elegant">3 · Élégant (Bordure Or)</option>
-              <option value="style-bold">4 · Bold (Foncé)</option>
-              <option value="style-split">5 · Split Moderne</option>
-              <option value="style-gradient">6 · Dégradé Gold</option>
-              <option value="style-corporate">7 · Corporate Pro</option>
-              <option value="style-diagonal">8 · Diagonal</option>
-              <option value="style-neon">9 · Tech Neon</option>
-              <option value="style-executive">10 · Exécutif Luxe</option>
+            <label class="form-label" for="in-fichier">Fichier PDF</label>
+            <select class="form-input" id="in-fichier">
+              <option value="letter">Feuille Lettre US, avec repères de coupe</option>
+              <option value="a4">Feuille A4, avec repères de coupe</option>
+              <option value="print">Fichier pour imprimeur (fond perdu 3 mm)</option>
             </select>
           </div>
-
-          <div class="form-group">
-            <label class="form-label">Police de caractère</label>
-            <select class="form-input" id="in-font" onchange="updateCard()">
-              <option value="'Plus Jakarta Sans', sans-serif">Modern (Jakarta)</option>
-              <option value="'Inter', sans-serif">Clean (Inter)</option>
-              <option value="'Playfair Display', serif">Elegant (Playfair)</option>
-              <option value="'Roboto Mono', monospace">Tech (Roboto)</option>
-              <option value="'Outfit', sans-serif">Rounded (Outfit)</option>
-            </select>
+          <div class="actions">
+            <button class="btn btn-primary btn-full" id="btn-pdf" type="button">Télécharger le PDF</button>
+            <button class="btn btn-secondary btn-full" id="btn-png" type="button">Télécharger en image (PNG)</button>
           </div>
-
-          <div class="form-group">
-            <label class="form-label">Couleur de Fond</label>
-            <div class="color-picker-grid">
-              <div class="color-opt active" style="background: #ffffff;" onclick="setBg('#ffffff', '#1a1d2e', this)"></div>
-              <div class="color-opt" style="background: #1a1d2e;" onclick="setBg('#1a1d2e', '#ffffff', this)"></div>
-              <div class="color-opt" style="background: #f5a623;" onclick="setBg('#f5a623', '#000000', this)"></div>
-              <div class="color-opt" style="background: #25d366;" onclick="setBg('#25d366', '#ffffff', this)"></div>
-              <div class="color-opt" style="background: #007bff;" onclick="setBg('#007bff', '#ffffff', this)"></div>
-            </div>
-          </div>
-
-          <div style="margin-top: 30px;">
-            <button class="btn btn-primary btn-full" onclick="downloadPDF()">
-              Imprimer / Sauvegarder PDF
-            </button>
-          </div>
+          <p class="note" id="note-carte" role="status"></p>
         </div>
       </div>
 
-      <div class="card-preview-area">
-        <p style="font-size: 0.8rem; opacity: 0.6;">Aperçu final :</p>
-        <div class="business-card style-classic" id="card-to-export" style="font-family: 'Plus Jakarta Sans', sans-serif;">
-          <div class="card-top">
-            <div class="card-name-job">
-              <h2 id="out-name">Votre Nom</h2>
-              <span id="out-job">Votre Poste</span>
-            </div>
-            <div class="card-logo-container" id="out-logo-box">
-              <span style="font-weight:700;" id="out-initials">NB</span>
-            </div>
-          </div>
-
-          <div class="card-details">
-            <div class="detail-item">Tel: <span id="out-phone">+509 0000 0000</span></div>
-            <div class="detail-item">Email: <span id="out-email">contact@email.com</span></div>
-            <div class="detail-item">Adresse: <span id="out-address">Haïti</span></div>
-          </div>
-
-          <div class="card-footer">
-            <div id="out-company">Votre Entreprise</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="cta-kolonih reveal" style="margin-top: 60px;">
+      <div class="cta-kolonih" style="margin-top: 60px;">
         <div class="cta-kolonih-text">
-          <p>Prêt à vendre vos produits numériques ?</p>
-          <strong>Lancez votre boutique sur Kolonih.com — Plateforme #1 en Haïti</strong>
+          <p>Vous vendez un ebook, une formation ou un modèle ?</p>
+          <strong>Ouvrez une boutique sur Kolonih.com</strong>
         </div>
-        <a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-primary">Commencer Gratis →</a>
+        <a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-primary">Voir Kolonih.com</a>
       </div>
 
       <section class="seo-content">
-        <h2>Pourquoi avoir une carte de visite professionnelle ?</h2>
-        <p>En Haïti, beaucoup d'affaires se concluent encore en personne : au marché, dans une foire, à l'église ou lors d'un rendez-vous. Une <strong>carte de visite</strong> permet à votre contact de garder votre nom et votre numéro sans devoir les noter. Elle donne aussi une image sérieuse à votre entreprise, même si vous venez de commencer.</p>
-
-        <h2>Comment créer votre carte de visite gratuitement ?</h2>
-        <p>Remplissez vos informations, ajoutez votre logo si vous en avez un, puis choisissez l'un des 10 modèles, la police et la couleur. L'aperçu change en direct. Cliquez sur « Imprimer / Sauvegarder PDF », puis choisissez votre imprimante ou l'option « Enregistrer au format PDF ». Si rien ne s'ouvre, autorisez les fenêtres pop-up pour ce site.</p>
-
-        <h2>Que mettre sur une carte de visite ?</h2>
+        <h2>Quel fichier télécharger ?</h2>
         <ul>
-          <li><strong>Votre nom et votre fonction :</strong> dites clairement ce que vous faites.</li>
-          <li><strong>Un numéro WhatsApp actif :</strong> c'est souvent le premier moyen de contact.</li>
-          <li><strong>Une adresse email professionnelle</strong> et facile à lire.</li>
-          <li><strong>Votre logo ou vos initiales :</strong> pour être reconnu rapidement.</li>
+          <li><strong>Feuille A4 ou Lettre :</strong> plusieurs cartes par page avec des repères de coupe, pour imprimer vous-même sur du papier épais.</li>
+          <li><strong>Fichier pour imprimeur :</strong> une carte par page avec 3 mm de fond perdu, c'est-à-dire de la couleur qui dépasse le bord pour éviter un filet blanc après la coupe.</li>
+          <li><strong>Image PNG :</strong> pour l'envoyer sur WhatsApp ou la publier.</li>
         </ul>
-        <p>La carte est au format 88,9 × 50,8 mm (3,5 × 2 pouces), un format courant chez les imprimeurs. Relisez bien le numéro et l'email, et imprimez un seul exemplaire de test avant d'en commander en quantité.</p>
+
+        <h2>Que mettre sur la carte ?</h2>
+        <ul>
+          <li>Votre nom et ce que vous faites, en termes simples : « Plombier » plutôt que « Solutions sanitaires ».</li>
+          <li>Le numéro WhatsApp auquel vous répondez.</li>
+          <li>Une seule adresse email ou un seul site.</li>
+        </ul>
+        <p>Les champs vides n'apparaissent pas. Une carte avec trois informations se lit mieux qu'une carte avec huit.</p>
+
+        <h2>À quoi sert le QR Code au verso ?</h2>
+        <p>Le client scanne le code avec son appareil photo. Selon votre choix, son téléphone propose d'enregistrer votre contact, ouvre une conversation WhatsApp avec vous ou affiche votre site.</p>
+
+        <h2>Comment bien imprimer ?</h2>
+        <p>Dans la fenêtre d'impression, choisissez « Taille réelle » ou « 100 % », sinon les cartes seront trop petites. Pour le recto verso, imprimez d'abord une seule feuille sur du papier ordinaire et regardez-la à la lumière. Scannez aussi le QR Code sur le papier. Si vous passez par un imprimeur, demandez-lui le format et le fond perdu qu'il accepte avant d'envoyer le fichier.</p>
       </section>
     </div>
   </main>
@@ -335,169 +233,187 @@
       <div class="footer-content">
         <div class="footer-brand">
           <strong>jenezbiznisou.online</strong> — Outils gratuits pour entrepreneurs<br>
-          <span>© 2025 Créé par <a href="https://redprintsolution.com" target="_blank" rel="noopener">REDPRINT SOLUTION</a> | Haïti</span>
+          <span>© 2026 Créé par <a href="https://redprintsolution.com" target="_blank" rel="noopener">REDPRINT SOLUTION</a> | Haïti</span>
         </div>
       </div>
     </div>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" integrity="sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha512-ZDSPMa/JM1D+7kdg2x3BsruQ6T/JpJo3jWDWkCZsP+5yVyp1KfESqLI+7RqB5k24F7p2cV7i2YHh/890y6P6Sw==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="../../assets/js/global.js" defer></script>
+  <script src="../../assets/js/qr-tools.js" defer></script>
+  <script src="../../assets/js/carte-visite.js" defer></script>
   <script>
-    let currentLogo = null;
+    const $ = id => document.getElementById(id);
+    const CHAMPS = ['name', 'job', 'company', 'phone', 'email', 'site', 'address', 'slogan'];
+    const EXEMPLE = { name: 'Rose Pierre', job: 'Couturière', company: 'Atelier Rose', phone: '+509 3000 0000', email: 'rose@exemple.com', site: 'atelierrose.com', address: 'Rue Capois, Port-au-Prince', slogan: 'Robes sur mesure' };
+    const ACCENTS = [['Bleu nuit', '#1a1d2e'], ['Or', '#f5a623'], ['Rouge', '#c0392b'], ['Vert', '#1e8449'], ['Bleu', '#1f6fd0'], ['Violet', '#7d3c98']];
+    const FONDS = [['Blanc', '#ffffff'], ['Ivoire', '#fdf6e9'], ['Bleu nuit', '#1a1d2e'], ['Or', '#f5a623'], ['Vert', '#1e6b45'], ['Bleu', '#1f4e9c']];
+    const QR_TEXTES = { vcard: 'Scannez pour garder mon contact', whatsapp: 'Scannez pour m\'écrire', site: 'Scannez pour voir le site' };
+    let logo = null, accent = '', fond = '#ffffff';
 
-    function handleLogo(input) {
-      if (input.files && input.files[0]) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          currentLogo = e.target.result;
-          document.getElementById('out-logo-box').innerHTML = `<img src="${currentLogo}" alt="Logo">`;
-        };
-        reader.readAsDataURL(input.files[0]);
+    const saisie = () => Object.fromEntries(CHAMPS.map(c => [c, $('in-' + c).value.trim()]));
+
+    /** Done kat la: egzanp si fòm nan vid, sinon sèlman sa moun nan ranpli */
+    function donnees() {
+      let d = saisie();
+      const exemple = CHAMPS.every(c => !d[c]);
+      if (exemple) d = { ...EXEMPLE };
+      const verso = $('in-verso').value;
+      const texte = {
+        vcard: () => d.name || d.company ? qrVcard({ ...d, name: d.name || d.company }) : '',
+        whatsapp: () => qrPhone(d.phone).length >= 8 ? 'https://wa.me/' + qrPhone(d.phone) : '',
+        site: () => d.site ? qrUrl(d.site) : ''
+      }[verso]?.() || '';
+      return {
+        ...d, logo, accent, exemple, verso,
+        bg: fond, model: $('in-style').value, font: $('in-font').value, format: $('in-format').value,
+        qr: texte ? qrCarte(texte, verso === 'vcard' ? d : null) : null,
+        qrLabel: QR_TEXTES[verso] || ''
+      };
+    }
+
+    /** Yon QR ki twò dans pa eskane byen sou papye: retire adrès la, apre sa pòs la, si li nesesè */
+    function qrCarte(texte, contact) {
+      let qr = qrMatrix(texte, 'L');
+      for (const champs of [{ address: '' }, { address: '', job: '' }]) {
+        if (!contact || qr.size <= 49) break;
+        qr = qrMatrix(qrVcard({ ...contact, name: contact.name || contact.company, ...champs }), 'L');
       }
+      return qr;
     }
 
-    function setBg(bgColor, textColor, btn) {
-      const card = document.getElementById('card-to-export');
-      card.style.backgroundColor = bgColor;
-      card.style.color = textColor;
-      document.querySelectorAll('.color-opt').forEach(opt => opt.classList.remove('active'));
-      btn.classList.add('active');
+    function copier(source, cible) {
+      cible.width = source.width;
+      cible.height = source.height;
+      cible.getContext('2d').drawImage(source, 0, 0);
     }
 
-    // Templates with built-in background — color picker is secondary
-    const SELF_STYLED = ['style-gradient','style-bold','style-neon','style-executive','style-corporate','style-diagonal'];
+    function dessiner() {
+      if (!window.qrcode) return;
+      const d = donnees();
+      copier(carteDessiner(d, 'recto', 12), $('apercu-recto'));
+      $('fig-verso').classList.toggle('hidden', d.verso === 'aucun');
+      if (d.verso !== 'aucun') copier(carteDessiner(d, 'verso', 12), $('apercu-verso'));
+      $('cap-verso').textContent = d.verso === 'whatsapp' && !d.qr ? 'Verso : ajoutez votre téléphone pour créer le QR Code'
+        : d.verso === 'site' && !d.qr ? 'Verso : ajoutez votre site pour créer le QR Code' : 'Verso';
+      $('bloc-fond').classList.toggle('hidden', !CARTE_MODELES[d.model].freeBg);
+      $('note-carte').textContent = d.exemple ? 'Ceci est un exemple. Remplissez le formulaire pour voir votre carte.' : '';
+    }
 
-    function updateCard() {
-      const name    = document.getElementById('in-name').value    || 'Votre Nom';
-      const job     = document.getElementById('in-job').value     || 'Votre Poste';
-      const company = document.getElementById('in-company').value || 'Votre Entreprise';
-      const phone   = document.getElementById('in-phone').value   || '+509 0000 0000';
-      const email   = document.getElementById('in-email').value   || 'contact@email.com';
-      const address = document.getElementById('in-address').value || 'Haïti';
+    /** Tann polis la chaje anvan yo desine l nan canvas la */
+    async function actualiser() {
+      dessiner();
+      const font = $('in-font').value;
+      try { await Promise.all([400, 600, 700].map(w => document.fonts.load(`${w} 20px ${font}`))); } catch (e) { /* polis sistèm */ }
+      dessiner();
+    }
 
-      const styleClass = document.getElementById('in-style').value;
-      const fontValue  = document.getElementById('in-font').value;
+    function pastilles(zone, couleurs, choisir, auto) {
+      const boutons = [];
+      const activer = b => boutons.forEach(x => x.setAttribute('aria-pressed', x === b));
+      if (auto) couleurs = [['Automatique', ''], ...couleurs];
+      couleurs.forEach(([nom, hex]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pastille' + (hex ? '' : ' pastille-auto');
+        if (hex) { b.style.background = hex; b.setAttribute('aria-label', nom); b.title = nom; } else b.textContent = nom;
+        b.addEventListener('click', () => { activer(b); choisir(hex); dessiner(); });
+        boutons.push(b);
+        zone.append(b);
+      });
+      const libre = document.createElement('input');
+      libre.type = 'color';
+      libre.value = '#1f6fd0';
+      libre.setAttribute('aria-label', 'Autre couleur');
+      libre.title = 'Autre couleur';
+      libre.addEventListener('input', () => { activer(null); choisir(libre.value); dessiner(); });
+      zone.append(libre);
+      activer(boutons[0]);
+    }
 
-      document.getElementById('out-name').textContent    = name;
-      document.getElementById('out-job').textContent     = job;
-      document.getElementById('out-company').textContent = company;
-      document.getElementById('out-phone').textContent   = phone;
-      document.getElementById('out-email').textContent   = email;
-      document.getElementById('out-address').textContent = address;
-
-      const card = document.getElementById('card-to-export');
-
-      // Reset inline colors when switching to self-styled templates
-      if (SELF_STYLED.includes(styleClass)) {
-        card.style.backgroundColor = '';
-        card.style.color = '';
-        document.querySelectorAll('.color-opt').forEach(o => o.classList.remove('active'));
+    function pret() {
+      const d = donnees();
+      if (d.exemple || (!d.name && !d.company)) {
+        showInputError($('in-name'), 'Entrez votre nom ou celui de l\'entreprise');
+        return null;
       }
-
-      card.className = 'business-card ' + styleClass;
-      card.style.fontFamily = fontValue;
-
-      if (!currentLogo) {
-        const initials = company.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-        document.getElementById('out-initials').textContent = initials || 'NB';
+      $('in-name').classList.remove('error');
+      $('in-name-error')?.remove();
+      if (['whatsapp', 'site'].includes(d.verso) && !d.qr) {
+        const champ = d.verso === 'site' ? $('in-site') : $('in-phone');
+        showInputError(champ, 'Nécessaire pour le QR Code du verso');
+        return null;
       }
+      ['in-site', 'in-phone'].forEach(id => { $(id).classList.remove('error'); $(id + '-error')?.remove(); });
+      return d;
     }
 
-    function downloadPDF() {
-      const card = document.getElementById('card-to-export');
-      const userBg   = card.style.backgroundColor;
-      const userFg   = card.style.color;
-      const font     = card.style.fontFamily || "'Inter', sans-serif";
-      const styleClass = [...card.classList].find(c => c.startsWith('style-')) || 'style-classic';
-      // Only override template colors if user explicitly chose a color
-      const userColorCSS = userBg
-        ? `.business-card{background:${userBg}!important;color:${userFg||'#1a1d2e'}!important;}`
-        : '';
-
-      const win = window.open('', '_blank', 'width=500,height=350');
-      win.document.write(`<!DOCTYPE html>
-<html><head><meta charset="UTF-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&family=Roboto+Mono:wght@400;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-@page{size:88.9mm 50.8mm;margin:0}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{width:88.9mm;height:50.8mm;overflow:hidden}
-.business-card{width:88.9mm;height:50.8mm;padding:6mm;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:#ffffff;color:#1a1d2e;font-family:${font}}
-.card-name-job h2{font-size:1.1rem;font-weight:700;color:inherit}
-.card-name-job span{font-size:0.6rem;opacity:.8;font-weight:600;text-transform:uppercase}
-.card-logo-container{width:11mm;height:11mm;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.05);border-radius:1mm;overflow:hidden;flex-shrink:0}
-.card-logo-container img{width:100%;height:100%;object-fit:contain}
-.card-details{display:grid;gap:1mm}
-.detail-item{font-size:0.62rem}
-.card-footer{border-top:0.3mm solid rgba(0,0,0,.1);padding-top:2mm;font-weight:700;font-size:0.78rem}
-/* T1 */
-.style-classic .card-top{display:flex;justify-content:space-between}
-/* T2 */
-.style-minimalist{align-items:center;justify-content:center;text-align:center;gap:3mm}
-.style-minimalist .card-top{flex-direction:column;align-items:center}
-.style-minimalist .card-details{margin-top:3mm}
-.style-minimalist .card-footer{border:none;padding:0}
-/* T3 */
-.style-elegant{border-left:4mm solid #f5a623}
-.style-elegant .card-top{display:flex;flex-direction:row-reverse;justify-content:space-between}
-/* T4 */
-.style-bold{background:#1a1d2e;color:#fff}
-.style-bold h2{font-size:1.25rem;text-transform:uppercase}
-.style-bold .card-details{border-left:0.5mm solid #f5a623;padding-left:2mm}
-.style-bold .card-footer{border-top-color:rgba(255,255,255,.1)}
-/* T5 */
-.style-split::before{content:'';position:absolute;top:0;left:0;width:35%;height:100%;background:rgba(0,0,0,.05)}
-.style-split .card-top{position:relative;z-index:1;display:flex;justify-content:space-between}
-.style-split .card-details{position:relative;z-index:1;margin-left:35%}
-.style-split .card-footer{position:relative;z-index:1}
-/* T6 — Gradient Gold */
-.style-gradient{background:linear-gradient(135deg,#0f1117 0%,#1c1200 70%,#3d2800 100%);color:#fff}
-.style-gradient::after{content:'';position:absolute;bottom:0;left:0;right:0;height:0.8mm;background:linear-gradient(90deg,transparent,#f5a623,#ffdd88,#f5a623,transparent)}
-.style-gradient .card-top{display:flex;justify-content:space-between}
-.style-gradient .card-name-job h2{color:#f5a623}
-.style-gradient .card-name-job span{color:rgba(245,166,35,.85);opacity:1}
-.style-gradient .card-footer{border-top-color:rgba(245,166,35,.25);color:rgba(255,255,255,.65)}
-.style-gradient .card-logo-container{background:rgba(245,166,35,.12);border:0.3mm solid rgba(245,166,35,.3);color:#f5a623}
-/* T7 — Corporate Pro */
-.style-corporate{background:#fff;color:#1a1d2e;padding-top:8mm}
-.style-corporate::before{content:'';position:absolute;top:0;left:0;right:0;height:2mm;background:#f5a623}
-.style-corporate .card-top{display:flex;justify-content:space-between}
-.style-corporate .card-footer{border-top:0.4mm solid #f5a623;color:#f5a623}
-.style-corporate .card-logo-container{background:rgba(245,166,35,.08);border:0.3mm solid rgba(245,166,35,.2);color:#f5a623}
-.style-corporate .card-name-job span{color:#888;opacity:1}
-/* T8 — Diagonal */
-.style-diagonal{background:#fff;color:#1a1d2e;padding:0}
-.style-diagonal::before{content:'';position:absolute;top:0;right:0;bottom:0;width:45%;background:#1a1d2e;clip-path:polygon(20% 0%,100% 0%,100% 100%,0% 100%);z-index:0}
-.style-diagonal .card-top{display:flex;justify-content:space-between;align-items:flex-start;padding:5mm 5mm 0;position:relative;z-index:1}
-.style-diagonal .card-details{padding:0 5mm;position:relative;z-index:1}
-.style-diagonal .card-footer{padding:0 5mm 4mm;border:none;position:relative;z-index:1;font-size:0.62rem;color:rgba(0,0,0,.5);font-weight:600}
-.style-diagonal .card-logo-container{background:rgba(245,166,35,.15);border:0.3mm solid rgba(245,166,35,.3);color:#f5a623}
-/* T9 — Neon */
-.style-neon{background:#080e14;color:#e8f5ff;border:0.3mm solid rgba(34,211,238,.2)}
-.style-neon::before{content:'';position:absolute;top:0;left:0;width:0.8mm;height:100%;background:linear-gradient(180deg,#22d3ee,rgba(34,211,238,.08))}
-.style-neon .card-top{display:flex;justify-content:space-between}
-.style-neon .card-name-job h2{color:#22d3ee}
-.style-neon .card-name-job span{color:rgba(34,211,238,.7);opacity:1}
-.style-neon .card-footer{border-top-color:rgba(34,211,238,.15);color:rgba(34,211,238,.6)}
-.style-neon .card-logo-container{background:rgba(34,211,238,.08);border:0.3mm solid rgba(34,211,238,.25);color:#22d3ee}
-.style-neon .detail-item{color:rgba(232,245,255,.7)}
-/* T10 — Executive */
-.style-executive{background:#fdf9f3;color:#1a1506}
-.style-executive::after{content:'';position:absolute;left:5mm;right:5mm;bottom:9mm;height:0.2mm;background:linear-gradient(90deg,transparent,#c9a84c 20%,#c9a84c 80%,transparent)}
-.style-executive .card-top{display:flex;justify-content:space-between;align-items:flex-start}
-.style-executive h2{font-size:1.15rem;letter-spacing:-0.02em}
-.style-executive .card-name-job span{color:#c9a84c;opacity:1;letter-spacing:.12em;font-size:.55rem}
-.style-executive .card-footer{border:none;text-align:right;font-size:.62rem;color:#c9a84c;font-weight:600;letter-spacing:.05em}
-.style-executive .card-logo-container{background:rgba(201,168,76,.08);border:0.3mm solid rgba(201,168,76,.25);color:#c9a84c}
-.style-executive .detail-item{font-size:.6rem;color:#5a5040}
-${userColorCSS}
-</style></head>
-<body><div class="business-card ${styleClass}">${card.innerHTML}</div></body>
-</html>`);
-      win.document.close();
-      setTimeout(() => { win.focus(); win.print(); win.close(); }, 600);
-      if (window.trackEvent) trackEvent('tool_used', { tool_name: 'generateur_carte_visite' });
+    function telecharger(blob, nom) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = nom;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
     }
+
+    $('btn-pdf').addEventListener('click', async () => {
+      const d = pret();
+      if (!d) return;
+      if (!window.PDFLib) return showToast('Le module PDF n\'a pas pu charger. Rechargez la page.', 'error');
+      const type = $('in-fichier').value;
+      $('btn-pdf').disabled = true;
+      $('note-carte').textContent = 'Création du PDF…';
+      try {
+        await document.fonts.ready;
+        const { doc, count } = await cartePdf(d, type, d.verso === 'aucun' ? ['recto'] : ['recto', 'verso']);
+        telecharger(new Blob([await doc.save()], { type: 'application/pdf' }), 'carte-de-visite.pdf');
+        $('note-carte').textContent = type === 'print' ? 'PDF créé avec 3 mm de fond perdu.' : `PDF créé : ${count} cartes par feuille. Imprimez à 100 %.`;
+        trackEvent('tool_used', { tool_name: 'generateur_carte_visite' });
+      } catch (e) {
+        $('note-carte').textContent = 'Le PDF n\'a pas pu être créé. Essayez avec un logo plus léger.';
+      }
+      $('btn-pdf').disabled = false;
+    });
+
+    $('btn-png').addEventListener('click', async () => {
+      const d = pret();
+      if (!d) return;
+      for (const cote of d.verso === 'aucun' ? ['recto'] : ['recto', 'verso']) {
+        const blob = await new Promise(r => carteDessiner(d, cote, 16).toBlob(r, 'image/png'));
+        telecharger(blob, `carte-${cote}.png`);
+        await new Promise(r => setTimeout(r, 400)); // kite navigatè a trete chak telechajman
+      }
+      trackEvent('tool_used', { tool_name: 'generateur_carte_visite' });
+    });
+
+    $('in-logo').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => { logo = img; $('logo-retirer').classList.remove('hidden'); dessiner(); };
+      img.onerror = () => showToast('Image illisible. Utilisez un fichier PNG ou JPG.', 'error');
+      img.src = URL.createObjectURL(file);
+    });
+    $('logo-retirer').addEventListener('click', () => {
+      logo = null;
+      $('in-logo').value = '';
+      $('logo-retirer').classList.add('hidden');
+      dessiner();
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      pastilles($('accents'), ACCENTS, hex => { accent = hex; }, true);
+      pastilles($('fonds'), FONDS, hex => { fond = hex; });
+      CHAMPS.forEach(c => $('in-' + c).addEventListener('input', dessiner));
+      ['style', 'format', 'verso'].forEach(c => $('in-' + c).addEventListener('change', dessiner));
+      $('in-font').addEventListener('change', actualiser);
+      actualiser();
+    });
   </script>
 </body>
 </html>

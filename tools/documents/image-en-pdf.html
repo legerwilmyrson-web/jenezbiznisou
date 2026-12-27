@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ═══ SEO ═══ -->
+  <title>Convertir Image en PDF Gratuit | jenezbiznisou.online</title>
+  <meta name="description"
+    content="Transformez vos photos JPG, PNG ou WebP en un seul fichier PDF. Changez l&#x27;ordre des pages et le format A4 ou Lettre. Les images restent sur votre appareil.">
+  <meta name="keywords" content="image en pdf, convertir photo en pdf, jpg en pdf gratuit, plusieurs images en un pdf">
+  <link rel="canonical" href="https://jenezbiznisou.online/tools/documents/image-en-pdf">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Convertir Image en PDF Gratuit">
+  <meta property="og:description" content="Transformez vos photos JPG, PNG ou WebP en un seul fichier PDF. Changez l&#x27;ordre des pages et le format A4 ou Lettre. Les images restent sur votre appareil.">
+  <meta property="og:url" content="https://jenezbiznisou.online/tools/documents/image-en-pdf">
+  <meta property="og:site_name" content="jenezbiznisou.online">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../assets/css/global.css">
+
+  <style>
+    .drop-zone {
+      display: block;
+      padding: 32px 16px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+      border: 2px dashed var(--border-accent);
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+      transition: background 0.2s;
+    }
+    .drop-zone:hover, .drop-zone.dragover { background: var(--accent-soft); }
+    .drop-zone:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .drop-zone strong { display: block; margin-bottom: 6px; }
+    .drop-zone span { font-size: var(--text-sm); color: var(--text-secondary); }
+    .drop-zone input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .options-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0 16px; }
+    .privacy-note { font-size: var(--text-sm); color: var(--success); text-align: center; margin: 0; }
+
+    .work-area { max-width: 600px; margin: 24px auto 0; }
+    .file-list { list-style: none; margin: 0 0 16px; padding: 0; }
+    .file-row {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px;
+      margin-bottom: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .file-thumb {
+      width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      object-fit: cover;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--bg-elevated);
+      border-radius: var(--radius-sm);
+    }
+    .file-name { font-size: var(--text-sm); font-weight: 600; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .file-info { font-size: var(--text-xs); color: var(--text-secondary); }
+    .file-info.error-text { color: var(--error); }
+    .file-actions { display: flex; gap: 4px; }
+    .row-btn {
+      width: 36px; height: 40px;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .row-btn:hover:not(:disabled), .row-btn:focus-visible { border-color: var(--accent); }
+    .row-btn:disabled { opacity: 0.35; cursor: default; }
+    .status { text-align: center; min-height: 1.5em; font-size: var(--text-sm); color: var(--text-secondary); }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .pdf-result { margin-top: 20px; padding: 20px; text-align: center; background: var(--bg-elevated); border-left: 4px solid var(--accent); border-radius: var(--radius-md); }
+    .pdf-result p { margin: 4px 0 16px; color: var(--text-secondary); }
+    @media (max-width: 400px) {
+      .file-row { grid-template-columns: 40px minmax(0, 1fr); }
+      .file-thumb { width: 40px; height: 40px; }
+      .file-actions { grid-column: 2; }
+    }
+  </style>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZE70LH5G8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-8ZE70LH5G8');
+  </script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23F5A623'/><text y='.9em' font-size='80' x='50%' text-anchor='middle' fill='white'>J</text></svg>">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Navigation principale">
+      <div class="container">
+        <a href="/" class="navbar-logo">
+          jenezbiznisou<span>.online</span>
+        </a>
+
+        <ul class="navbar-links" role="list">
+          <li><a href="/#finance">Finance</a></li>
+          <li><a href="/#documents">Documents</a></li>
+          <li><a href="/#startup">Startup</a></li>
+          <li><a href="/#digital">Digital</a></li>
+        </ul>
+
+        <button class="navbar-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" role="menu">
+      <a href="/#finance" role="menuitem">Finance</a>
+      <a href="/#documents" role="menuitem">Documents</a>
+      <a href="/#startup" role="menuitem">Startup</a>
+      <a href="/#digital" role="menuitem">Digital</a>
+      <a href="https://kolonih.com" target="_blank" rel="noopener" role="menuitem">Kolonih.com</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a>
+        <span aria-hidden="true">›</span>
+        <a href="/#documents">Documents</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Image en PDF</span>
+      </nav>
+
+      <section class="tool-hero">
+        <h1>Convertir Image en PDF Gratuit</h1>
+        <p>
+          Rassemblez vos photos de reçus, contrats ou pièces dans un seul fichier PDF, prêt à envoyer par WhatsApp ou par email.
+        </p>
+      </section>
+
+      <div class="tool-card" style="max-width: 600px; margin: 0 auto;">
+        <label class="drop-zone" id="drop-zone">
+          <input type="file" id="file-input" accept="image/*" multiple>
+          <strong>Choisir vos images</strong>
+          <span>ou glissez-les ici (JPG, PNG, WebP, jusqu'à 30 images)</span>
+        </label>
+        <div class="options-row">
+          <div class="form-group">
+            <label class="form-label" for="page-size">Format de page</label>
+            <select class="form-input" id="page-size" data-pdf-option>
+              <option value="a4">A4 (avec marge)</option>
+              <option value="letter">Lettre US (avec marge)</option>
+              <option value="fit">Taille de l'image</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="img-quality">Qualité</label>
+            <select class="form-input" id="img-quality" data-pdf-option>
+              <option value="1600">Normale (fichier léger)</option>
+              <option value="2600">Haute (documents à imprimer)</option>
+              <option value="1100">Très léger</option>
+            </select>
+          </div>
+        </div>
+        <p class="privacy-note">Vos images ne quittent jamais votre appareil.</p>
+      </div>
+
+      <div id="work-area" class="work-area hidden">
+        <ol id="file-list" class="file-list"></ol>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="btn-build" type="button">Créer le PDF</button>
+          <button class="btn btn-secondary" id="btn-reset" type="button">Recommencer</button>
+        </div>
+        <div id="pdf-result" class="pdf-result hidden">
+          <strong>Votre PDF est prêt</strong>
+          <p id="pdf-info"></p>
+          <div class="result-actions">
+            <button class="btn btn-primary" id="btn-download" type="button">Télécharger PDF</button>
+            <button class="btn btn-secondary hidden" id="btn-share" type="button">Partager</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-kolonih" style="margin-top: 60px;">
+        <div class="cta-kolonih-text">
+          <p>Vous vendez un ebook, une formation ou un modèle ?</p>
+          <strong>Ouvrez une boutique sur Kolonih.com</strong>
+        </div>
+        <a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-primary">Voir Kolonih.com</a>
+      </div>
+
+      <!-- ── CTA WHATSAPP ── -->
+      <div class="cta-whatsapp">
+        
+        <p style="margin:0; color: var(--text-secondary); font-size: var(--text-sm);">
+          Resevwa <strong style="color: var(--text-primary);">1 tip business gratis chak semèn</strong> sou WhatsApp
+        </p>
+        <a
+          href="https://wa.me/50932049515?text=Mwen+vle+tips+business+gratis"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-sm"
+          style="background: #25D366; color: #fff; min-width: auto;"
+          onclick="trackEvent('whatsapp_click', {page: location.pathname})"
+        >
+          Rejwenn
+        </a>
+      </div>
+
+      <section class="seo-content">
+        <h2>Pourquoi convertir une image en PDF ?</h2>
+        <p>Une banque, une école, un client ou une administration demande souvent un seul document et non dix photos séparées. Convertir vos images en PDF permet de garder les pages dans le bon ordre et d'envoyer un fichier propre, facile à ouvrir et à imprimer. C'est pratique pour les reçus, les contrats signés, les bordereaux de dépôt ou un petit catalogue de produits.</p>
+
+        <h2>Comment créer un PDF à partir de photos ?</h2>
+        <ul>
+          <li><strong>Choisissez vos images :</strong> jusqu'à 30 photos depuis votre téléphone ou votre ordinateur.</li>
+          <li><strong>Mettez-les en ordre :</strong> utilisez les flèches pour monter ou descendre une page.</li>
+          <li><strong>Sélectionnez le format :</strong> A4, Lettre US ou la taille exacte de l'image.</li>
+          <li><strong>Créez le PDF :</strong> téléchargez-le ou partagez-le directement si votre téléphone le permet.</li>
+        </ul>
+
+        <h2>Conseils pour des documents bien lisibles</h2>
+        <p>Posez la feuille à plat, près d'une fenêtre, et tenez le téléphone bien au-dessus pour éviter les ombres. Vérifiez que les quatre coins sont visibles avant de prendre la photo. Pour un document avec de petits caractères, choisissez la qualité « Haute ». Pour un envoi avec une connexion lente, la qualité « Normale » suffit généralement.</p>
+
+        <h2>Vos documents sont-ils protégés ?</h2>
+        <p>Oui. La conversion se fait entièrement dans votre navigateur. Vos photos ne sont pas envoyées sur un serveur et personne d'autre ne peut les voir. Il n'y a ni inscription, ni filigrane sur le PDF.</p>
+      </section>
+
+      <section class="related-tools">
+        <h3>Autres outils</h3>
+        <div class="related-tools-grid">
+          <a href="fusionner-pdf.html" class="tool-card">
+            <span class="tool-card-title">Fusionner PDF</span>
+            <span class="tool-card-desc">Plusieurs fichiers PDF réunis en un seul.</span>
+          </a>
+          <a href="../digital/compresseur-image.html" class="tool-card">
+            <span class="tool-card-title">Compresseur d'image</span>
+            <span class="tool-card-desc">Photos plus légères pour WhatsApp et Facebook.</span>
+          </a>
+          <a href="generateur-facture.html" class="tool-card">
+            <span class="tool-card-title">Facture</span>
+            <span class="tool-card-desc">Articles, TCA, logo et montant en lettres.</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <strong>jenezbiznisou.online</strong> — Outils gratuits pour entrepreneurs<br>
+          <span>© 2026 Créé par <a href="https://redprintsolution.com" target="_blank" rel="noopener">REDPRINT SOLUTION</a> | Haïti</span>
+        </div>
+        <nav class="footer-links" aria-label="Liens footer">
+          <a href="https://kolonih.com" target="_blank" rel="noopener">Kolonih.com</a>
+          <a href="/">Tous les outils</a>
+          <a href="/#finance">Finance</a>
+          <a href="/politique-confidentialite.html">Confidentialité</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" integrity="sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="../../assets/js/global.js" defer></script>
+  <script src="../../assets/js/pdf-tools.js" defer></script>
+  <script>
+    const PAGE_SIZES = { a4: [595.28, 841.89], letter: [612, 792] };
+    const MARGIN = 24;
+
+    function loadImage(url) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Image illisible. Une photo HEIC (iPhone) doit d\'abord être convertie en JPG.'));
+        img.src = url;
+      });
+    }
+
+    async function toJpeg(img, maxSide) {
+      const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.85));
+      canvas.width = canvas.height = 0; // libere memwa sou telefòn
+      if (!blob) throw new Error('conversion impossible');
+      return blob.arrayBuffer();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => initPdfTool({
+      min: 1,
+      max: 30,
+      toolName: 'image_en_pdf',
+      outputName: 'images-jenezbiznisou.pdf',
+      typeError: 'Choisissez une image JPG, PNG ou WebP.',
+      accepts: f => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name),
+      async inspect(file) {
+        const thumb = URL.createObjectURL(file);
+        try {
+          const img = await loadImage(thumb);
+          if (!img.naturalWidth) throw new Error('Dimensions de l\'image inconnues.');
+          return { thumb, info: `${img.naturalWidth} × ${img.naturalHeight} px` };
+        } catch (e) {
+          URL.revokeObjectURL(thumb);
+          throw e;
+        }
+      },
+      async build(items, onProgress) {
+        const size = document.getElementById('page-size').value;
+        const maxSide = Number(document.getElementById('img-quality').value);
+        const doc = await PDFLib.PDFDocument.create();
+        for (let i = 0; i < items.length; i++) {
+          onProgress(i + 1);
+          const jpg = await doc.embedJpg(await toJpeg(await loadImage(items[i].thumb), maxSide));
+          if (size === 'fit') {
+            const s = 841.89 / Math.max(jpg.width, jpg.height);
+            const page = doc.addPage([jpg.width * s, jpg.height * s]);
+            page.drawImage(jpg, { x: 0, y: 0, width: jpg.width * s, height: jpg.height * s });
+          } else {
+            let [w, h] = PAGE_SIZES[size];
+            if (jpg.width > jpg.height) [w, h] = [h, w];
+            const s = Math.min((w - 2 * MARGIN) / jpg.width, (h - 2 * MARGIN) / jpg.height);
+            const page = doc.addPage([w, h]);
+            page.drawImage(jpg, { x: (w - jpg.width * s) / 2, y: (h - jpg.height * s) / 2, width: jpg.width * s, height: jpg.height * s });
+          }
+        }
+        return doc;
+      }
+    }));
+  </script>
+</body>
+</html>

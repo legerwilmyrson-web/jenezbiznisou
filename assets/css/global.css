@@ -426,7 +426,7 @@ button { cursor: pointer; }
 
 /* Tool Card (homepage grid) */
 .tool-card {
-  background: linear-gradient(150deg, var(--bg-elevated) 0%, var(--bg-card) 100%);
+  background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 20px;
@@ -437,40 +437,12 @@ button { cursor: pointer; }
   text-decoration: none;
   position: relative;
   overflow: hidden;
-  transition: border-color 250ms var(--ease), transform 250ms var(--ease), box-shadow 250ms var(--ease);
-}
-
-.tool-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(245, 166, 35, 0.07), transparent);
-  opacity: 0;
-  transition: opacity 200ms var(--ease);
-  pointer-events: none;
+  transition: border-color 150ms var(--ease);
 }
 
 .tool-card:hover {
   border-color: var(--border-hover);
-  transform: translateY(-4px);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(245, 166, 35, 0.06);
   color: inherit;
-}
-
-.tool-card:hover::after {
-  opacity: 1;
-}
-
-.tool-card-icon {
-  width: 44px;
-  height: 44px;
-  background: var(--accent-soft);
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent);
-  font-size: 1.25rem;
 }
 
 .tool-card-title {
@@ -559,7 +531,7 @@ button { cursor: pointer; }
 
 /* ── CTA KOLONIH ── */
 .cta-kolonih {
-  background: linear-gradient(135deg, var(--bg-surface), var(--bg-elevated));
+  background: var(--bg-surface);
   border: 1px solid var(--border-accent);
   border-radius: var(--radius-lg);
   padding: 20px 24px;
@@ -895,16 +867,9 @@ button { cursor: pointer; }
   to   { opacity: 1; transform: translateX(0); }
 }
 
-/* Scroll reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 400ms ease, transform 400ms ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+/* Chan dokiman ki vid: egzanp lan parèt sou ekran, men li pa enprime */
+@media print {
+  .vide { display: none !important; }
 }
 
 /* ── UTILITY CLASSES ── */

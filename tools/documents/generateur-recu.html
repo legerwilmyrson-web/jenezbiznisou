@@ -17,14 +17,14 @@
   <!-- ═══ SEO ═══ -->
   <title>Générateur de Reçu de Paiement Gratuit | jenezbiznisou.online</title>
   <meta name="description"
-    content="Générez des reçus de paiement professionnels en quelques clics. Outil idéal pour MonCash, NatCash et vos paiements comptants en Haïti. Rapide et gratuit.">
+    content="Créez un reçu de paiement gratuit pour MonCash, NatCash, virement ou comptant. Montant en chiffres et en lettres, en gourdes ou en dollars, à garder en PDF.">
   <meta name="keywords" content="générateur reçu paiement haïti, reçu caisse gratuit, preuve paiement haïti, jenezbiznisou.online, reçu moncash">
   <link rel="canonical" href="https://jenezbiznisou.online/tools/documents/generateur-recu">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Générateur de Reçu de Paiement Gratuit — jenezbiznisou.online">
-  <meta property="og:description" content="Créez une preuve de paiement rapide et professionnelle pour vos clients gratuitement.">
+  <meta property="og:description" content="Créez un reçu de paiement gratuit pour MonCash, NatCash, virement ou comptant. Montant en chiffres et en lettres, en gourdes ou en dollars, à garder en PDF.">
   <meta property="og:url" content="https://jenezbiznisou.online/tools/documents/generateur-recu">
   <meta property="og:site_name" content="jenezbiznisou.online">
 
@@ -158,6 +158,9 @@
       z-index: 10;
     }
 
+    .montant-lettres { margin: 12px 0 0; text-align: center; font-size: 0.8125rem; font-style: italic; color: #333; }
+    .montant-lettres:empty { display: none; }
+
     .receipt-footer {
       margin-top: 30px;
       text-align: center;
@@ -272,10 +275,8 @@
       </nav>
 
       <section class="tool-hero no-print">
-        <h1>Générer Reçu de Paiement — Preuve de Paiement Rapide</h1>
-        <p>
-          Donnez à vos clients une preuve de paiement professionnelle pour MonCash, NatCash ou comptant en une seconde.
-        </p>
+        <h1>Générateur de Reçu de Paiement</h1>
+        <p>Donnez au client une preuve de paiement avec le montant en chiffres et en lettres.</p>
       </section>
 
       <div class="receipt-builder">
@@ -304,7 +305,16 @@
               <input class="form-input" type="text" id="client-name" placeholder="Nom du client" oninput="updatePreview()">
             </div>
             <div class="form-group">
-              <label class="form-label">Montant Reçu (HTG)</label>
+              <label class="form-label" for="rec-devise">Devise</label>
+              <select class="form-input" id="rec-devise" onchange="updatePreview()">
+                <option value="HTG">Gourde (HTG)</option>
+                <option value="USD">Dollar américain (USD)</option>
+                <option value="EUR">Euro (EUR)</option>
+                <option value="CAD">Dollar canadien (CAD)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Montant reçu</label>
               <input class="form-input" type="number" id="rec-amount" placeholder="Ex: 5000" oninput="updatePreview()">
             </div>
             <div class="form-group">
@@ -379,6 +389,7 @@
                 <div style="font-size: 0.75rem; text-transform: uppercase; margin-bottom: 5px; color: #666;">Montant Reçu</div>
                 <div class="receipt-amount-value" id="p-rec-amount">0.00 HTG</div>
               </div>
+              <p class="montant-lettres" id="p-rec-words"></p>
 
               <div class="receipt-row" style="margin-top: 20px; border-bottom: none;">
                 <span class="receipt-label">Reçu par :</span>
@@ -395,19 +406,19 @@
 
       </div>
 
-      <div class="cta-kolonih reveal no-print" style="margin-top: 60px;">
+      <div class="cta-kolonih no-print" style="margin-top: 60px;">
         <div class="cta-kolonih-text">
-          <p>Prêt à vendre vos produits numériques ?</p>
-          <strong>Lancez votre boutique sur Kolonih.com — Plateforme #1 en Haïti</strong>
+          <p>Vous vendez un ebook, une formation ou un modèle ?</p>
+          <strong>Ouvrez une boutique sur Kolonih.com</strong>
         </div>
-        <a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-primary">Commencer Gratuitement →</a>
+        <a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-primary">Voir Kolonih.com</a>
       </div>
 
       <!-- ── CTA WHATSAPP ── -->
-      <div class="cta-whatsapp reveal no-print">
+      <div class="cta-whatsapp no-print">
         
         <p style="margin:0; color: var(--text-secondary); font-size: var(--text-sm);">
-          Resevwa <strong style="color: var(--text-primary);">1 tip business gratis chak semèn</strong> sou WhatsApp →
+          Resevwa <strong style="color: var(--text-primary);">1 tip business gratis chak semèn</strong> sou WhatsApp
         </p>
         <a
           href="https://wa.me/50932049515?text=Mwen+vle+tips+business+gratis"
@@ -417,47 +428,50 @@
           style="background: #25D366; color: #fff; min-width: auto;"
           onclick="trackEvent('whatsapp_click', {page: location.pathname})"
         >
-          Rejwenn →
+          Rejwenn
         </a>
       </div>
 
       <section class="seo-content no-print">
-        <h2>Pourquoi un reçu de paiement est-il important pour votre entreprise ?</h2>
-        <p> Donner un reçu de paiement est le meilleur moyen d'éviter les litiges avec vos clients à l'avenir. Il sert de preuve légale que le client vous a payé pour un produit ou un service. En Haïti, où de nombreuses transactions se font en espèces ou via MonCash, avoir un reçu professionnel donne plus de crédibilité à votre entreprise. </p>
-        <p> Notre générateur de reçu gratuit vous permet de créer des preuves de paiement instantanées. Que vous soyez un vendeur de vêtements, un technicien ou un freelance, fournir un reçu propre avec la mention "PAYÉ" renforce l'image de votre marque et rassure vos clients sur votre sérieux. </p>
+        <h2>Pourquoi donner un reçu ?</h2>
+        <p>Le reçu indique qui a payé, combien, quand et pour quoi. Si un client dit avoir déjà réglé, ou si vous ne vous souvenez plus d'un paiement en espèces, le document répond à la question.</p>
 
-        <h2>Comment envoyer un reçu de paiement via WhatsApp ?</h2>
-        <p> Une fois que vous avez rempli les informations du paiement (nom du client, montant, description), cliquez sur le bouton "Imprimer". Dans les options de votre téléphone ou de votre ordinateur, choisissez "Enregistrer au format PDF". Une fois le fichier sauvegardé, vous pouvez l'envoyer directement sur WhatsApp à votre client. </p>
-        <p> C'est plus rapide que d'écrire un reçu à la main, et cela vous permet d'avoir une copie numérique pour votre propre comptabilité. Vous pouvez suivre tout l'argent qui entre dans votre caisse plus facilement à la fin du mois. </p>
+        <h2>Que faut-il écrire sur un reçu ?</h2>
+        <ul>
+          <li>Un numéro qui suit l'ordre de vos ventes.</li>
+          <li>La date et le nom du client.</li>
+          <li>Le montant et la devise. L'outil ajoute le montant en lettres.</li>
+          <li>Le mode de paiement : comptant, MonCash, NatCash, virement ou chèque.</li>
+          <li>Le nom de la personne qui a reçu l'argent.</li>
+        </ul>
+        <p>Soyez précis dans la description. « Laptop HP, numéro de série 1234 » vous aidera davantage que « Paiement » si le client revient dans six mois.</p>
 
-        <h2>Conseils pour bien gérer vos reçus</h2>
-        <p>
-          - <strong>Précisez la méthode de paiement :</strong> Indiquez toujours s'il s'agit de MonCash, NatCash ou comptant pour ne pas confondre les fonds.<br>
-          - <strong>Mettez une description claire :</strong> Au lieu de mettre "Paiement", mettez "Paiement Laptop HP Serial #123" pour identifier la vente.<br>
-          - <strong>Gardez une copie :</strong> Sauvegardez toujours une copie PDF de chaque reçu que vous donnez au cas où un client perdrait le sien.
-        </p>
+        <h2>Et pour un paiement en plusieurs fois ?</h2>
+        <p>Faites un reçu à chaque versement. Écrivez par exemple « Avance sur commande BC-012, reste à payer 5 000 HTG ». Le client et vous savez ainsi où en est le compte.</p>
+
+        <h2>Avant de remettre le reçu</h2>
+        <ul>
+          <li>Pour MonCash ou NatCash, vérifiez l'argent dans votre propre compte. Une capture d'écran envoyée par le client peut être fausse.</li>
+          <li>Pour un chèque, précisez que le paiement est valable après encaissement.</li>
+          <li>Enregistrez une copie du PDF pour votre comptabilité.</li>
+        </ul>
+        <p>Pour créer le PDF, cliquez sur « Télécharger PDF », puis choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.</p>
       </section>
 
-      <section class="related-tools reveal no-print">
-        <h3>Outils suggérés :</h3>
+      <section class="related-tools no-print">
+        <h3>Autres outils</h3>
         <div class="related-tools-grid">
           <a href="generateur-facture.html" class="tool-card">
-            <div class="tool-card-icon"></div>
-            <span class="tool-card-title">Générer Facture</span>
-            <span class="tool-card-desc">Créez de belles factures PDF pour vos clients.</span>
-            <span class="tool-card-arrow">Utiliser →</span>
+            <span class="tool-card-title">Facture</span>
+            <span class="tool-card-desc">Articles, TCA, logo et montant en lettres.</span>
           </a>
-          <a href="generateur-devis.html" class="tool-card">
-            <div class="tool-card-icon"></div>
-            <span class="tool-card-title">Générer Devis</span>
-            <span class="tool-card-desc">Envoyez de beaux devis à vos clients rapidement.</span>
-            <span class="tool-card-arrow">Utiliser →</span>
+          <a href="montant-en-lettres.html" class="tool-card">
+            <span class="tool-card-title">Montant en lettres</span>
+            <span class="tool-card-desc">Pour les chèques, reçus et factures.</span>
           </a>
-          <a href="../finance/calculateur-tva.html" class="tool-card">
-            <div class="tool-card-icon"></div>
-            <span class="tool-card-title">Calculatrice TCA</span>
-            <span class="tool-card-desc">Calculez la taxe sur le chiffre d'affaires (10%) rapidement.</span>
-            <span class="tool-card-arrow">Utiliser →</span>
+          <a href="../finance/tracker-depenses.html" class="tool-card">
+            <span class="tool-card-title">Suivi des dépenses</span>
+            <span class="tool-card-desc">Total par catégorie et export pour Excel.</span>
           </a>
         </div>
       </section>
@@ -469,7 +483,7 @@
       <div class="footer-content">
         <div class="footer-brand">
           <strong>jenezbiznisou.online</strong> — Outils gratuits pour entrepreneurs<br>
-          <span>© 2025 Créé par <a href="https://redprintsolution.com" target="_blank" rel="noopener">REDPRINT SOLUTION</a> | Haïti</span>
+          <span>© 2026 Créé par <a href="https://redprintsolution.com" target="_blank" rel="noopener">REDPRINT SOLUTION</a> | Haïti</span>
         </div>
         <nav class="footer-links" aria-label="Liens footer">
           <a href="https://kolonih.com" target="_blank" rel="noopener">Kolonih.com</a>
@@ -482,6 +496,7 @@
   </footer>
 
   <script src="../../assets/js/global.js" defer></script>
+  <script src="../../assets/js/montant-lettres.js" defer></script>
   <script>
     function init() {
       document.getElementById('rec-date').valueAsDate = new Date();
@@ -492,14 +507,17 @@
       // Info
       document.getElementById('p-rec-number').textContent = document.getElementById('rec-number').value || 'RES-001';
       document.getElementById('p-rec-date').textContent = document.getElementById('rec-date').value || '--/--/----';
-      document.getElementById('p-client-name').textContent = document.getElementById('client-name').value || 'Le client';
-      document.getElementById('p-rec-desc').textContent = document.getElementById('rec-desc').value || 'Description du paiement...';
+      setField('p-client-name', document.getElementById('client-name').value, 'Le client');
+      setField('p-rec-desc', document.getElementById('rec-desc').value, 'Description du paiement...');
       document.getElementById('p-rec-method').textContent = document.getElementById('rec-method').value;
-      document.getElementById('p-rec-by').textContent = document.getElementById('rec-by').value || 'Personne ayant reçu';
+      setField('p-rec-by', document.getElementById('rec-by').value, 'Personne ayant reçu');
 
       // Amount
       const amount = parseFloat(document.getElementById('rec-amount').value) || 0;
-      document.getElementById('p-rec-amount').textContent = amount.toLocaleString() + ' HTG';
+      const devise = document.getElementById('rec-devise').value;
+      document.getElementById('p-rec-amount').textContent = formatMontant(amount, devise);
+      const lettres = phraseMontant('', amount, devise).trim();
+      document.getElementById('p-rec-words').textContent = lettres.charAt(0).toUpperCase() + lettres.slice(1);
     }
 
     function printReceipt() {

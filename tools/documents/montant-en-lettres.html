@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ═══ SEO ═══ -->
+  <title>Montant en Lettres : Gourdes, Dollars | jenezbiznisou.online</title>
+  <meta name="description"
+    content="Convertissez un montant en lettres pour un chèque, un reçu ou une facture. Gourdes, dollars et euros, avec les centimes et les accords en français corrects.">
+  <meta name="keywords" content="montant en lettres, chiffre en lettre, montant chèque en lettres, gourdes en lettres">
+  <link rel="canonical" href="https://jenezbiznisou.online/tools/documents/montant-en-lettres">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Montant en Lettres : Gourdes, Dollars">
+  <meta property="og:description" content="Convertissez un montant en lettres pour un chèque, un reçu ou une facture. Gourdes, dollars et euros, avec les centimes et les accords en français corrects.">
+  <meta property="og:url" content="https://jenezbiznisou.online/tools/documents/montant-en-lettres">
+  <meta property="og:site_name" content="jenezbiznisou.online">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../assets/css/global.css">
+
+  <style>
+    .options-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0 16px; }
+    .resultats { max-width: 600px; margin: 24px auto 0; }
+    .lu { color: var(--text-secondary); margin-bottom: 12px; }
+    .lu strong { color: var(--text-primary); }
+    .phrase { padding: 16px 20px; margin-bottom: 12px; background: var(--bg-elevated); border-left: 4px solid var(--accent); border-radius: var(--radius-md); }
+    .phrase h2 { font-size: var(--text-xs); font-weight: 600; color: var(--text-secondary); margin: 0 0 6px; }
+    .phrase p { color: var(--text-primary); margin: 0 0 12px; overflow-wrap: anywhere; }
+  </style>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZE70LH5G8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-8ZE70LH5G8');
+  </script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23F5A623'/><text y='.9em' font-size='80' x='50%' text-anchor='middle' fill='white'>J</text></svg>">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Navigation principale">
+      <div class="container">
+        <a href="/" class="navbar-logo">
+          jenezbiznisou<span>.online</span>
+        </a>
+
+        <ul class="navbar-links" role="list">
+          <li><a href="/#finance">Finance</a></li>
+          <li><a href="/#documents">Documents</a></li>
+          <li><a href="/#startup">Startup</a></li>
+          <li><a href="/#digital">Digital</a></li>
+        </ul>
+
+        <button class="navbar-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" role="menu">
+      <a href="/#finance" role="menuitem">Finance</a>
+      <a href="/#documents" role="menuitem">Documents</a>
+      <a href="/#startup" role="menuitem">Startup</a>
+      <a href="/#digital" role="menuitem">Digital</a>
+      <a href="https://kolonih.com" target="_blank" rel="noopener" role="menuitem">Kolonih.com</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a>
+        <span aria-hidden="true">›</span>
+        <a href="/#documents">Documents</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Montant en lettres</span>
+      </nav>
+
+      <section class="tool-hero">
+        <h1>Montant en Lettres : Convertisseur Gratuit</h1>
+        <p>
+          Écrivez un montant en chiffres et copiez le texte pour vos chèques, reçus et factures.
+        </p>
+      </section>
+
+      <div class="tool-card" style="max-width: 600px; margin: 0 auto;">
+        <div class="options-row">
+          <div class="form-group">
+            <label class="form-label" for="montant">Montant</label>
+            <input class="form-input" type="text" inputmode="decimal" id="montant" placeholder="Ex : 12 500,50" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="devise">Devise</label>
+            <select class="form-input" id="devise">
+              <option value="HTG">Gourde haïtienne (HTG)</option>
+              <option value="USD">Dollar américain (USD)</option>
+              <option value="EUR">Euro (EUR)</option>
+              <option value="CAD">Dollar canadien (CAD)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full" id="btn-convert" type="button">Convertir en lettres</button>
+      </div>
+
+      <div id="resultats" class="resultats hidden" aria-live="polite">
+        <p class="lu">Montant lu : <strong id="lu"></strong></p>
+        <div class="phrase"><h2>Pour un chèque</h2><p id="t-cheque"></p><button class="btn btn-secondary btn-sm" type="button" data-target="t-cheque">Copier</button></div>
+        <div class="phrase"><h2>Pour une facture</h2><p id="t-facture"></p><button class="btn btn-secondary btn-sm" type="button" data-target="t-facture">Copier</button></div>
+        <div class="phrase"><h2>En majuscules</h2><p id="t-maj"></p><button class="btn btn-secondary btn-sm" type="button" data-target="t-maj">Copier</button></div>
+      </div>
+
+      <div class="cta-kolonih" style="margin-top: 60px;">
+        <div class="cta-kolonih-text">
+          <p>Vous vendez un ebook, une formation ou un modèle ?</p>
+          <strong>Ouvrez une boutique sur Kolonih.com</strong>
+        </div>
+        <a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-primary">Voir Kolonih.com</a>
+      </div>
+
+      <!-- ── CTA WHATSAPP ── -->
+      <div class="cta-whatsapp">
+        
+        <p style="margin:0; color: var(--text-secondary); font-size: var(--text-sm);">
+          Resevwa <strong style="color: var(--text-primary);">1 tip business gratis chak semèn</strong> sou WhatsApp
+        </p>
+        <a
+          href="https://wa.me/50932049515?text=Mwen+vle+tips+business+gratis"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-sm"
+          style="background: #25D366; color: #fff; min-width: auto;"
+          onclick="trackEvent('whatsapp_click', {page: location.pathname})"
+        >
+          Rejwenn
+        </a>
+      </div>
+
+      <section class="seo-content">
+        <h2>Pourquoi écrire un montant en lettres ?</h2>
+        <p>Un chiffre est facile à modifier : un zéro ajouté transforme 5 000 en 50 000. Le montant en toutes lettres rend ce type de changement visible. C'est pour cela qu'il figure sur les chèques, et que beaucoup d'entreprises l'ajoutent sur leurs reçus, factures et contrats.</p>
+
+        <h2>Comment utiliser le convertisseur ?</h2>
+        <ul>
+          <li>Tapez le montant. Les formats 12500, 12 500,50 et 12,500.50 sont acceptés.</li>
+          <li>Choisissez la devise : gourde, dollar américain, euro ou dollar canadien.</li>
+          <li>Vérifiez la ligne « Montant lu », puis copiez la version qui vous convient.</li>
+        </ul>
+
+        <h2>Règles d'orthographe à connaître</h2>
+        <ul>
+          <li><strong>Vingt et cent</strong> prennent un « s » quand ils sont multipliés et terminent le nombre : quatre-vingts, deux cents, mais quatre-vingt-trois et deux cent dix.</li>
+          <li><strong>Mille</strong> ne prend jamais de « s » : trois mille gourdes.</li>
+          <li><strong>Million et milliard</strong> s'accordent, et on ajoute « de » avant la devise : deux millions de gourdes.</li>
+          <li><strong>Gourde</strong> est féminin : vingt et une gourdes, mais vingt et un dollars.</li>
+        </ul>
+
+        <h2>Exemple</h2>
+        <p>Pour 12 500,50 HTG, vous obtenez : « douze mille cinq cents gourdes et cinquante centimes ». Sur un chèque, commencez à écrire au début de la ligne et tirez un trait après le dernier mot, pour ne pas laisser de place libre. Si le montant en lettres et le montant en chiffres sont différents, refaites le document plutôt que de le corriger à la main. L'outil accepte les montants jusqu'à 999 milliards et fait le calcul dans votre navigateur.</p>
+      </section>
+
+      <section class="related-tools">
+        <h3>Autres outils</h3>
+        <div class="related-tools-grid">
+          <a href="generateur-recu.html" class="tool-card">
+            <span class="tool-card-title">Reçu de paiement</span>
+            <span class="tool-card-desc">MonCash, NatCash, chèque ou comptant.</span>
+          </a>
+          <a href="generateur-facture.html" class="tool-card">
+            <span class="tool-card-title">Facture</span>
+            <span class="tool-card-desc">Articles, TCA, logo et montant en lettres.</span>
+          </a>
+          <a href="generateur-proforma.html" class="tool-card">
+            <span class="tool-card-title">Facture proforma</span>
+            <span class="tool-card-desc">Pour une banque, un achat ou une autorisation.</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <strong>jenezbiznisou.online</strong> — Outils gratuits pour entrepreneurs<br>
+          <span>© 2026 Créé par <a href="https://redprintsolution.com" target="_blank" rel="noopener">REDPRINT SOLUTION</a> | Haïti</span>
+        </div>
+        <nav class="footer-links" aria-label="Liens footer">
+          <a href="https://kolonih.com" target="_blank" rel="noopener">Kolonih.com</a>
+          <a href="/">Tous les outils</a>
+          <a href="/#finance">Finance</a>
+          <a href="/politique-confidentialite.html">Confidentialité</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../assets/js/global.js" defer></script>
+  <script src="../../assets/js/montant-lettres.js" defer></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    let tracked = false;
+
+    function convertir() {
+      const input = $('montant');
+      if (!input.value.trim()) return showInputError(input, 'Entrez un montant');
+      const centimes = lireMontant(input.value);
+      if (centimes === null) {
+        $('resultats').classList.add('hidden');
+        return showInputError(input, 'Montant non reconnu. Exemple : 12 500,50');
+      }
+      input.classList.remove('error');
+      $('montant-error')?.remove();
+
+      const devise = $('devise').value;
+      const texte = montantEnLettres(centimes, devise);
+      const phrase = texte.charAt(0).toUpperCase() + texte.slice(1);
+      $('lu').textContent = formatNumber(centimes / 100) + ' ' + devise;
+      $('t-cheque').textContent = phrase;
+      $('t-facture').textContent = `Arrêtée la présente facture à la somme de ${texte}.`;
+      $('t-maj').textContent = texte.toLocaleUpperCase('fr-FR');
+      $('resultats').classList.remove('hidden');
+      if (!tracked) trackEvent('tool_used', { tool_name: 'montant_en_lettres' });
+      tracked = true;
+    }
+
+    $('btn-convert').addEventListener('click', convertir);
+    $('montant').addEventListener('keydown', e => { if (e.key === 'Enter') convertir(); });
+    $('devise').addEventListener('change', () => { if ($('montant').value.trim()) convertir(); });
+    document.querySelectorAll('[data-target]').forEach(btn =>
+      btn.addEventListener('click', () => copyToClipboard($(btn.dataset.target).textContent, btn)));
+  </script>
+</body>
+</html>

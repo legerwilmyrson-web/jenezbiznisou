@@ -7,14 +7,14 @@
   <!-- ═══ SEO ═══ -->
   <title>Générateur de QR Code Gratuit Haïti | jenezbiznisou.online</title>
   <meta name="description"
-    content="Créez des QR Codes gratuits pour votre entreprise en Haïti. Lien WhatsApp, URL, Email ou Texte. Téléchargement PNG haute résolution, simple et très rapide.">
+    content="Créez un QR Code gratuit pour un lien, un message WhatsApp, un réseau WiFi ou votre fiche contact. Choisissez la couleur, téléchargez en PNG ou en SVG.">
   <meta name="keywords" content="générateur qr code gratuit haïti, qr code whatsapp business, créer qr code en ligne gratuit, jenezbiznisou.online, marketing digital">
   <link rel="canonical" href="https://jenezbiznisou.online/tools/digital/generateur-qr-code">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Générateur de QR Code Gratuit — jenezbiznisou.online">
-  <meta property="og:description" content="Créez des QR Codes pour votre WhatsApp, votre site web ou vos publicités rapidement et gratuitement.">
+  <meta property="og:description" content="Créez un QR Code gratuit pour un lien, un message WhatsApp, un réseau WiFi ou votre fiche contact. Choisissez la couleur, téléchargez en PNG ou en SVG.">
   <meta property="og:url" content="https://jenezbiznisou.online/tools/digital/generateur-qr-code">
   <meta property="og:site_name" content="jenezbiznisou.online">
 
@@ -27,47 +27,12 @@
   <link rel="stylesheet" href="../../assets/css/global.css">
 
   <style>
-    /* ── QR CODE GENERATOR SPECIFIC STYLES ── */
-    .qr-result-container {
-      margin-top: 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-    }
-
-    #qrcode-display {
-      background: #fff;
-      padding: 16px;
-      border-radius: 12px;
-      border: 4px solid var(--border);
-      display: inline-block;
-    }
-
-    /* Override library img style if needed */
-    #qrcode-display img {
-      display: block;
-      max-width: 100%;
-    }
-
-    .qr-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    /* Label transition for input focus */
-    .form-group label {
-      transition: color 0.2s;
-    }
-    .form-input:focus + label {
-      color: var(--accent);
-    }
+    .options-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0 16px; }
+    .couleur { width: 100%; height: 44px; padding: 4px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); cursor: pointer; }
+    .qr-resultat { max-width: 600px; margin: 24px auto 0; text-align: center; }
+    .qr-resultat canvas { width: 256px; max-width: 100%; height: auto; border-radius: var(--radius-sm); image-rendering: pixelated; }
+    .qr-contenu { font-size: var(--text-sm); color: var(--text-secondary); overflow-wrap: anywhere; margin: 12px 0 16px; white-space: pre-line; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   </style>
 
   <!-- Google tag (gtag.js) -->
@@ -127,58 +92,82 @@
 
       <section class="tool-hero">
         <h1>Générateur de QR Code Gratuit</h1>
-        <p>
-          Entrez votre lien ou votre numéro WhatsApp pour créer un QR Code professionnel pour vos publicités, menus ou cartes de visite.
-        </p>
+        <p>Créez un QR Code pour un lien, WhatsApp, un réseau WiFi ou votre fiche contact.</p>
       </section>
 
-      <div class="tool-card reveal" style="max-width: 600px; margin: 0 auto;">
-        <div class="form-group">
-          <label class="form-label">Contenu du QR Code</label>
-          <select class="form-input" id="qr-type" onchange="updateUI()">
-            <option value="URL">Site Web (URL)</option>
-            <option value="WhatsApp">Numéro WhatsApp</option>
-            <option value="Texte">Texte Libre</option>
-            <option value="Email">Adresse Email</option>
-          </select>
+      <form class="tool-card" id="qr-form" style="max-width: 600px; margin: 0 auto; cursor: default;" novalidate>
+        <div class="options-row">
+          <div class="form-group">
+            <label class="form-label" for="qr-type">Contenu du QR Code</label>
+            <select class="form-input" id="qr-type">
+              <option value="url">Lien (site, page, vidéo)</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="wifi">Réseau WiFi</option>
+              <option value="vcard">Fiche contact</option>
+              <option value="email">Email</option>
+              <option value="text">Texte</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="qr-color">Couleur</label>
+            <input class="couleur" type="color" id="qr-color" value="#000000">
+          </div>
         </div>
 
-        <div class="form-group">
-          <label class="form-label" id="value-label">Entrez l'URL</label>
-          <input class="form-input" type="text" id="qr-value" placeholder="https://jenezbiznisou.online" onkeydown="if(event.key==='Enter') generateQR()">
+        <div data-for="url">
+          <div class="form-group"><label class="form-label" for="f-url">Lien</label><input class="form-input" type="text" inputmode="url" id="f-url" placeholder="Ex : facebook.com/maboutique"></div>
+        </div>
+        <div data-for="whatsapp" class="hidden">
+          <div class="form-group"><label class="form-label" for="f-wa">Numéro WhatsApp</label><input class="form-input" type="tel" id="f-wa" placeholder="Ex : 3000 0000 ou +1 305 000 0000"></div>
+          <div class="form-group"><label class="form-label" for="f-wa-msg">Message déjà écrit (facultatif)</label><input class="form-input" type="text" id="f-wa-msg" maxlength="200" placeholder="Ex : Bonjour, je veux voir le menu."></div>
+        </div>
+        <div data-for="wifi" class="hidden">
+          <div class="form-group"><label class="form-label" for="f-ssid">Nom du réseau</label><input class="form-input" type="text" id="f-ssid" autocapitalize="none" placeholder="Exactement comme sur le téléphone"></div>
+          <div class="options-row">
+            <div class="form-group"><label class="form-label" for="f-sec">Sécurité</label><select class="form-input" id="f-sec"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">Sans mot de passe</option></select></div>
+            <div class="form-group"><label class="form-label" for="f-pass">Mot de passe</label><input class="form-input" type="text" id="f-pass" autocomplete="off" autocapitalize="none"></div>
+          </div>
+        </div>
+        <div data-for="vcard" class="hidden">
+          <div class="options-row">
+            <div class="form-group"><label class="form-label" for="f-name">Nom</label><input class="form-input" type="text" id="f-name" placeholder="Ex : Rose Pierre"></div>
+            <div class="form-group"><label class="form-label" for="f-company">Entreprise</label><input class="form-input" type="text" id="f-company"></div>
+            <div class="form-group"><label class="form-label" for="f-phone">Téléphone</label><input class="form-input" type="tel" id="f-phone" placeholder="Ex : 3000 0000"></div>
+            <div class="form-group"><label class="form-label" for="f-mail">Email</label><input class="form-input" type="email" id="f-mail"></div>
+          </div>
+        </div>
+        <div data-for="email" class="hidden">
+          <div class="form-group"><label class="form-label" for="f-email">Adresse email</label><input class="form-input" type="email" id="f-email" placeholder="Ex : contact@exemple.com"></div>
+        </div>
+        <div data-for="text" class="hidden">
+          <div class="form-group"><label class="form-label" for="f-text">Texte</label><textarea class="form-input" id="f-text" rows="3" maxlength="800"></textarea></div>
         </div>
 
-        <button class="btn btn-primary btn-full" onclick="generateQR()">
-          Créer le QR Code
-        </button>
+        <button class="btn btn-primary btn-full" type="submit">Créer le QR Code</button>
+      </form>
+
+      <div id="qr-resultat" class="qr-resultat hidden" aria-live="polite">
+        <canvas id="qr-canvas" role="img" aria-label="QR Code créé"></canvas>
+        <p class="qr-contenu" id="qr-contenu"></p>
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-png" type="button">Télécharger PNG</button>
+          <button class="btn btn-secondary" id="btn-svg" type="button">Télécharger SVG</button>
+        </div>
       </div>
 
-      <div id="results-area" class="qr-result-container hidden">
-        <div id="qrcode-display"></div>
-        
-        <div class="qr-actions">
-          <button class="btn btn-secondary" onclick="downloadQR()">
-            Télécharger PNG
-          </button>
-          <button class="btn btn-primary" onclick="generateQR()">
-            Recréer
-          </button>
-        </div>
-      </div>
-
-      <div class="cta-kolonih reveal" style="margin-top: 60px;">
+      <div class="cta-kolonih" style="margin-top: 60px;">
         <div class="cta-kolonih-text">
-          <p>Prêt à vendre vos produits numériques ?</p>
-          <strong>Lancez votre boutique sur Kolonih.com — Plateforme #1 en Haïti</strong>
+          <p>Vous vendez un ebook, une formation ou un modèle ?</p>
+          <strong>Ouvrez une boutique sur Kolonih.com</strong>
         </div>
-        <a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-primary">Commencer Gratuitement →</a>
+        <a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-primary">Voir Kolonih.com</a>
       </div>
 
       <!-- ── CTA WHATSAPP ── -->
-      <div class="cta-whatsapp reveal">
+      <div class="cta-whatsapp">
         
         <p style="margin:0; color: var(--text-secondary); font-size: var(--text-sm);">
-          Resevwa <strong style="color: var(--text-primary);">1 tip business gratis chak semèn</strong> sou WhatsApp →
+          Resevwa <strong style="color: var(--text-primary);">1 tip business gratis chak semèn</strong> sou WhatsApp
         </p>
         <a
           href="https://wa.me/50932049515?text=Mwen+vle+tips+business+gratis"
@@ -188,52 +177,49 @@
           style="background: #25D366; color: #fff; min-width: auto;"
           onclick="trackEvent('whatsapp_click', {page: location.pathname})"
         >
-          Rejwenn →
+          Rejwenn
         </a>
       </div>
 
       <section class="seo-content">
-        <h2>Pourquoi un QR Code est-il important pour votre marketing en Haïti ?</h2>
-        <p> Le QR Code est le pont qui connecte le monde physique au monde numérique. Au lieu qu'un client tape un numéro de téléphone ou une longue adresse de site web, il n'a qu'à "scanner" le code avec l'appareil photo de son téléphone. Cela rend la vente plus rapide et donne à votre entreprise une image professionnelle. </p>
-        <p> En Haïti, l'utilisation des QR Codes WhatsApp explose. Que ce soit sur un menu de restaurant, une affiche publicitaire ou une carte de visite, le QR Code permet à vos clients de vous contacter instantanément. Notre générateur gratuit vous permet de créer ces codes en haute résolution, prêts à être imprimés sur n'importe quel support. </p>
+        <h2>Que peut contenir un QR Code ?</h2>
+        <ul>
+          <li><strong>Un lien :</strong> votre site, votre page Facebook ou votre catalogue.</li>
+          <li><strong>WhatsApp :</strong> le client scanne et vous écrit, avec un message déjà préparé.</li>
+          <li><strong>Le WiFi :</strong> vos clients se connectent sans taper le mot de passe.</li>
+          <li><strong>Une fiche contact :</strong> le téléphone propose d'enregistrer votre nom et votre numéro.</li>
+          <li><strong>Un email ou un texte :</strong> pour une instruction, un code ou une adresse.</li>
+        </ul>
 
-        <h2>Où pouvez-vous utiliser votre QR Code business ?</h2>
-        <p>
-          - <strong>Sur les Menus :</strong> Permet aux clients de voir le menu complet ou de passer commande sur WhatsApp.<br>
-          - <strong>Sur les Publicités :</strong> Placez-le sur vos bannières ou flyers pour diriger les gens vers votre site web.<br>
-          - <strong>Sur les Produits :</strong> Collez-le sur l'emballage de vos produits pour que les clients puissent voir plus d'informations ou laisser un avis.<br>
-          - <strong>Sur les Cartes de Visite :</strong> Au lieu de donner une carte qui risque d'être perdue, permettez à la personne d'enregistrer votre numéro directement.
-        </p>
-        <p> C'est un outil indispensable pour la digitalisation de votre entreprise. Avec jenezbiznisou.online, vous avez la garantie d'un code propre, sans publicité, et qui fonctionne à vie sans expiration. </p>
+        <h2>PNG ou SVG : lequel télécharger ?</h2>
+        <p>Prenez le PNG pour WhatsApp, Facebook ou un document Word. Prenez le SVG pour une affiche, une banderole ou un emballage : il reste net à toutes les tailles et la plupart des imprimeurs l'acceptent.</p>
 
-        <h2>3 Conseils pour un QR Code qui scanne bien</h2>
-        <p>
-          - <strong>Bon Contraste :</strong> Laissez toujours le QR Code en noir sur fond blanc pour que l'appareil photo puisse bien le voir.<br>
-          - <strong>La Taille Compte :</strong> Ne l'imprimez pas trop petit. Sur un flyer, il doit faire au moins 2cm x 2cm.<br>
-          - <strong>Vérifiez le Lien :</strong> Avant d'imprimer 1000 flyers, scannez le code pour vous assurer qu'il dirige bien les gens au bon endroit.
-        </p>
+        <h2>Comment obtenir un code facile à scanner ?</h2>
+        <ul>
+          <li>Imprimez-le à 2 cm de côté au minimum, et plus grand s'il sera scanné de loin.</li>
+          <li>Gardez une couleur foncée et la marge blanche tout autour.</li>
+          <li>Évitez les surfaces brillantes ou courbes.</li>
+          <li>Scannez un exemplaire imprimé avec deux téléphones différents avant de lancer toute l'impression.</li>
+        </ul>
+
+        <h2>Le QR Code expire-t-il ?</h2>
+        <p>Non. Le contenu est écrit directement dans l'image et ne passe pas par notre site. En contrepartie, vous ne pouvez pas le modifier après impression : si votre numéro ou votre lien change, il faut créer un nouveau code. Pour le WiFi, toute personne qui scanne le code peut lire le mot de passe ; utilisez de préférence un réseau réservé aux clients.</p>
       </section>
 
-      <section class="related-tools reveal">
-        <h3>Outils suggérés :</h3>
+      <section class="related-tools">
+        <h3>Autres outils</h3>
         <div class="related-tools-grid">
           <a href="generateur-email-alias.html" class="tool-card">
-            <div class="tool-card-icon"></div>
-            <span class="tool-card-title">Email Alias</span>
-            <span class="tool-card-desc">Créez des alias pour organiser votre boîte Gmail.</span>
-            <span class="tool-card-arrow">Utiliser →</span>
+            <span class="tool-card-title">Alias Gmail</span>
+            <span class="tool-card-desc">Plusieurs adresses pour une même boîte.</span>
           </a>
           <a href="generateur-mot-de-passe.html" class="tool-card">
-            <div class="tool-card-icon"></div>
-            <span class="tool-card-title">Mot de Passe</span>
-            <span class="tool-card-desc">Générez des mots de passe solides pour vos comptes.</span>
-            <span class="tool-card-arrow">Utiliser →</span>
+            <span class="tool-card-title">Mot de passe</span>
+            <span class="tool-card-desc">Long, aléatoire et créé sur votre appareil.</span>
           </a>
           <a href="../startup/generateur-nom-business.html" class="tool-card">
-            <div class="tool-card-icon"></div>
-            <span class="tool-card-title">Nom d'Entreprise</span>
-            <span class="tool-card-desc">Trouvez de belles idées de noms pour vos projets.</span>
-            <span class="tool-card-arrow">Utiliser →</span>
+            <span class="tool-card-title">Nom d'entreprise</span>
+            <span class="tool-card-desc">Dix idées à partir de vos mots-clés.</span>
           </a>
         </div>
       </section>
@@ -245,7 +231,7 @@
       <div class="footer-content">
         <div class="footer-brand">
           <strong>jenezbiznisou.online</strong> — Outils gratuits pour entrepreneurs<br>
-          <span>© 2025 Créé par <a href="https://redprintsolution.com" target="_blank" rel="noopener">REDPRINT SOLUTION</a> | Haïti</span>
+          <span>© 2026 Créé par <a href="https://redprintsolution.com" target="_blank" rel="noopener">REDPRINT SOLUTION</a> | Haïti</span>
         </div>
         <nav class="footer-links" aria-label="Liens footer">
           <a href="https://kolonih.com" target="_blank" rel="noopener">Kolonih.com</a>
@@ -257,99 +243,102 @@
     </div>
   </footer>
 
-  <!-- QR Code Library -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha512-ZDSPMa/JM1D+7kdg2x3BsruQ6T/JpJo3jWDWkCZsP+5yVyp1KfESqLI+7RqB5k24F7p2cV7i2YHh/890y6P6Sw==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="../../assets/js/global.js" defer></script>
+  <script src="../../assets/js/qr-tools.js" defer></script>
   <script>
-    let qrcode = null;
+    const $ = id => document.getElementById(id);
+    let courant = null;
 
-    function updateUI() {
-      const type = document.getElementById('qr-type').value;
-      const label = document.getElementById('value-label');
-      const input = document.getElementById('qr-value');
-
-      switch(type) {
-        case 'URL':
-          label.textContent = 'Entrez l\'URL';
-          input.placeholder = 'https://jenezbiznisou.online';
-          break;
-        case 'WhatsApp':
-          label.textContent = 'Numéro WhatsApp (avec code pays)';
-          input.placeholder = '50932049515';
-          break;
-        case 'Texte':
-          label.textContent = 'Entrez le texte';
-          input.placeholder = 'Écrivez votre message ici...';
-          break;
-        case 'Email':
-          label.textContent = 'Adresse Email';
-          input.placeholder = 'exemple@gmail.com';
-          break;
+    /** Chak tip: bay [tèks pou QR la, sa pou montre] oswa null si gen yon erè */
+    const CONTENUS = {
+      url() {
+        if (!requis('f-url', 'Entrez un lien')) return null;
+        const lien = qrUrl($('f-url').value);
+        return [lien, lien];
+      },
+      whatsapp() {
+        const numero = qrPhone($('f-wa').value);
+        if (numero.length < 10 || numero.length > 15) return erreur('f-wa', 'Numéro incomplet. Hors d\'Haïti, ajoutez le code du pays.');
+        const message = $('f-wa-msg').value.trim();
+        const lien = 'https://wa.me/' + numero + (message ? '?text=' + encodeURIComponent(message) : '');
+        return [lien, 'WhatsApp : +' + numero + (message ? '\n« ' + message + ' »' : '')];
+      },
+      wifi() {
+        if (!requis('f-ssid', 'Entrez le nom du réseau')) return null;
+        const securite = $('f-sec').value;
+        if (securite !== 'nopass' && !requis('f-pass', 'Entrez le mot de passe')) return null;
+        return [qrWifi($('f-ssid').value.trim(), $('f-pass').value, securite), 'WiFi : ' + $('f-ssid').value.trim()];
+      },
+      vcard() {
+        if (!requis('f-name', 'Entrez un nom')) return null;
+        const d = { name: $('f-name').value, company: $('f-company').value, phone: $('f-phone').value, email: $('f-mail').value };
+        return [qrVcard(d), 'Fiche contact : ' + d.name.trim()];
+      },
+      email() {
+        const email = $('f-email').value.trim();
+        if (!/^\S+@\S+\.\S+$/.test(email)) return erreur('f-email', 'Entrez une adresse email valide');
+        return ['mailto:' + email, email];
+      },
+      text() {
+        if (!requis('f-text', 'Entrez un texte')) return null;
+        return [$('f-text').value.trim(), $('f-text').value.trim()];
       }
-    }
+    };
 
-    function generateQR() {
-      const type = document.getElementById('qr-type').value;
-      let value = document.getElementById('qr-value').value.trim();
+    function erreur(id, message) { showInputError($(id), message); return null; }
+    const requis = (id, message) => $(id).value.trim() ? true : showInputError($(id), message);
 
-      if (!value) {
-        alert('Veuillez entrer une valeur avant de cliquer.');
-        return;
-      }
-
-      // Logic for different types
-      let finalData = value;
-      if (type === 'WhatsApp') {
-        // Clean number: remove +, spaces, dashes
-        const cleanNum = value.replace(/[^0-9]/g, '');
-        finalData = `https://wa.me/${cleanNum}`;
-      } else if (type === 'Email') {
-        finalData = `mailto:${value}`;
-      }
-
-      const display = document.getElementById('qrcode-display');
-      display.innerHTML = ''; // Clear previous
-
-      qrcode = new QRCode(display, {
-        text: finalData,
-        width: 256,
-        height: 256,
-        colorDark : "#000000",
-        colorLight : "#ffffff",
-        correctLevel : QRCode.CorrectLevel.H
+    function contrasteBlanc(hex) {
+      const [r, g, b] = [1, 3, 5].map(i => {
+        const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+        return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
       });
-
-      document.getElementById('results-area').classList.remove('hidden');
-      document.getElementById('results-area').scrollIntoView({ behavior: 'smooth' });
-
-      trackEvent('generate_qr_code', { type });
+      return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05);
     }
 
-    function downloadQR() {
-      const img = document.querySelector('#qrcode-display img');
-      const canvas = document.querySelector('#qrcode-display canvas');
-      
-      let dataURL = '';
-      if (img && img.src) {
-        dataURL = img.src;
-      } else if (canvas) {
-        dataURL = canvas.toDataURL("image/png");
-      }
+    $('qr-form').addEventListener('submit', e => {
+      e.preventDefault();
+      clearErrors($('qr-form'));
+      $('qr-resultat').classList.add('hidden');
+      if (!window.qrcode) return showToast('Le module QR Code n\'a pas pu charger. Rechargez la page.', 'error');
+      const type = $('qr-type').value;
+      const contenu = CONTENUS[type]();
+      if (!contenu) return;
+      const couleur = $('qr-color').value;
+      if (contrasteBlanc(couleur) < 4) return erreur('qr-color', 'Couleur trop claire pour être scannée. Choisissez-en une plus foncée.');
+      try { courant = { matrice: qrMatrix(contenu[0]), couleur }; }
+      catch (err) { return showToast('Texte trop long pour un QR Code.', 'error'); }
 
-      if (!dataURL) {
-        alert('Impossible de trouver l\'image du QR. Veuillez le recréer.');
-        return;
-      }
+      const canvas = $('qr-canvas');
+      const module = Math.max(4, Math.floor(1200 / (courant.matrice.size + 8)));
+      canvas.width = canvas.height = module * (courant.matrice.size + 8);
+      qrDraw(canvas.getContext('2d'), courant.matrice, 0, 0, canvas.width, couleur);
+      $('qr-contenu').textContent = contenu[1];
+      $('qr-resultat').classList.remove('hidden');
+      $('qr-resultat').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      trackEvent('tool_used', { tool_name: 'generateur_qr_code', type });
+    });
 
-      const link = document.createElement('a');
-      link.href = dataURL;
-      link.download = `jenezbiznisou-qr-${Date.now()}.png`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      
-      trackEvent('download_qr_code', { type: document.getElementById('qr-type').value });
+    $('qr-type').addEventListener('change', () => {
+      clearErrors($('qr-form'));
+      $('qr-resultat').classList.add('hidden');
+      document.querySelectorAll('[data-for]').forEach(z => z.classList.toggle('hidden', z.dataset.for !== $('qr-type').value));
+    });
+
+    function telecharger(blob, nom) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = nom;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
     }
+    $('btn-png').addEventListener('click', () => $('qr-canvas').toBlob(b => telecharger(b, 'qr-code.png'), 'image/png'));
+    $('btn-svg').addEventListener('click', () =>
+      telecharger(new Blob([qrSvg(courant.matrice, courant.couleur)], { type: 'image/svg+xml' }), 'qr-code.svg'));
   </script>
 </body>
 </html>

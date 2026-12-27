@@ -6,18 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- ═══ SEO ═══ -->
-  <title>jenezbiznisou.online | Tools entrepreneurs Haïti</title>
+  <title>Outils Gratuits pour Entrepreneurs Haïti | jenezbiznisou.online</title>
   <meta name="description"
-    content="Plateforme proposant plus de 20 outils gratuits pour les entrepreneurs : calculateurs de bénéfices, générateurs de factures et devis. Optimisé pour Haïti.">
+    content="32 outils gratuits pour les entrepreneurs en Haïti : facture, devis, reçu, bénéfice, TCA, QR Code, PDF et photos. Sans compte, directement dans le navigateur.">
   <meta name="keywords"
     content="business haïti, tools entrepreneurs, calcul bénéfice, générateur facture gratuit, jenezbiznisou.online, kolonih">
   <link rel="canonical" href="https://jenezbiznisou.online/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="jenezbiznisou.online — Tools gratuits pour entrepreneurs">
+  <meta property="og:title" content="Outils Gratuits pour Entrepreneurs Haïti">
   <meta property="og:description"
-    content="Découvrez plus de 20 outils indispensables pour lancer et gérer votre entreprise en Haïti.">
+    content="32 outils gratuits pour les entrepreneurs en Haïti : facture, devis, reçu, bénéfice, TCA, QR Code, PDF et photos. Sans compte, directement dans le navigateur.">
   <meta property="og:url" content="https://jenezbiznisou.online/">
   <meta property="og:site_name" content="jenezbiznisou.online">
 
@@ -168,84 +168,24 @@
       overflow: hidden;
     }
 
-    /* Mesh gradient — 3 couches, CSS only */
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 90% 70% at 50% -15%, rgba(245,166,35,0.13) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 40% at  5% 90%, rgba(99,102,241,0.05) 0%, transparent 55%),
-        radial-gradient(ellipse 40% 35% at 95% 75%, rgba(245,166,35,0.04) 0%, transparent 50%);
-      pointer-events: none;
-    }
-
-    /* Grid overlay subtil */
-    .hero::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse 80% 80% at 50% 45%, black 30%, transparent 80%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 45%, black 30%, transparent 80%);
-      pointer-events: none;
-    }
-
-    .hero > .container { position: relative; z-index: 1; }
-
-    /* Eyebrow badge avec point animé (CSS ::before) */
-    .hero-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.6875rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      border-radius: 999px;
-      padding: 6px 16px 6px 12px;
-      margin-bottom: 32px;
-    }
-
-    .hero-label::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      background: var(--accent);
-      border-radius: 50%;
-      flex-shrink: 0;
-      animation: badge-pulse 2.4s ease-in-out infinite;
-    }
-
-    @keyframes badge-pulse {
-      0%,100% { opacity:1; transform:scale(1); }
-      50%      { opacity:0.35; transform:scale(0.7); }
-    }
-
-    /* H1 — présence maximale */
+    /*  */
+    /* H1 */
     .hero-title {
-      font-size: clamp(2.75rem, 7.5vw, 5rem);
+      font-size: clamp(2rem, 6vw, 3.25rem);
       font-weight: 800;
-      line-height: 1.0;
-      letter-spacing: -0.048em;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
       color: var(--text-primary);
       margin: 0 auto 24px;
       max-width: 820px;
     }
-    .hero-title mark { color: var(--accent); background: none; }
 
     .hero-sub {
       font-size: clamp(0.9375rem, 2vw, 1.0625rem);
       line-height: 1.75;
       color: var(--text-secondary);
       max-width: 480px;
-      margin: 0 auto 48px;
+      margin: 0 auto 28px;
       font-weight: 400;
     }
 
@@ -256,7 +196,7 @@
       flex-wrap: wrap;
     }
 
-    @media (min-width: 768px) { .hero { padding: 120px 0 136px; } }
+    @media (min-width: 768px) { .hero { padding: 72px 0 40px; } }
 
     /* ── BUTTONS ── */
     .btn {
@@ -298,22 +238,12 @@
     /* ═══════════════════════════════════════════
        SECTIONS
     ═══════════════════════════════════════════ */
-    .section { padding: 88px 0; }
-    @media (min-width: 768px) { .section { padding: 104px 0; } }
+    .section { padding: 40px 0; }
+    @media (min-width: 768px) { .section { padding: 48px 0; } }
 
     .section-alt { background: var(--bg-surface); }
 
-    .section-header { margin-bottom: 48px; }
-
-    .section-tag {
-      display: block;
-      font-size: 0.6875rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.13em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
+    .section-header { margin-bottom: 20px; }
 
     .section-title {
       font-size: clamp(1.625rem, 3vw, 2.25rem);
@@ -324,7 +254,7 @@
     }
 
     /* ═══════════════════════════════════════════
-       TOOL CARDS — gradient bg + shimmer hover
+       TOOL CARDS
     ═══════════════════════════════════════════ */
     .tools-grid {
       display: grid;
@@ -336,94 +266,38 @@
 
     .tool-card {
       display: block;
-      position: relative;
-      background: linear-gradient(150deg, var(--bg-elevated) 0%, var(--bg-card) 100%);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 0;
-      cursor: pointer;
+      border-radius: var(--radius-md);
+      padding: 20px;
       text-decoration: none;
-      overflow: hidden;
-      transition:
-        border-color 0.2s var(--ease),
-        transform    0.2s var(--ease),
-        box-shadow   0.2s var(--ease);
+      transition: border-color 0.15s var(--ease);
     }
-
-    /* Shimmer gold au survol */
-    .tool-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(245,166,35,0.07), transparent);
-      opacity: 0;
-      transition: opacity 0.2s var(--ease);
-      pointer-events: none;
-    }
-
-    .tool-card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-4px);
-      box-shadow:
-        0 24px 48px rgba(0,0,0,0.45),
-        0 0 0 1px rgba(245,166,35,0.06);
-    }
-    .tool-card:hover::after { opacity: 1; }
+    .tool-card:hover { border-color: var(--accent); }
 
     .tool-card:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 3px;
     }
 
-    /* Inner wrapper — transparent, padding sèlman */
-    .tool-card-inner {
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      padding: 28px;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .tool-cat {
-      font-size: 0.625rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      margin-bottom: 12px;
-      line-height: 1;
-    }
-
     .tool-title {
       font-size: 1rem;
       font-weight: 700;
       color: var(--text-primary);
-      letter-spacing: -0.02em;
-      margin-bottom: 9px;
+      margin-bottom: 6px;
       line-height: 1.35;
     }
 
     .tool-desc {
-      font-size: 0.8125rem;
-      line-height: 1.6;
+      font-size: 0.875rem;
+      line-height: 1.55;
       color: var(--text-secondary);
-      flex-grow: 1;
-      margin-bottom: 20px;
     }
 
-    .tool-arrow {
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      display: inline-block;
-      transition: color 0.15s var(--ease), transform 0.15s var(--ease);
-    }
-    .tool-card:hover .tool-arrow {
-      color: var(--accent);
-      transform: translateX(5px);
-    }
+    .recherche { max-width: 520px; margin: 0 auto; }
+    .recherche .form-input { font-size: 1rem; }
+    .recherche p { min-height: 1.5em; margin-top: 8px; font-size: 0.875rem; color: var(--text-secondary); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
     /* ═══════════════════════════════════════════
        CTA BLOCKS
@@ -433,7 +307,7 @@
     .cta-kolonih {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, rgba(245,166,35,0.07) 0%, rgba(245,166,35,0.02) 60%, transparent 100%);
+      background: var(--bg-surface);
       border: 1px solid var(--accent-border);
       border-radius: var(--radius-xl);
       padding: 48px 40px;
@@ -442,16 +316,6 @@
       justify-content: space-between;
       gap: 24px;
       flex-wrap: wrap;
-    }
-
-    .cta-kolonih::before {
-      content: '';
-      position: absolute;
-      top: -70px; left: 50%;
-      transform: translateX(-50%);
-      width: 500px; height: 220px;
-      background: radial-gradient(ellipse, rgba(245,166,35,0.09), transparent 70%);
-      pointer-events: none;
     }
 
     .cta-kolonih-text { position: relative; }
@@ -545,12 +409,6 @@
     /* ═══════════════════════════════════════════
        SCROLL REVEAL
     ═══════════════════════════════════════════ */
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 400ms var(--ease), transform 400ms var(--ease);
-    }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* ═══════════════════════════════════════════
        REDUCED MOTION
@@ -560,7 +418,6 @@
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
       }
-      .reveal { opacity: 1; transform: none; }
     }
   </style>
 
@@ -614,23 +471,15 @@
     <!-- ── HERO ── -->
     <section class="hero">
       <div class="container">
-
-        <p class="hero-label">Tous les outils sont 100% gratuits à vie</p>
-
-        <h1 class="hero-title">
-          Outils Gratuits<br>pour <mark>Entrepreneurs</mark>
-        </h1>
-
+        <h1 class="hero-title">Outils gratuits pour entrepreneurs</h1>
         <p class="hero-sub">
-          Plus de 20 outils pour gérer vos finances, créer des documents professionnels et lancer votre entreprise — rapide et gratuit.
+          32 outils pour calculer vos prix, préparer vos documents et vendre en ligne. Sans compte. Vos fichiers ne sont pas envoyés sur un serveur.
         </p>
-
-        <div class="hero-actions">
-          <a href="#finance" class="btn btn-primary">Découvrir les outils →</a>
-          <a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-secondary">Vendre sur
-            Kolonih.com</a>
+        <div class="recherche" role="search">
+          <label for="recherche" class="sr-only">Chercher un outil</label>
+          <input class="form-input" type="search" id="recherche" placeholder="Chercher : facture, QR Code, marge…" autocomplete="off">
+          <p id="recherche-info" role="status"></p>
         </div>
-
       </div>
     </section>
 
@@ -638,76 +487,43 @@
     <section class="section" id="finance">
       <div class="container">
 
-        <div class="section-header reveal">
-          <span class="section-tag">01 — Finance</span>
-          <h2 class="section-title">Calculateurs & Finance</h2>
+        <div class="section-header">
+          <h2 class="section-title">Calculs et finance</h2>
         </div>
 
         <div class="tools-grid">
-
-          <a href="tools/finance/calculateur-benefice.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Finance</p>
-              <h3 class="tool-title">Calculateur de Bénéfice</h3>
-              <p class="tool-desc">Calculez votre bénéfice net après toutes les dépenses et taxes.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/finance/calculateur-benefice.html" class="tool-card">
+            <h3 class="tool-title">Bénéfice net</h3>
+            <p class="tool-desc">Ce qu'il reste après les marchandises et les dépenses.</p>
           </a>
-
-          <a href="tools/finance/calculateur-prix-vente.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Finance</p>
-              <h3 class="tool-title">Prix de Vente</h3>
-              <p class="tool-desc">Fixez les bons prix pour vos produits pour ne jamais faire de perte.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/finance/calculateur-prix-vente.html" class="tool-card">
+            <h3 class="tool-title">Prix de vente</h3>
+            <p class="tool-desc">Le prix à afficher selon votre coût et votre marge.</p>
           </a>
-
-          <a href="tools/finance/calculateur-marge.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Finance</p>
-              <h3 class="tool-title">Calculateur de Marge</h3>
-              <p class="tool-desc">Connaissez votre pourcentage de marge sur chaque vente que vous réalisez.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/finance/calculateur-marge.html" class="tool-card">
+            <h3 class="tool-title">Marge et markup</h3>
+            <p class="tool-desc">Votre gain en gourdes et en pourcentage.</p>
           </a>
-
-          <a href="tools/finance/convertisseur-devises.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Finance</p>
-              <h3 class="tool-title">Convertisseur de Devises</h3>
-              <p class="tool-desc">Changez USD, HTG, EUR, CAD avec le dernier taux du marché.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/finance/convertisseur-devises.html" class="tool-card">
+            <h3 class="tool-title">Convertisseur de devises</h3>
+            <p class="tool-desc">HTG, USD, EUR et CAD, avec la date du taux.</p>
           </a>
-
-          <a href="tools/finance/calculateur-seuil-rentabilite.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Finance</p>
-              <h3 class="tool-title">Seuil de Rentabilité</h3>
-              <p class="tool-desc">Déterminez le nombre de ventes nécessaires pour atteindre le seuil de rentabilité.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/finance/calculateur-seuil-rentabilite.html" class="tool-card">
+            <h3 class="tool-title">Seuil de rentabilité</h3>
+            <p class="tool-desc">Combien vendre pour couvrir vos dépenses.</p>
           </a>
-
-          <a href="tools/finance/calculateur-salaire-net.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Finance</p>
-              <h3 class="tool-title">Salaire Net</h3>
-              <p class="tool-desc">Calculez le montant que vous devriez recevoir après déductions.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/finance/calculateur-salaire-net.html" class="tool-card">
+            <h3 class="tool-title">Salaire net</h3>
+            <p class="tool-desc">Déductions ONA et OFATMA sur le salaire brut.</p>
           </a>
-
-          <a href="tools/finance/calculateur-tva.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Finance</p>
-              <h3 class="tool-title">Calculateur de TCA</h3>
-              <p class="tool-desc">Calculez la taxe sur le chiffre d'affaires (10%) rapidement.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/finance/calculateur-tva.html" class="tool-card">
+            <h3 class="tool-title">TCA (10 %)</h3>
+            <p class="tool-desc">Prix hors taxe, montant de la taxe et prix TTC.</p>
           </a>
-
+          <a href="tools/finance/tracker-depenses.html" class="tool-card">
+            <h3 class="tool-title">Suivi des dépenses</h3>
+            <p class="tool-desc">Total par catégorie et export pour Excel.</p>
+          </a>
         </div>
       </div>
     </section>
@@ -716,67 +532,51 @@
     <section class="section section-alt" id="documents">
       <div class="container">
 
-        <div class="section-header reveal">
-          <span class="section-tag">02 — Documents</span>
-          <h2 class="section-title">Documents Professionnels</h2>
+        <div class="section-header">
+          <h2 class="section-title">Documents et PDF</h2>
         </div>
 
         <div class="tools-grid">
-
-          <a href="tools/documents/generateur-facture.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Documents</p>
-              <h3 class="tool-title">Générateur de Factures</h3>
-              <p class="tool-desc">Créez de belles factures PDF pour vos clients en 1 minute.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/documents/generateur-facture.html" class="tool-card">
+            <h3 class="tool-title">Facture</h3>
+            <p class="tool-desc">Articles, TCA, logo et montant en lettres.</p>
           </a>
-
-          <a href="tools/documents/generateur-devis.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Documents</p>
-              <h3 class="tool-title">Générateur de Devis</h3>
-              <p class="tool-desc">Envoyez de beaux devis (proforma) à vos clients rapidement.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/documents/generateur-devis.html" class="tool-card">
+            <h3 class="tool-title">Devis</h3>
+            <p class="tool-desc">Un prix détaillé à envoyer avant la vente.</p>
           </a>
-
-          <a href="tools/documents/generateur-recu.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Documents</p>
-              <h3 class="tool-title">Générateur de Reçus</h3>
-              <p class="tool-desc">Fournissez une preuve de paiement professionnelle pour chaque vente.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/documents/generateur-proforma.html" class="tool-card">
+            <h3 class="tool-title">Facture proforma</h3>
+            <p class="tool-desc">Pour une banque, un achat ou une autorisation.</p>
           </a>
-
-          <a href="tools/documents/generateur-bon-commande.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Documents</p>
-              <h3 class="tool-title">Bon de Commande</h3>
-              <p class="tool-desc">Préparez des commandes professionnelles pour vos fournisseurs.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/documents/generateur-recu.html" class="tool-card">
+            <h3 class="tool-title">Reçu de paiement</h3>
+            <p class="tool-desc">MonCash, NatCash, chèque ou comptant.</p>
           </a>
-
-          <a href="tools/documents/generateur-business-plan.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Documents</p>
-              <h3 class="tool-title">Business Plan</h3>
-              <p class="tool-desc">Mettez vos idées sur papier et structurez votre projet.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/documents/generateur-bon-commande.html" class="tool-card">
+            <h3 class="tool-title">Bon de commande</h3>
+            <p class="tool-desc">Produits, quantités et prix pour un fournisseur.</p>
           </a>
-
-          <a href="tools/documents/generateur-carte-visite.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Documents</p>
-              <h3 class="tool-title">Carte de Visite</h3>
-              <p class="tool-desc">Créez votre propre carte de visite professionnelle en quelques secondes.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/documents/montant-en-lettres.html" class="tool-card">
+            <h3 class="tool-title">Montant en lettres</h3>
+            <p class="tool-desc">Pour les chèques, reçus et factures.</p>
           </a>
-
+          <a href="tools/documents/image-en-pdf.html" class="tool-card">
+            <h3 class="tool-title">Image en PDF</h3>
+            <p class="tool-desc">Plusieurs photos dans un seul document.</p>
+          </a>
+          <a href="tools/documents/fusionner-pdf.html" class="tool-card">
+            <h3 class="tool-title">Fusionner PDF</h3>
+            <p class="tool-desc">Plusieurs fichiers PDF réunis en un seul.</p>
+          </a>
+          <a href="tools/documents/generateur-carte-visite.html" class="tool-card">
+            <h3 class="tool-title">Carte de visite</h3>
+            <p class="tool-desc">Logo, QR Code et PDF prêt à imprimer.</p>
+          </a>
+          <a href="tools/documents/generateur-business-plan.html" class="tool-card">
+            <h3 class="tool-title">Business plan</h3>
+            <p class="tool-desc">Projet, clients, revenus et dépenses par écrit.</p>
+          </a>
         </div>
       </div>
     </section>
@@ -785,76 +585,39 @@
     <section class="section" id="startup">
       <div class="container">
 
-        <div class="section-header reveal">
-          <span class="section-tag">03 — Startup</span>
-          <h2 class="section-title">Lancez Votre Business</h2>
+        <div class="section-header">
+          <h2 class="section-title">Lancer et faire connaître</h2>
         </div>
 
         <div class="tools-grid">
-
-          <a href="tools/startup/generateur-nom-business.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Startup</p>
-              <h3 class="tool-title">Nom d'Entreprise</h3>
-              <p class="tool-desc">Trouvez de belles idées de noms pour votre entreprise en créole ou en français.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/startup/generateur-nom-business.html" class="tool-card">
+            <h3 class="tool-title">Nom d'entreprise</h3>
+            <p class="tool-desc">Dix idées à partir de vos mots-clés.</p>
           </a>
-
-          <a href="tools/startup/generateur-slogan.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Startup</p>
-              <h3 class="tool-title">Générateur de Slogans</h3>
-              <p class="tool-desc">Lancez un slogan qui s'accorde avec la vision de votre entreprise.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/startup/generateur-idee-business.html" class="tool-card">
+            <h3 class="tool-title">Idées de business</h3>
+            <p class="tool-desc">Selon votre budget et vos compétences.</p>
           </a>
-
-          <a href="tools/startup/generateur-bio-instagram.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Startup</p>
-              <h3 class="tool-title">Bio Instagram</h3>
-              <p class="tool-desc">Créez une bio qui attire les clients sur les réseaux sociaux.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/startup/generateur-slogan.html" class="tool-card">
+            <h3 class="tool-title">Slogan</h3>
+            <p class="tool-desc">Huit propositions en français ou en kreyòl.</p>
           </a>
-
-          <a href="tools/startup/generateur-idee-business.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Startup</p>
-              <h3 class="tool-title">Idées de Business</h3>
-              <p class="tool-desc">Trouvez des idées de projets rentables adaptées à votre budget en Haïti.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/startup/generateur-bio-instagram.html" class="tool-card">
+            <h3 class="tool-title">Bio Instagram</h3>
+            <p class="tool-desc">Moins de 150 caractères, prête à copier.</p>
           </a>
-
-          <a href="tools/startup/generateur-caption-reseaux-sociaux.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Startup</p>
-              <h3 class="tool-title">Caption Réseaux Sociaux</h3>
-              <p class="tool-desc">Générez des textes captivants pour vos publications Instagram, Facebook et TikTok.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/startup/generateur-caption-reseaux-sociaux.html" class="tool-card">
+            <h3 class="tool-title">Caption</h3>
+            <p class="tool-desc">Textes pour Instagram, Facebook, TikTok et LinkedIn.</p>
           </a>
-
-          <a href="tools/startup/calculateur-budget-pub.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Startup</p>
-              <h3 class="tool-title">Budget Publicitaire</h3>
-              <p class="tool-desc">Estimez combien de clients vous pouvez toucher sur Facebook en Haïti.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/startup/generateur-faq.html" class="tool-card">
+            <h3 class="tool-title">FAQ</h3>
+            <p class="tool-desc">Réponses aux questions que les clients répètent.</p>
           </a>
-
-          <a href="tools/startup/generateur-faq.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Startup</p>
-              <h3 class="tool-title">Générateur de FAQ</h3>
-              <p class="tool-desc">Obtenez des réponses prêtes à l'emploi aux questions fréquentes de vos clients.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/startup/calculateur-budget-pub.html" class="tool-card">
+            <h3 class="tool-title">Budget publicité</h3>
+            <p class="tool-desc">Nombre d'affichages estimé sur Facebook et Instagram.</p>
           </a>
-
         </div>
       </div>
     </section>
@@ -863,76 +626,39 @@
     <section class="section section-alt" id="digital">
       <div class="container">
 
-        <div class="section-header reveal">
-          <span class="section-tag">04 — Digital</span>
-          <h2 class="section-title">Outils Numériques</h2>
+        <div class="section-header">
+          <h2 class="section-title">Outils numériques</h2>
         </div>
 
         <div class="tools-grid">
-
-          <a href="tools/digital/compresseur-image.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Digital</p>
-              <h3 class="tool-title">Compresseur d'Image</h3>
-              <p class="tool-desc">Réduisez la taille de vos photos pour WhatsApp, Facebook et Instagram.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/digital/generateur-qr-code.html" class="tool-card">
+            <h3 class="tool-title">QR Code</h3>
+            <p class="tool-desc">Lien, WhatsApp, WiFi ou fiche contact.</p>
           </a>
-
-          <a href="tools/digital/generateur-qr-code.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Digital</p>
-              <h3 class="tool-title">QR Code Gratuit</h3>
-              <p class="tool-desc">Créez des QR codes pour votre WhatsApp, votre site web ou votre menu.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/digital/compresseur-image.html" class="tool-card">
+            <h3 class="tool-title">Compresseur d'image</h3>
+            <p class="tool-desc">Photos plus légères pour WhatsApp et Facebook.</p>
           </a>
-
-          <a href="tools/digital/generateur-mot-de-passe.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Digital</p>
-              <h3 class="tool-title">Mot de Passe</h3>
-              <p class="tool-desc">Générez des mots de passe solides pour protéger vos comptes.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/digital/generateur-lien-whatsapp.html" class="tool-card">
+            <h3 class="tool-title">Lien WhatsApp</h3>
+            <p class="tool-desc">Une conversation ouverte avec un message déjà écrit.</p>
           </a>
-
-          <a href="tools/digital/generateur-email-alias.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Digital</p>
-              <h3 class="tool-title">Email Alias</h3>
-              <p class="tool-desc">Protégez votre e-mail principal contre le spam et la publicité.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/digital/generateur-linktree.html" class="tool-card">
+            <h3 class="tool-title">Liens bio</h3>
+            <p class="tool-desc">Tous vos liens sur une seule page.</p>
           </a>
-
-          <a href="tools/digital/generateur-lien-whatsapp.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Digital</p>
-              <h3 class="tool-title">Lien WhatsApp</h3>
-              <p class="tool-desc">Créez un lien court pour que les clients vous contactent rapidement.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/digital/generateur-email-alias.html" class="tool-card">
+            <h3 class="tool-title">Alias Gmail</h3>
+            <p class="tool-desc">Plusieurs adresses pour une même boîte.</p>
           </a>
-
-          <a href="tools/digital/compteur-de-caracteres.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Digital</p>
-              <h3 class="tool-title">Compteur de Texte</h3>
-              <p class="tool-desc">Comptez vos caractères et analysez votre SEO pour Google et les réseaux sociaux.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/digital/generateur-mot-de-passe.html" class="tool-card">
+            <h3 class="tool-title">Mot de passe</h3>
+            <p class="tool-desc">Long, aléatoire et créé sur votre appareil.</p>
           </a>
-
-          <a href="tools/digital/generateur-linktree.html" class="tool-card reveal">
-            <div class="tool-card-inner">
-              <p class="tool-cat">Digital</p>
-              <h3 class="tool-title">Liens Bio (Linktree)</h3>
-              <p class="tool-desc">Rassemblez tous vos liens importants sur une seule page personnalisée.</p>
-              <span class="tool-arrow">Utiliser →</span>
-            </div>
+          <a href="tools/digital/compteur-de-caracteres.html" class="tool-card">
+            <h3 class="tool-title">Compteur de caractères</h3>
+            <p class="tool-desc">Longueur des titres, bios et publications.</p>
           </a>
-
         </div>
       </div>
     </section>
@@ -941,21 +667,21 @@
     <section class="cta-section">
       <div class="container">
 
-        <div class="cta-kolonih reveal">
+        <div class="cta-kolonih">
           <div class="cta-kolonih-text">
-            <p>Prêt à vendre vos produits numériques ?</p>
-            <strong>Lancez votre boutique sur Kolonih.com — Plateforme #1 en Haïti</strong>
+            <p>Vous vendez un ebook, une formation ou un modèle ?</p>
+            <strong>Ouvrez une boutique sur Kolonih.com</strong>
           </div>
           <a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-primary">
-            Commencer Gratuitement →
+            Voir Kolonih.com
           </a>
         </div>
 
-        <div class="cta-whatsapp reveal">
+        <div class="cta-whatsapp">
           <p>Resevwa <strong>1 tip business gratis chak semèn</strong> sou WhatsApp</p>
           <a href="https://wa.me/50932049515?text=Mwen+vle+tips+business+gratis" target="_blank" rel="noopener"
             class="btn-whatsapp" onclick="trackEvent && trackEvent('whatsapp_click', {page: location.pathname})">
-            Rejwenn sou WhatsApp →
+            Rejwenn sou WhatsApp
           </a>
         </div>
 
@@ -970,7 +696,7 @@
       <div class="footer-content">
         <div class="footer-brand">
           <strong>jenezbiznisou.online</strong> — Outils gratuits pour entrepreneurs<br>
-          <span>© 2025 Créé par <a href="https://redprintsolution.com" target="_blank" rel="noopener">REDPRINT
+          <span>© 2026 Créé par <a href="https://redprintsolution.com" target="_blank" rel="noopener">REDPRINT
               SOLUTION</a> | Haïti</span>
         </div>
         <nav class="footer-links" aria-label="Liens footer">
@@ -987,33 +713,47 @@
 
   <script src="assets/js/global.js" defer></script>
   <script>
-    // Mobile menu
-    const toggle = document.querySelector('.navbar-toggle');
-    const menu = document.querySelector('.mobile-menu');
-    if (toggle && menu) {
-      toggle.addEventListener('click', () => {
-        const open = menu.classList.toggle('open');
-        toggle.setAttribute('aria-expanded', String(open));
+    // Rechèch nan tools yo (san aksan, plizyè mo). Sa moun nan tape pa voye okenn kote.
+    const MOTS_CLES = {
+      'calculateur-benefice': 'profit gain benefis', 'calculateur-prix-vente': 'pri vann', 'calculateur-marge': 'maj profit',
+      'convertisseur-devises': 'dollar gourde taux change euro lajan', 'calculateur-seuil-rentabilite': 'point mort',
+      'calculateur-salaire-net': 'paie employe sale', 'calculateur-tva': 'tva taxe dgi', 'tracker-depenses': 'budget depans caisse',
+      'generateur-facture': 'fakti invoice', 'generateur-devis': 'estimation cotation', 'generateur-proforma': 'fakti pro forma',
+      'generateur-recu': 'resi preuve', 'generateur-bon-commande': 'achat komand', 'montant-en-lettres': 'cheque chiffre',
+      'image-en-pdf': 'photo jpg convertir foto', 'fusionner-pdf': 'combiner reunir merge', 'generateur-carte-visite': 'kat vizit business card',
+      'generateur-business-plan': 'plan affaires projet', 'generateur-nom-business': 'marque non biznis', 'generateur-idee-business': 'projet ide',
+      'generateur-slogan': 'phrase marque', 'generateur-bio-instagram': 'profil', 'generateur-caption-reseaux-sociaux': 'legende post publication',
+      'generateur-faq': 'questions', 'calculateur-budget-pub': 'publicite ads piblisite', 'generateur-qr-code': 'wifi vcard scan',
+      'compresseur-image': 'photo reduire taille foto', 'generateur-lien-whatsapp': 'wa.me message', 'generateur-linktree': 'linktree page',
+      'generateur-email-alias': 'email adresse', 'generateur-mot-de-passe': 'password securite modpas', 'compteur-de-caracteres': 'mots texte longueur'
+    };
+    const simple = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const cartes = [...document.querySelectorAll('.tools-grid .tool-card')].map(el => {
+      const slug = el.getAttribute('href').split('/').pop().replace('.html', '');
+      return { el, texte: simple(el.textContent + ' ' + slug + ' ' + (MOTS_CLES[slug] || '')) };
+    });
+    const champ = document.getElementById('recherche');
+
+    function filtrer() {
+      const mots = simple(champ.value).split(/\s+/).filter(Boolean);
+      let trouves = 0;
+      cartes.forEach(c => {
+        const ok = mots.every(m => c.texte.includes(m));
+        c.el.classList.toggle('hidden', !ok);
+        if (ok) trouves++;
       });
-      menu.querySelectorAll('a').forEach(a => {
-        a.addEventListener('click', () => {
-          menu.classList.remove('open');
-          toggle.setAttribute('aria-expanded', 'false');
-        });
-      });
+      document.querySelectorAll('.section').forEach(s =>
+        s.classList.toggle('hidden', !s.querySelector('.tool-card:not(.hidden)')));
+      document.getElementById('recherche-info').textContent = !mots.length ? ''
+        : trouves ? `${trouves} outil${trouves > 1 ? 's' : ''} trouvé${trouves > 1 ? 's' : ''}` : 'Aucun outil trouvé. Essayez un autre mot.';
     }
-
-    // Scroll reveal — IntersectionObserver, pa bloke main thread
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.07, rootMargin: '0px 0px -36px 0px' });
-
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    champ.addEventListener('input', filtrer);
+    champ.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || !champ.value.trim()) return;
+      const visibles = cartes.filter(c => !c.el.classList.contains('hidden'));
+      if (visibles.length === 1) location.href = visibles[0].el.href;
+    });
+    if (champ.value) filtrer(); // navigatè a ka remete tèks la lè moun nan tounen
   </script>
 
 </body>

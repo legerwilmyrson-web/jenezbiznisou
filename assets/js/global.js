@@ -164,6 +164,19 @@ function setResult(id, value) {
   if (el) el.textContent = value;
 }
 
+/**
+ * Ranpli yon chan nan apèsi yon dokiman. Si li vid, montre yon egzanp ki pa enprime.
+ * @param {string} id
+ * @param {string} value
+ * @param {string} example
+ */
+function setField(id, value, example) {
+  const el = document.getElementById(id);
+  const filled = value.trim();
+  el.textContent = filled || example;
+  el.classList.toggle('vide', !filled);
+}
+
 
 /* ─────────────────────────────────────────
    4. VALIDASYON FORM
@@ -356,28 +369,6 @@ function initMobileMenu() {
 
 
 /* ─────────────────────────────────────────
-   9. SCROLL REVEAL
-───────────────────────────────────────── */
-
-function initScrollReveal() {
-  const els = document.querySelectorAll('.reveal');
-  if (!els.length) return;
-
-  // Pa itilize scroll event — IntersectionObserver pi pèfòman
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  els.forEach(el => observer.observe(el));
-}
-
-
-/* ─────────────────────────────────────────
    10. TRACKING KOLONIH + WHATSAPP CTAs
 ───────────────────────────────────────── */
 
@@ -453,7 +444,6 @@ function isValidNumber(val) {
 
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
-  initScrollReveal();
   initCTATracking();
 });
 
