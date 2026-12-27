@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ═══ SEO ═══ -->
+  <title>Numéroter les Pages d'un PDF | jenezbiznisou.online</title>
+  <meta name="description"
+    content="Ajoutez des numéros de page à un PDF : en bas ou en haut, avec ou sans le total, à partir du numéro voulu. Aperçu immédiat. Gratuit et sans compte.">
+  <meta name="keywords" content="numéroter pdf, ajouter numéro page pdf, pagination pdf, numéros de page">
+  <link rel="canonical" href="https://jenezbiznisou.online/tools/documents/numeroter-pdf">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Numéroter les Pages d&#x27;un PDF">
+  <meta property="og:description" content="Ajoutez des numéros de page à un PDF : en bas ou en haut, avec ou sans le total, à partir du numéro voulu. Aperçu immédiat. Gratuit et sans compte.">
+  <meta property="og:url" content="https://jenezbiznisou.online/tools/documents/numeroter-pdf">
+  <meta property="og:site_name" content="jenezbiznisou.online">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <link rel="stylesheet" href="../../assets/css/pdf.css">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZE70LH5G8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-8ZE70LH5G8');
+  </script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23F5A623'/><text y='.9em' font-size='80' x='50%' text-anchor='middle' fill='white'>J</text></svg>">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Navigation principale">
+      <div class="container">
+        <a href="/" class="navbar-logo">
+          jenezbiznisou<span>.online</span>
+        </a>
+
+        <ul class="navbar-links" role="list">
+          <li><a href="/#finance">Finance</a></li>
+          <li><a href="/#documents">Documents</a></li>
+          <li><a href="/#startup">Startup</a></li>
+          <li><a href="/#digital">Digital</a></li>
+        </ul>
+
+        <button class="navbar-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" role="menu">
+      <a href="/#finance" role="menuitem">Finance</a>
+      <a href="/#documents" role="menuitem">Documents</a>
+      <a href="/#startup" role="menuitem">Startup</a>
+      <a href="/#digital" role="menuitem">Digital</a>
+      <a href="https://kolonih.com" target="_blank" rel="noopener" role="menuitem">Kolonih.com</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a>
+        <span aria-hidden="true">›</span>
+        <a href="/#pdf">PDF</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Numéroter PDF</span>
+      </nav>
+
+      <section class="tool-hero">
+        <h1>Numéroter les Pages d'un PDF</h1>
+        <p>Ajoutez les numéros à un contrat, un rapport ou un dossier avant de l'envoyer.</p>
+      </section>
+
+      <div class="tool-card" style="max-width: 600px; margin: 0 auto;">
+        <label class="drop-zone" id="drop-zone">
+          <input type="file" id="file-input" accept="application/pdf,.pdf">
+          <strong>Choisir un fichier PDF</strong>
+          <span>ou glissez-le ici</span>
+        </label>
+        <p class="privacy-note">Votre document ne quitte jamais votre appareil.</p>
+      </div>
+
+      <div id="work-area" class="work-area large hidden">
+        <div id="outil" class="hidden">
+        <p class="fichier-ouvert"><strong id="fichier-nom"></strong><span id="fichier-info"></span></p>
+        <div class="reglages options-row">
+          <div class="form-group">
+            <label class="form-label" for="position">Position</label>
+            <select class="form-input" id="position" data-pdf-option>
+              <option value="bas-centre">En bas, au centre</option>
+              <option value="bas-droite">En bas, à droite</option>
+              <option value="bas-gauche">En bas, à gauche</option>
+              <option value="haut-droite">En haut, à droite</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="style">Style</label>
+            <select class="form-input" id="style" data-pdf-option>
+              <option value="n">1</option>
+              <option value="n/t" selected>1 / 10</option>
+              <option value="page">Page 1 sur 10</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="debut">Premier numéro</label>
+            <input class="form-input" type="number" id="debut" min="1" value="1" inputmode="numeric" data-pdf-option>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="couverture">Première page</label>
+            <select class="form-input" id="couverture" data-pdf-option>
+              <option value="non">Avec un numéro</option>
+              <option value="oui">Sans numéro (couverture)</option>
+            </select>
+          </div>
+        </div>
+        <div class="apercu" id="apercu" role="img" aria-label="Aperçu d'une page"></div>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="btn-build" type="button">Numéroter les pages</button>
+          <button class="btn btn-secondary" id="btn-reset" type="button">Recommencer</button>
+        </div>
+        <div id="pdf-result" class="pdf-result hidden">
+          <strong>Votre fichier est prêt</strong>
+          <p id="pdf-info"></p>
+          <div class="result-actions">
+            <button class="btn btn-primary" id="btn-download" type="button">Télécharger</button>
+            <button class="btn btn-secondary hidden" id="btn-share" type="button">Partager</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-kolonih" style="margin-top: 60px;">
+        <div class="cta-kolonih-text">
+          <p>Vous vendez un ebook, une formation ou un modèle ?</p>
+          <strong>Ouvrez une boutique sur Kolonih.com</strong>
+        </div>
+        <a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-primary">Voir Kolonih.com</a>
+      </div>
+
+      <!-- ── CTA WHATSAPP ── -->
+      <div class="cta-whatsapp">
+        
+        <p style="margin:0; color: var(--text-secondary); font-size: var(--text-sm);">
+          Recevez <strong style="color: var(--text-primary);">1 conseil business gratuit par semaine</strong> sur WhatsApp
+        </p>
+        <a
+          href="https://wa.me/50932049515?text=Bonjour%2C+je+veux+recevoir+les+conseils+business+gratuits"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-sm"
+          style="background: #0B7A3F; color: #fff; min-width: auto;"
+          onclick="trackEvent('whatsapp_click', {page: location.pathname})"
+        >
+          Rejoindre
+        </a>
+      </div>
+
+      <section class="seo-content">
+        <h2>Pourquoi numéroter un document ?</h2>
+        <p>Au téléphone, « regardez page 4 » va plus vite que « regardez le tableau après la photo ». Dans un contrat, le style « Page 1 sur 10 » permet de voir tout de suite s'il manque une feuille. C'est aussi utile pour un dossier de prêt imprimé, dont les pages finissent toujours par se mélanger.</p>
+
+        <h2>Comment ajouter les numéros ?</h2>
+        <ul>
+          <li><strong>Ouvrez le PDF.</strong></li>
+          <li><strong>Choisissez la position et le style :</strong> l'aperçu montre le résultat.</li>
+          <li><strong>Vérifiez les marges :</strong> si le bas de la page est déjà rempli, placez les numéros en haut.</li>
+          <li><strong>Enregistrez</strong> le document numéroté.</li>
+        </ul>
+
+        <h2>Document avec une couverture</h2>
+        <p>Choisissez « Sans numéro » pour la première page. Elle reste vide et la page suivante prend le premier numéro. Le total tient compte de ce choix : un document de dix pages avec couverture se termine par « 9 / 9 ».</p>
+
+        <h2>Suite d'un autre fichier</h2>
+        <p>Si votre rapport est en deux fichiers et que le premier finit à la page 12, commencez le second à 13 avec le style « 1 », car le total ne concerne que le fichier ouvert. Pour un numéro continu sur tout le dossier, réunissez d'abord les fichiers avec Fusionner PDF. Si le document a déjà des numéros, l'outil ne les efface pas.</p>
+      </section>
+
+      <section class="related-tools">
+        <h3>Autres outils</h3>
+        <div class="related-tools-grid">
+          <a href="fusionner-pdf.html" class="tool-card">
+            <span class="tool-card-title">Fusionner PDF</span>
+            <span class="tool-card-desc">Plusieurs fichiers PDF réunis en un seul.</span>
+          </a>
+          <a href="organiser-pdf.html" class="tool-card">
+            <span class="tool-card-title">Organiser PDF</span>
+            <span class="tool-card-desc">Tournez, déplacez ou retirez des pages.</span>
+          </a>
+          <a href="filigrane-pdf.html" class="tool-card">
+            <span class="tool-card-title">Filigrane PDF</span>
+            <span class="tool-card-desc">« COPIE » ou votre nom sur chaque page.</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <strong>jenezbiznisou.online</strong> — Outils gratuits pour entrepreneurs<br>
+          <span>© 2026 Créé par <a href="https://redprintsolution.com" target="_blank" rel="noopener">REDPRINT SOLUTION</a> | Haïti</span>
+        </div>
+        <nav class="footer-links" aria-label="Liens footer">
+          <a href="https://kolonih.com" target="_blank" rel="noopener">Kolonih.com</a>
+          <a href="/">Tous les outils</a>
+          <a href="/#finance">Finance</a>
+          <a href="/politique-confidentialite.html">Confidentialité</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" integrity="sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="../../assets/js/vendor/pdf.min.js" defer></script>
+  <script src="../../assets/js/global.js" defer></script>
+  <script src="../../assets/js/pdf-pages.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const val = id => document.getElementById(id).value;
+      const couverture = total => val('couverture') === 'oui' && total > 1 ? 1 : 0;
+      initPdfMarque({
+        toolName: 'numeroter_pdf',
+        suffixe: '-numerote',
+        pageApercu: couverture,
+        marquer(page, index, total, police) {
+          const saut = couverture(total);
+          if (index < saut) return;
+          const debut = Math.max(1, Math.floor(Number(val('debut'))) || 1);
+          const n = index - saut + debut, dernier = total - saut + debut - 1;
+          const texte = { 'n': `${n}`, 'n/t': `${n} / ${dernier}`, 'page': `Page ${n} sur ${dernier}` }[val('style')];
+          const v = vuePage(page), taille = Math.min(14, Math.max(8, Math.min(v.largeur, v.hauteur) / 55));
+          const [haut, cote] = val('position').split('-'), l = police.widthOfTextAtSize(texte, taille), marge = taille * 2.6;
+          const x = cote === 'centre' ? (v.largeur - l) / 2 : cote === 'droite' ? v.largeur - marge - l : marge;
+          const y = haut === 'haut' ? v.hauteur - taille * 2.4 : taille * 1.8;
+          page.drawText(texte, { ...v.point(x, y), size: taille, font: police, color: PDFLib.rgb(0.2, 0.2, 0.22), rotate: PDFLib.degrees(v.angle) });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

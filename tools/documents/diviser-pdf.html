@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ═══ SEO ═══ -->
+  <title>Diviser PDF et Extraire des Pages | jenezbiznisou.online</title>
+  <meta name="description"
+    content="Gardez seulement les pages utiles d&#x27;un PDF, ou coupez-le en plusieurs fichiers. Choisissez les pages sur leur aperçu. Gratuit, sans compte et sans envoi de fichier.">
+  <meta name="keywords" content="diviser pdf, extraire page pdf, séparer pdf, couper pdf en ligne">
+  <link rel="canonical" href="https://jenezbiznisou.online/tools/documents/diviser-pdf">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Diviser PDF et Extraire des Pages">
+  <meta property="og:description" content="Gardez seulement les pages utiles d&#x27;un PDF, ou coupez-le en plusieurs fichiers. Choisissez les pages sur leur aperçu. Gratuit, sans compte et sans envoi de fichier.">
+  <meta property="og:url" content="https://jenezbiznisou.online/tools/documents/diviser-pdf">
+  <meta property="og:site_name" content="jenezbiznisou.online">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <link rel="stylesheet" href="../../assets/css/pdf.css">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZE70LH5G8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-8ZE70LH5G8');
+  </script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23F5A623'/><text y='.9em' font-size='80' x='50%' text-anchor='middle' fill='white'>J</text></svg>">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Navigation principale">
+      <div class="container">
+        <a href="/" class="navbar-logo">
+          jenezbiznisou<span>.online</span>
+        </a>
+
+        <ul class="navbar-links" role="list">
+          <li><a href="/#finance">Finance</a></li>
+          <li><a href="/#documents">Documents</a></li>
+          <li><a href="/#startup">Startup</a></li>
+          <li><a href="/#digital">Digital</a></li>
+        </ul>
+
+        <button class="navbar-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" role="menu">
+      <a href="/#finance" role="menuitem">Finance</a>
+      <a href="/#documents" role="menuitem">Documents</a>
+      <a href="/#startup" role="menuitem">Startup</a>
+      <a href="/#digital" role="menuitem">Digital</a>
+      <a href="https://kolonih.com" target="_blank" rel="noopener" role="menuitem">Kolonih.com</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a>
+        <span aria-hidden="true">›</span>
+        <a href="/#pdf">PDF</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Diviser PDF</span>
+      </nav>
+
+      <section class="tool-hero">
+        <h1>Diviser un PDF ou Extraire des Pages</h1>
+        <p>Touchez les pages à garder, ou coupez le document en plusieurs fichiers.</p>
+      </section>
+
+      <div class="tool-card" style="max-width: 600px; margin: 0 auto;">
+        <label class="drop-zone" id="drop-zone">
+          <input type="file" id="file-input" accept="application/pdf,.pdf">
+          <strong>Choisir un fichier PDF</strong>
+          <span>ou glissez-le ici</span>
+        </label>
+        <p class="privacy-note">Votre document ne quitte jamais votre appareil.</p>
+      </div>
+
+      <div id="work-area" class="work-area large hidden">
+        <div id="outil" class="hidden">
+        <p class="fichier-ouvert"><strong id="fichier-nom"></strong><span id="fichier-info"></span></p>
+        <div class="reglages options-row">
+          <div class="form-group">
+            <label class="form-label" for="mode">Résultat</label>
+            <select class="form-input" id="mode" data-pdf-option>
+              <option value="extraire">Un seul PDF avec les pages choisies</option>
+              <option value="couper">Plusieurs PDF</option>
+            </select>
+          </div>
+          <div class="form-group hidden" id="groupe-taille">
+            <label class="form-label" for="taille">Pages par fichier</label>
+            <input class="form-input" type="number" id="taille" min="1" value="1" inputmode="numeric" data-pdf-option>
+          </div>
+        </div>
+        <div class="reglages">
+          <div class="form-group">
+            <label class="form-label" for="plage">Pages</label>
+            <input class="form-input" type="text" id="plage" placeholder="Ex : 1-3, 5" autocomplete="off">
+          </div>
+          <div class="barre">
+            <button class="btn btn-sm btn-secondary" id="btn-tout" type="button">Tout choisir</button>
+            <button class="btn btn-sm btn-ghost" id="btn-rien" type="button">Tout enlever</button>
+          </div>
+          <p class="choix-info" id="choix-info" role="status"></p>
+        </div>
+        <ol class="pages" id="pages"></ol>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="btn-build" type="button">Créer le résultat</button>
+          <button class="btn btn-secondary" id="btn-reset" type="button">Recommencer</button>
+        </div>
+        <div id="pdf-result" class="pdf-result hidden">
+          <strong>Votre fichier est prêt</strong>
+          <p id="pdf-info"></p>
+          <div class="result-actions">
+            <button class="btn btn-primary" id="btn-download" type="button">Télécharger</button>
+            <button class="btn btn-secondary hidden" id="btn-share" type="button">Partager</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-kolonih" style="margin-top: 60px;">
+        <div class="cta-kolonih-text">
+          <p>Vous vendez un ebook, une formation ou un modèle ?</p>
+          <strong>Ouvrez une boutique sur Kolonih.com</strong>
+        </div>
+        <a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-primary">Voir Kolonih.com</a>
+      </div>
+
+      <!-- ── CTA WHATSAPP ── -->
+      <div class="cta-whatsapp">
+        
+        <p style="margin:0; color: var(--text-secondary); font-size: var(--text-sm);">
+          Recevez <strong style="color: var(--text-primary);">1 conseil business gratuit par semaine</strong> sur WhatsApp
+        </p>
+        <a
+          href="https://wa.me/50932049515?text=Bonjour%2C+je+veux+recevoir+les+conseils+business+gratuits"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-sm"
+          style="background: #0B7A3F; color: #fff; min-width: auto;"
+          onclick="trackEvent('whatsapp_click', {page: location.pathname})"
+        >
+          Rejoindre
+        </a>
+      </div>
+
+      <section class="seo-content">
+        <h2>Quand faut-il diviser un PDF ?</h2>
+        <p>Un relevé de vingt pages contient parfois une seule page utile pour votre client. Un scan de plusieurs reçus doit être rangé reçu par reçu. Diviser le document permet d'envoyer seulement ce qui est demandé, sans montrer le reste, et avec un fichier plus léger.</p>
+
+        <h2>Comment extraire des pages ?</h2>
+        <ul>
+          <li><strong>Ouvrez le PDF :</strong> l'aperçu de chaque page s'affiche.</li>
+          <li><strong>Choisissez les pages :</strong> touchez-les, ou écrivez par exemple « 1-3, 5 ».</li>
+          <li><strong>Choisissez le résultat :</strong> un seul PDF, ou plusieurs.</li>
+          <li><strong>Téléchargez :</strong> plusieurs fichiers arrivent ensemble dans un dossier ZIP.</li>
+        </ul>
+
+        <h2>Couper un document en plusieurs fichiers</h2>
+        <p>Choisissez « Plusieurs PDF », puis le nombre de pages par fichier. Avec 1, chaque page devient un document. Avec 2, un scan de factures recto verso donne un fichier par facture. Seules les pages choisies sont utilisées, dans l'ordre du document.</p>
+
+        <h2>L'original change-t-il ?</h2>
+        <p>Non. L'outil crée de nouveaux fichiers et ne touche pas au PDF de départ. Tout se passe dans votre navigateur : le document n'est pas envoyé sur un serveur. Un PDF protégé par un mot de passe doit d'abord être débloqué par la personne qui l'a créé.</p>
+      </section>
+
+      <section class="related-tools">
+        <h3>Autres outils</h3>
+        <div class="related-tools-grid">
+          <a href="organiser-pdf.html" class="tool-card">
+            <span class="tool-card-title">Organiser PDF</span>
+            <span class="tool-card-desc">Tournez, déplacez ou retirez des pages.</span>
+          </a>
+          <a href="fusionner-pdf.html" class="tool-card">
+            <span class="tool-card-title">Fusionner PDF</span>
+            <span class="tool-card-desc">Plusieurs fichiers PDF réunis en un seul.</span>
+          </a>
+          <a href="pdf-en-image.html" class="tool-card">
+            <span class="tool-card-title">PDF en image</span>
+            <span class="tool-card-desc">Chaque page en JPG ou en PNG.</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <strong>jenezbiznisou.online</strong> — Outils gratuits pour entrepreneurs<br>
+          <span>© 2026 Créé par <a href="https://redprintsolution.com" target="_blank" rel="noopener">REDPRINT SOLUTION</a> | Haïti</span>
+        </div>
+        <nav class="footer-links" aria-label="Liens footer">
+          <a href="https://kolonih.com" target="_blank" rel="noopener">Kolonih.com</a>
+          <a href="/">Tous les outils</a>
+          <a href="/#finance">Finance</a>
+          <a href="/politique-confidentialite.html">Confidentialité</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" integrity="sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="../../assets/js/vendor/pdf.min.js" defer></script>
+  <script src="../../assets/js/global.js" defer></script>
+  <script src="../../assets/js/pdf-pages.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const $ = id => document.getElementById(id);
+      $('mode').addEventListener('change', () => $('groupe-taille').classList.toggle('hidden', $('mode').value !== 'couper'));
+      initPdfPages({
+        toolName: 'diviser_pdf',
+        grille: 'choisir',
+        async creer(ctx, avancer) {
+          const pages = [...ctx.choix].sort((a, b) => a - b);
+          const couper = $('mode').value === 'couper';
+          const taille = couper ? Math.floor(Number($('taille').value)) : pages.length;
+          if (!(taille >= 1)) throw new ErreurPdf('Entrez un nombre de pages par fichier.');
+          if (couper && !window.JSZip) throw new ErreurPdf('Le module ZIP n\'a pas pu charger. Rechargez la page.');
+          const source = await ctx.charger();
+          const fichiers = [];
+          for (let i = 0; i < pages.length; i += taille) {
+            avancer(i + 1, pages.length);
+            const lot = pages.slice(i, i + taille);
+            const doc = await PDFLib.PDFDocument.create();
+            (await doc.copyPages(source, lot.map(p => p - 1))).forEach(p => doc.addPage(p));
+            const noms = lot.length === 1 ? 'page-' + lot[0] : 'pages-' + lot[0] + '-' + lot[lot.length - 1];
+            fichiers.push({ blob: await enPdf(doc), nom: `${ctx.nom}-${couper ? noms : 'extrait'}.pdf` });
+          }
+          const n = fichiers.length;
+          return { fichiers, zip: ctx.nom + '-divise.zip', info: `${pages.length} page${pages.length > 1 ? 's' : ''}${n > 1 ? `, ${n} fichiers` : ''}` };
+        }
+      });
+    });
+  </script>
+</body>
+</html>

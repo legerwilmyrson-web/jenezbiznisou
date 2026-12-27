@@ -11,7 +11,7 @@
 **Objektif:** Platfòm tools gratis pou entrepreneurs — trafik SEO → monetizasyon AdSense + funnel pou Kolonih.com
 
 ### Kisa sit la ye
-Yon koleksyon de 32 tools gratis pou entrepreneurs (Ayiti, dyaspora, Afrik, entènasyonal). Chak tool = yon paj HTML endepandan optimizé pou SEO. Modèl: iLovePDF / Small SEO Tools — men pou bizniss.
+Yon koleksyon de 39 tools gratis pou entrepreneurs (Ayiti, dyaspora, Afrik, entènasyonal). Chak tool = yon paj HTML endepandan optimizé pou SEO. Modèl: iLovePDF / Small SEO Tools — men pou bizniss.
 
 ### Objektif Prensipal
 1. Rale trafik SEO masif (Google)
@@ -104,6 +104,12 @@ Tèm klè depi desanm 2026. Tout koulè yo se varyab nan `assets/css/global.css`
 - Limit gratis: 1 000 anrejistreman pa jou, 1 GB. Kle sekrè moun yo pa sere an klè (SHA-256 sèlman).
 - `bio.html` rete pou ansyen lyen long yo (`?d=`). Pa efase l.
 
+### Zouti PDF
+- `assets/js/pdf-tools.js`: plizyè fichye antre, yon PDF soti (fusionner, image en PDF).
+- `assets/js/pdf-pages.js` + `assets/css/pdf.css`: yon sèl PDF (compresser, diviser, organiser, signer, filigrane, numeroter, PDF en image).
+- `assets/js/vendor/`: pdf.js 3.11.174. Toujou kite `isEvalSupported: false` (sekirite).
+- Okenn fichye moun pa janm voye sou sèvè.
+
 ### Prensip Design
 - Mobile-first TOUJOU
 - Rapid ak senplis
@@ -194,7 +200,7 @@ Chak tool HTML dwe genyen **egzakteman** striktire sa:
     <!-- CONTENU SEO (obligatwa anba chak tool) -->
     <section class="seo-content">
       <h2>Kijan [Non Tool] sa travay?</h2>
-      <p>[Eksplikasyon 100-150 mo, keyword rich, lang: Kreyòl oswa Fransè]</p>
+      <p>[Eksplikasyon 100-150 mo, keyword rich, lang: Fransè]</p>
       
       <h2>Poukisa itilize [Non Tool] sa?</h2>
       <p>[Avantaj, 100 mo]</p>
@@ -409,8 +415,8 @@ Chak tool HTML dwe genyen **egzakteman** striktire sa:
 
 ### Lang Kontèks
 - Tools: **Fransè** (pi bon pou SEO Google.fr/Google.ht)
-- Descriptions paj: **Fransè + Kreyòl** (bilingual)
-- CTA WhatsApp: **Kreyòl**
+- Descriptions paj: **Fransè**
+- CTA WhatsApp: **Fransè** (pa gen kreyòl nan paj yo depi desanm 2026)
 - Footer: **Fransè**
 
 ---

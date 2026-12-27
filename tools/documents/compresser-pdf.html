@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ═══ SEO ═══ -->
+  <title>Compresser PDF Gratuit en Ligne | jenezbiznisou.online</title>
+  <meta name="description"
+    content="Réduisez la taille d&#x27;un PDF scanné ou rempli de photos pour l&#x27;envoyer par WhatsApp ou par email. Le texte reste net. Gratuit, sans compte, sans envoi de fichier.">
+  <meta name="keywords" content="compresser pdf, réduire taille pdf, pdf trop lourd, alléger pdf gratuit">
+  <link rel="canonical" href="https://jenezbiznisou.online/tools/documents/compresser-pdf">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Compresser PDF Gratuit en Ligne">
+  <meta property="og:description" content="Réduisez la taille d&#x27;un PDF scanné ou rempli de photos pour l&#x27;envoyer par WhatsApp ou par email. Le texte reste net. Gratuit, sans compte, sans envoi de fichier.">
+  <meta property="og:url" content="https://jenezbiznisou.online/tools/documents/compresser-pdf">
+  <meta property="og:site_name" content="jenezbiznisou.online">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <link rel="stylesheet" href="../../assets/css/pdf.css">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZE70LH5G8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-8ZE70LH5G8');
+  </script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23F5A623'/><text y='.9em' font-size='80' x='50%' text-anchor='middle' fill='white'>J</text></svg>">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Navigation principale">
+      <div class="container">
+        <a href="/" class="navbar-logo">
+          jenezbiznisou<span>.online</span>
+        </a>
+
+        <ul class="navbar-links" role="list">
+          <li><a href="/#finance">Finance</a></li>
+          <li><a href="/#documents">Documents</a></li>
+          <li><a href="/#startup">Startup</a></li>
+          <li><a href="/#digital">Digital</a></li>
+        </ul>
+
+        <button class="navbar-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" role="menu">
+      <a href="/#finance" role="menuitem">Finance</a>
+      <a href="/#documents" role="menuitem">Documents</a>
+      <a href="/#startup" role="menuitem">Startup</a>
+      <a href="/#digital" role="menuitem">Digital</a>
+      <a href="https://kolonih.com" target="_blank" rel="noopener" role="menuitem">Kolonih.com</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a>
+        <span aria-hidden="true">›</span>
+        <a href="/#pdf">PDF</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Compresser PDF</span>
+      </nav>
+
+      <section class="tool-hero">
+        <h1>Compresser PDF Gratuit en Ligne</h1>
+        <p>Votre PDF est trop lourd pour un email ou pour WhatsApp ? Réduisez ses images, le texte reste net.</p>
+      </section>
+
+      <div class="tool-card" style="max-width: 600px; margin: 0 auto;">
+        <label class="drop-zone" id="drop-zone">
+          <input type="file" id="file-input" accept="application/pdf,.pdf">
+          <strong>Choisir un fichier PDF</strong>
+          <span>ou glissez-le ici</span>
+        </label>
+        <p class="privacy-note">Votre document ne quitte jamais votre appareil.</p>
+      </div>
+
+      <div id="work-area" class="work-area large hidden">
+        <div id="outil" class="hidden">
+        <p class="fichier-ouvert"><strong id="fichier-nom"></strong><span id="fichier-info"></span></p>
+        <div class="reglages options-row">
+          <div class="form-group">
+            <label class="form-label" for="niveau">Niveau</label>
+            <select class="form-input" id="niveau" data-pdf-option>
+              <option value="2200">Léger (pour imprimer)</option>
+              <option value="1500" selected>Normal (pour envoyer)</option>
+              <option value="1000">Fort (pour lire à l'écran)</option>
+            </select>
+          </div>
+        </div>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="btn-build" type="button">Compresser le PDF</button>
+          <button class="btn btn-secondary" id="btn-reset" type="button">Recommencer</button>
+        </div>
+        <div id="pdf-result" class="pdf-result hidden">
+          <strong>Votre fichier est prêt</strong>
+          <p id="pdf-info"></p>
+          <div class="result-actions">
+            <button class="btn btn-primary" id="btn-download" type="button">Télécharger</button>
+            <button class="btn btn-secondary hidden" id="btn-share" type="button">Partager</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-kolonih" style="margin-top: 60px;">
+        <div class="cta-kolonih-text">
+          <p>Vous vendez un ebook, une formation ou un modèle ?</p>
+          <strong>Ouvrez une boutique sur Kolonih.com</strong>
+        </div>
+        <a href="https://kolonih.com" target="_blank" rel="noopener" class="btn btn-primary">Voir Kolonih.com</a>
+      </div>
+
+      <!-- ── CTA WHATSAPP ── -->
+      <div class="cta-whatsapp">
+        
+        <p style="margin:0; color: var(--text-secondary); font-size: var(--text-sm);">
+          Recevez <strong style="color: var(--text-primary);">1 conseil business gratuit par semaine</strong> sur WhatsApp
+        </p>
+        <a
+          href="https://wa.me/50932049515?text=Bonjour%2C+je+veux+recevoir+les+conseils+business+gratuits"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-sm"
+          style="background: #0B7A3F; color: #fff; min-width: auto;"
+          onclick="trackEvent('whatsapp_click', {page: location.pathname})"
+        >
+          Rejoindre
+        </a>
+      </div>
+
+      <section class="seo-content">
+        <h2>Pourquoi un PDF devient-il trop lourd ?</h2>
+        <p>Ce sont presque toujours les images. Une page photographiée avec un téléphone pèse souvent plusieurs mégaoctets, alors qu'une page de texte pèse quelques dizaines de kilooctets. Un dossier de dix pages scannées dépasse vite la limite d'un email, et il coûte cher en données à celui qui le télécharge.</p>
+
+        <h2>Comment réduire la taille d'un PDF ?</h2>
+        <ul>
+          <li><strong>Choisissez votre fichier :</strong> il s'ouvre dans votre navigateur.</li>
+          <li><strong>Choisissez le niveau :</strong> « Normal » convient à la plupart des envois.</li>
+          <li><strong>Comparez :</strong> l'outil affiche la taille avant et après.</li>
+          <li><strong>Relisez le résultat :</strong> si une photo est trop floue, reprenez avec « Léger ».</li>
+        </ul>
+
+        <h2>Que devient le texte ?</h2>
+        <p>Il ne change pas. L'outil réduit seulement les images : vous pouvez toujours chercher, sélectionner et imprimer le texte avec la même netteté. Si votre PDF ne contient que du texte, il est déjà léger et l'outil vous le dit au lieu de vous donner un fichier identique.</p>
+
+        <h2>Quel niveau pour quel usage ?</h2>
+        <p>Pour un contrat ou une pièce d'identité à imprimer, prenez « Léger ». Pour un devis ou un catalogue envoyé sur WhatsApp, prenez « Normal ». Le niveau « Fort » sert aux documents que l'on lit une seule fois sur un téléphone. Gardez toujours l'original : une image réduite ne retrouve pas sa qualité. Un PDF signé électroniquement perd la validité de sa signature après compression.</p>
+      </section>
+
+      <section class="related-tools">
+        <h3>Autres outils</h3>
+        <div class="related-tools-grid">
+          <a href="fusionner-pdf.html" class="tool-card">
+            <span class="tool-card-title">Fusionner PDF</span>
+            <span class="tool-card-desc">Plusieurs fichiers PDF réunis en un seul.</span>
+          </a>
+          <a href="image-en-pdf.html" class="tool-card">
+            <span class="tool-card-title">Image en PDF</span>
+            <span class="tool-card-desc">Plusieurs photos dans un seul document.</span>
+          </a>
+          <a href="diviser-pdf.html" class="tool-card">
+            <span class="tool-card-title">Diviser PDF</span>
+            <span class="tool-card-desc">Gardez les pages voulues ou coupez le fichier.</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <strong>jenezbiznisou.online</strong> — Outils gratuits pour entrepreneurs<br>
+          <span>© 2026 Créé par <a href="https://redprintsolution.com" target="_blank" rel="noopener">REDPRINT SOLUTION</a> | Haïti</span>
+        </div>
+        <nav class="footer-links" aria-label="Liens footer">
+          <a href="https://kolonih.com" target="_blank" rel="noopener">Kolonih.com</a>
+          <a href="/">Tous les outils</a>
+          <a href="/#finance">Finance</a>
+          <a href="/politique-confidentialite.html">Confidentialité</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" integrity="sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="../../assets/js/vendor/pdf.min.js" defer></script>
+  <script src="../../assets/js/global.js" defer></script>
+  <script src="../../assets/js/pdf-pages.js" defer></script>
+  <script>
+    /* Redui imaj ki anndan PDF la; tèks ak lyen pa chanje. */
+    const N = n => PDFLib.PDFName.of(n);
+
+    /** Retire EXIF ak pwofil koulè: PDF pa sèvi ak yo, men navigatè a ta vire foto a */
+    function nettoyerJpeg(o) {
+      const bouts = [o.subarray(0, 2)];
+      let i = 2;
+      while (i + 4 <= o.length && o[i] === 0xff && o[i + 1] !== 0xda) {
+        const long = (o[i + 2] << 8) + o[i + 3];
+        if (o[i + 1] !== 0xe1 && o[i + 1] !== 0xe2) bouts.push(o.subarray(i, i + 2 + long));
+        i += 2 + long;
+      }
+      bouts.push(o.subarray(i));
+      return new Blob(bouts, { type: 'image/jpeg' });
+    }
+
+    /** 1 = gri, 3 = RGB, 0 = lòt (CMYK, palèt...): nou pa touche yo */
+    function canaux(dict, doc) {
+      const cs = dict.lookup(N('ColorSpace'));
+      if (cs === N('DeviceRGB') || cs === N('CalRGB')) return 3;
+      if (cs === N('DeviceGray') || cs === N('CalGray')) return 1;
+      if (cs instanceof PDFLib.PDFArray) {
+        const type = cs.lookup(0);
+        if (type === N('ICCBased')) {
+          const n = cs.lookup(1).dict.lookup(N('N')).asNumber();
+          return n === 1 || n === 3 ? n : 0;
+        }
+        if (type === N('CalRGB')) return 3;
+        if (type === N('CalGray')) return 1;
+      }
+      return 0;
+    }
+
+    /** Imaj san pèt (Flate) => canvas. Bay null si fòma a pa senp. */
+    function depuisFlate(flux, l, h, n) {
+      let parms = flux.dict.lookup(N('DecodeParms'));
+      if (parms instanceof PDFLib.PDFArray) parms = parms.lookup(0);
+      const pred = parms && parms.lookup(N('Predictor')) ? parms.lookup(N('Predictor')).asNumber() : 1;
+      if (pred !== 1 && pred < 10) return null;
+      const brut = PDFLib.decodePDFRawStream(flux).decode();
+      const ligne = l * n;
+      let d = brut;
+      if (pred >= 10) { // filt PNG yo
+        if (brut.length < (ligne + 1) * h) return null;
+        d = new Uint8Array(ligne * h);
+        for (let y = 0; y < h; y++) {
+          const f = brut[y * (ligne + 1)];
+          for (let x = 0; x < ligne; x++) {
+            const a = x >= n ? d[y * ligne + x - n] : 0, b = y ? d[(y - 1) * ligne + x] : 0, c = x >= n && y ? d[(y - 1) * ligne + x - n] : 0;
+            let p = 0;
+            if (f === 1) p = a; else if (f === 2) p = b; else if (f === 3) p = (a + b) >> 1;
+            else if (f === 4) { const q = a + b - c, pa = Math.abs(q - a), pb = Math.abs(q - b), pc = Math.abs(q - c); p = pa <= pb && pa <= pc ? a : pb <= pc ? b : c; }
+            d[y * ligne + x] = brut[y * (ligne + 1) + 1 + x] + p;
+          }
+        }
+      }
+      if (d.length < ligne * h) return null;
+      const c = document.createElement('canvas');
+      c.width = l; c.height = h;
+      const x = c.getContext('2d'), im = x.createImageData(l, h);
+      for (let i = 0, j = 0; i < l * h; i++, j += n) {
+        im.data[i * 4] = d[j]; im.data[i * 4 + 1] = d[n === 3 ? j + 1 : j]; im.data[i * 4 + 2] = d[n === 3 ? j + 2 : j]; im.data[i * 4 + 3] = 255;
+      }
+      x.putImageData(im, 0, 0);
+      return c;
+    }
+
+    async function reduire(doc, ref, flux, cote, qualite) {
+      const dict = flux.dict;
+      if (dict.lookup(N('Subtype')) !== N('Image') || dict.has(N('ImageMask')) || dict.has(N('Mask')) || dict.has(N('Decode'))) return false;
+      if (flux.contents.length < 12000) return false; // ti logo: pa gen anyen pou genyen
+      const bpc = dict.lookup(N('BitsPerComponent')), n = canaux(dict, doc);
+      if (!n || (bpc && bpc.asNumber() !== 8)) return false;
+      let filtre = dict.lookup(N('Filter'));
+      if (filtre instanceof PDFLib.PDFArray) { if (filtre.size() !== 1) return false; filtre = filtre.lookup(0); }
+      const l = dict.lookup(N('Width')).asNumber(), h = dict.lookup(N('Height')).asNumber();
+      if (l * h > 5e7) return false;
+
+      let source = null, url = null;
+      if (filtre === N('DCTDecode')) {
+        url = URL.createObjectURL(nettoyerJpeg(flux.contents));
+        source = new Image();
+        source.src = url;
+        await source.decode();
+      } else if (filtre === N('FlateDecode')) source = depuisFlate(flux, l, h, n);
+      if (!source) return false;
+
+      const e = Math.min(1, cote / Math.max(l, h));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(l * e));
+      c.height = Math.max(1, Math.round(h * e));
+      const x = c.getContext('2d');
+      x.imageSmoothingQuality = 'high';
+      x.drawImage(source, 0, 0, c.width, c.height);
+      if (url) URL.revokeObjectURL(url);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', qualite));
+      const [L, H] = [c.width, c.height];
+      c.width = c.height = 0; // libere memwa sou telefòn
+      if (!blob || blob.size > flux.contents.length * 0.9) return false;
+
+      const nd = dict.clone(doc.context);
+      nd.delete(N('DecodeParms'));
+      nd.set(N('Filter'), N('DCTDecode'));
+      nd.set(N('ColorSpace'), N('DeviceRGB'));
+      nd.set(N('BitsPerComponent'), PDFLib.PDFNumber.of(8));
+      nd.set(N('Width'), PDFLib.PDFNumber.of(L));
+      nd.set(N('Height'), PDFLib.PDFNumber.of(H));
+      nd.set(N('Length'), PDFLib.PDFNumber.of(blob.size));
+      doc.context.assign(ref, PDFLib.PDFRawStream.of(nd, new Uint8Array(await blob.arrayBuffer())));
+      return true;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => initPdfPages({
+      toolName: 'compresser_pdf',
+      async creer(ctx) {
+        const cote = Number(document.getElementById('niveau').value);
+        const qualite = { 2200: 0.8, 1500: 0.7, 1000: 0.55 }[cote];
+        const doc = await ctx.charger();
+        const images = doc.context.enumerateIndirectObjects().filter(([, ob]) => ob instanceof PDFLib.PDFRawStream);
+        for (const [i, [ref, flux]] of images.entries()) {
+          document.getElementById('status').textContent = `Compression… ${Math.round(100 * i / images.length)} %`;
+          try { await reduire(doc, ref, flux, cote, qualite); } catch (e) { /* imaj sa a rete jan l te ye */ }
+        }
+        const blob = await enPdf(doc);
+        const avant = ctx.octets.byteLength;
+        if (blob.size > avant * 0.95) throw new ErreurPdf('Ce PDF est déjà léger : il n\'y a pas d\'image à réduire à ce niveau.');
+        return { fichiers: [{ blob, nom: ctx.nom + '-leger.pdf' }], info: `Avant : ${pdfTaille(avant)} · ${Math.round(100 * (1 - blob.size / avant))} % plus léger` };
+      }
+    }));
+  </script>
+</body>
+</html>

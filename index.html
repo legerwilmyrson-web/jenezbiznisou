@@ -8,7 +8,7 @@
   <!-- ═══ SEO ═══ -->
   <title>Outils Gratuits pour Entrepreneurs | jenezbiznisou.online</title>
   <meta name="description"
-    content="32 outils gratuits pour les entrepreneurs en Haïti : facture, devis, reçu, bénéfice, TCA, QR Code, PDF et photos. Sans compte, directement dans le navigateur.">
+    content="39 outils gratuits pour les entrepreneurs en Haïti : facture, devis, reçu, bénéfice, TCA, QR Code, PDF et photos. Sans compte, directement dans le navigateur.">
   <meta name="keywords"
     content="business haïti, tools entrepreneurs, calcul bénéfice, générateur facture gratuit, jenezbiznisou.online, kolonih">
   <link rel="canonical" href="https://jenezbiznisou.online/">
@@ -17,7 +17,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Outils Gratuits pour Entrepreneurs Haïti">
   <meta property="og:description"
-    content="32 outils gratuits pour les entrepreneurs en Haïti : facture, devis, reçu, bénéfice, TCA, QR Code, PDF et photos. Sans compte, directement dans le navigateur.">
+    content="39 outils gratuits pour les entrepreneurs en Haïti : facture, devis, reçu, bénéfice, TCA, QR Code, PDF et photos. Sans compte, directement dans le navigateur.">
   <meta property="og:url" content="https://jenezbiznisou.online/">
   <meta property="og:site_name" content="jenezbiznisou.online">
 
@@ -73,6 +73,7 @@
     .tuile { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--tuile); color: var(--text-primary); }
     #finance .tuile, .t-orange { background: var(--tuile-orange); color: #A63C10; }
     #documents .tuile, .t-bleue { background: var(--tuile-bleue); color: #2F56A8; }
+    #pdf .tuile { background: var(--tuile-rouge); color: #A3262F; }
     #startup .tuile { background: var(--jaune); color: #6F5200; }
     #digital .tuile, .t-verte { background: var(--tuile-verte); color: #0A6A6B; }
 
@@ -160,6 +161,7 @@
         <ul class="navbar-links" role="list">
           <li><a href="#finance">Finance</a></li>
           <li><a href="#documents">Documents</a></li>
+          <li><a href="#pdf">PDF</a></li>
           <li><a href="#startup">Startup</a></li>
           <li><a href="#digital">Digital</a></li>
         </ul>
@@ -176,6 +178,7 @@
     <div class="mobile-menu" role="menu" aria-label="Menu mobile">
       <a href="#finance" role="menuitem">Finance</a>
       <a href="#documents" role="menuitem">Documents</a>
+      <a href="#pdf" role="menuitem">PDF</a>
       <a href="#startup" role="menuitem">Startup</a>
       <a href="#digital" role="menuitem">Digital</a>
       <a href="https://kolonih.com" target="_blank" rel="noopener" role="menuitem">Kolonih.com</a>
@@ -195,6 +198,7 @@
           <nav class="rail" aria-label="Catégories">
             <a href="#finance" title="Finance" aria-label="Finance"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></a>
             <a href="#documents" title="Documents" aria-label="Documents"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h4"/></svg></a>
+            <a href="#pdf" title="PDF" aria-label="PDF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 13h7v7h-7z"/><path d="M15 4h5v5M9 20H4v-5"/></svg></a>
             <a href="#startup" title="Startup" aria-label="Startup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.500 10.900c.6.500.9 1.200.9 2.100h5.200c0-.9.3-1.600.9-2.100A6 6 0 0 0 12 3z"/></svg></a>
             <a href="#digital" title="Digital" aria-label="Digital"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2M20 14v2h-2M14 20h2M18 18v2h2"/></svg></a>
           </nav>
@@ -329,16 +333,6 @@
             <h3 class="tool-title">Montant en lettres</h3>
             <p class="tool-desc">Pour les chèques, reçus et factures.</p>
           </a>
-          <a href="tools/documents/image-en-pdf.html" class="tool-card">
-            <span class="tuile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.700"/><path d="M4 18l5.500-5 3.500 3 3-2.500 4.500 4"/></svg></span>
-            <h3 class="tool-title">Image en PDF</h3>
-            <p class="tool-desc">Plusieurs photos dans un seul document.</p>
-          </a>
-          <a href="tools/documents/fusionner-pdf.html" class="tool-card">
-            <span class="tuile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 13h7v7h-7z"/><path d="M15 4h5v5M9 20H4v-5"/></svg></span>
-            <h3 class="tool-title">Fusionner PDF</h3>
-            <p class="tool-desc">Plusieurs fichiers PDF réunis en un seul.</p>
-          </a>
           <a href="tools/documents/generateur-carte-visite.html" class="tool-card">
             <span class="tuile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.500" cy="11" r="2"/><path d="M5.500 16c.6-1.500 5.400-1.500 6 0M14.500 10H18M14.500 14H18"/></svg></span>
             <h3 class="tool-title">Carte de visite</h3>
@@ -348,6 +342,66 @@
             <span class="tuile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4h12l4 4v12z"/><path d="M8 16v-3M12 16V9M16 16v-5"/></svg></span>
             <h3 class="tool-title">Business plan</h3>
             <p class="tool-desc">Projet, clients, revenus et dépenses par écrit.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PDF ── -->
+    <section class="section" id="pdf">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="pastille">PDF</span>
+          <h2 class="section-title">Vos PDF, prêts à envoyer</h2>
+          <p class="section-sub">Vos fichiers restent sur votre appareil.</p>
+        </div>
+
+        <div class="tools-grid">
+          <a href="tools/documents/compresser-pdf.html" class="tool-card">
+            <span class="tuile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v6M9 6.500l3 3 3-3M12 21v-6M9 17.500l3-3 3 3M4 12h16"/></svg></span>
+            <h3 class="tool-title">Compresser PDF</h3>
+            <p class="tool-desc">Un fichier plus léger à envoyer.</p>
+          </a>
+          <a href="tools/documents/fusionner-pdf.html" class="tool-card">
+            <span class="tuile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 13h7v7h-7z"/><path d="M15 4h5v5M9 20H4v-5"/></svg></span>
+            <h3 class="tool-title">Fusionner PDF</h3>
+            <p class="tool-desc">Plusieurs fichiers PDF réunis en un seul.</p>
+          </a>
+          <a href="tools/documents/signer-pdf.html" class="tool-card">
+            <span class="tuile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M4 15c3-9 7-12 8-9s-5 9-3 9 3-4 5-4 0 3 2 3 2-1 4-2"/></svg></span>
+            <h3 class="tool-title">Signer un PDF</h3>
+            <p class="tool-desc">Votre signature dessinée au doigt.</p>
+          </a>
+          <a href="tools/documents/pdf-en-image.html" class="tool-card">
+            <span class="tuile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3H5v18h14v-8"/><path d="M15 3h5v5M20 3l-6 6"/><path d="M5 18l4-4 3 3 2-2 5 5"/></svg></span>
+            <h3 class="tool-title">PDF en image</h3>
+            <p class="tool-desc">Chaque page en JPG ou en PNG.</p>
+          </a>
+          <a href="tools/documents/image-en-pdf.html" class="tool-card">
+            <span class="tuile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.700"/><path d="M4 18l5.500-5 3.500 3 3-2.500 4.500 4"/></svg></span>
+            <h3 class="tool-title">Image en PDF</h3>
+            <p class="tool-desc">Plusieurs photos dans un seul document.</p>
+          </a>
+          <a href="tools/documents/diviser-pdf.html" class="tool-card">
+            <span class="tuile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5v16h4M15 4h4v16h-4"/><path d="M12 3v3M12 10v4M12 18v3"/></svg></span>
+            <h3 class="tool-title">Diviser PDF</h3>
+            <p class="tool-desc">Gardez les pages voulues ou coupez le fichier.</p>
+          </a>
+          <a href="tools/documents/organiser-pdf.html" class="tool-card">
+            <span class="tuile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 0 1 14.500-2.500L20 8M20 4v4h-4"/><rect x="8" y="11" width="8" height="10" rx="1.500"/></svg></span>
+            <h3 class="tool-title">Organiser PDF</h3>
+            <p class="tool-desc">Tournez, déplacez ou retirez des pages.</p>
+          </a>
+          <a href="tools/documents/filigrane-pdf.html" class="tool-card">
+            <span class="tuile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M9 17l7-7M9 13l2-2M14 17l2-2"/></svg></span>
+            <h3 class="tool-title">Filigrane PDF</h3>
+            <p class="tool-desc">« COPIE » ou votre nom sur chaque page.</p>
+          </a>
+          <a href="tools/documents/numeroter-pdf.html" class="tool-card">
+            <span class="tuile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 10h6M11 15l1.500-1v4"/></svg></span>
+            <h3 class="tool-title">Numéroter PDF</h3>
+            <p class="tool-desc">Des numéros de page au bon endroit.</p>
           </a>
         </div>
       </div>
@@ -491,7 +545,7 @@
       <div class="mornes-texte">
         <h2 class="section-title">Fait en Haïti, pour ceux qui vendent</h2>
         <ul>
-          <li><strong>32</strong><span>outils gratuits</span></li>
+          <li><strong>39</strong><span>outils gratuits</span></li>
           <li><strong>4</strong><span>monnaies : HTG, USD, EUR, CAD</span></li>
           <li><strong>0</strong><span>compte à créer</span></li>
         </ul>
@@ -513,10 +567,10 @@
         </div>
 
         <div class="cta-whatsapp">
-          <p>Resevwa <strong>1 tip business gratis chak semèn</strong> sou WhatsApp</p>
-          <a href="https://wa.me/50932049515?text=Mwen+vle+tips+business+gratis" target="_blank" rel="noopener"
+          <p>Recevez <strong>1 conseil business gratuit par semaine</strong> sur WhatsApp</p>
+          <a href="https://wa.me/50932049515?text=Bonjour%2C+je+veux+recevoir+les+conseils+business+gratuits" target="_blank" rel="noopener"
             class="btn-whatsapp" onclick="trackEvent && trackEvent('whatsapp_click', {page: location.pathname})">
-            Rejwenn sou WhatsApp
+            Rejoindre sur WhatsApp
           </a>
         </div>
 
@@ -555,7 +609,9 @@
       'calculateur-salaire-net': 'paie employe sale', 'calculateur-tva': 'tva taxe dgi', 'tracker-depenses': 'budget depans caisse',
       'generateur-facture': 'fakti invoice', 'generateur-devis': 'estimation cotation', 'generateur-proforma': 'fakti pro forma',
       'generateur-recu': 'resi preuve', 'generateur-bon-commande': 'achat komand', 'montant-en-lettres': 'cheque chiffre',
-      'image-en-pdf': 'photo jpg convertir foto', 'fusionner-pdf': 'combiner reunir merge', 'generateur-carte-visite': 'kat vizit business card',
+      'image-en-pdf': 'photo jpg convertir foto', 'fusionner-pdf': 'combiner reunir merge',
+      'compresser-pdf': 'reduire taille leger lou konprese', 'signer-pdf': 'signature siyen siyati contrat', 'pdf-en-image': 'jpg png foto photo convertir imaj',
+      'diviser-pdf': 'extraire separer couper split separe', 'organiser-pdf': 'tourner pivoter supprimer ordre vire', 'filigrane-pdf': 'watermark copie brouillon', 'numeroter-pdf': 'numero pagination nimewo', 'generateur-carte-visite': 'kat vizit business card',
       'generateur-business-plan': 'plan affaires projet', 'generateur-nom-business': 'marque non biznis', 'generateur-idee-business': 'projet ide',
       'generateur-slogan': 'phrase marque', 'generateur-bio-instagram': 'profil', 'generateur-caption-reseaux-sociaux': 'legende post publication',
       'generateur-faq': 'questions', 'calculateur-budget-pub': 'publicite ads piblisite', 'generateur-qr-code': 'wifi vcard scan',
