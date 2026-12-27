@@ -173,29 +173,40 @@ function setResult(id, value) {
  * Valide yon input — montre erè si vid
  * @param {HTMLElement} input
  * @param {string} message
+ * @param {boolean} allowZero - aksepte 0 (egz: pri koutan pou yon sèvis)
  * @returns {boolean}
  */
-function validateInput(input, message = 'Champ obligatoire') {
+function validateInput(input, message = 'Champ obligatoire', allowZero = false) {
   const val = input.value.trim();
-  const errorId = input.id + '-error';
-  let errorEl = document.getElementById(errorId);
 
-  if (!val || val === '0') {
-    input.classList.add('error');
-    if (!errorEl) {
-      errorEl = document.createElement('span');
-      errorEl.id = errorId;
-      errorEl.className = 'form-error';
-      input.parentNode.appendChild(errorEl);
-    }
-    errorEl.textContent = message;
-    input.focus();
-    return false;
+  if (!val || (!allowZero && parseInput(val) === 0)) {
+    return showInputError(input, message);
   }
 
   input.classList.remove('error');
-  if (errorEl) errorEl.remove();
+  document.getElementById(input.id + '-error')?.remove();
   return true;
+}
+
+/**
+ * Montre yon erè sou yon input, menm si li gen yon valè
+ * @param {HTMLElement} input
+ * @param {string} message
+ * @returns {boolean} toujou false
+ */
+function showInputError(input, message) {
+  const errorId = input.id + '-error';
+  let errorEl = document.getElementById(errorId);
+  input.classList.add('error');
+  if (!errorEl) {
+    errorEl = document.createElement('span');
+    errorEl.id = errorId;
+    errorEl.className = 'form-error';
+    input.parentNode.appendChild(errorEl);
+  }
+  errorEl.textContent = message;
+  input.focus();
+  return false;
 }
 
 /**

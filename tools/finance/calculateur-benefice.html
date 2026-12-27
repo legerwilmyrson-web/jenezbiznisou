@@ -81,8 +81,6 @@
         <span aria-current="page">Calculateur de Bénéfice</span>
       </nav>
 
-      <div class="ad-space" aria-hidden="true">Ad Space</div>
-
       <section class="tool-hero">
         <h1>Calculateur de Bénéfice Net — Gratuit</h1>
         <p>
@@ -178,6 +176,17 @@
         <p>
           Entrez votre chiffre d'affaires total, le coût d'achat des marchandises, et toutes les autres petites dépenses liées à la vente (livraison, publicité, emballage). Le calculateur vous donnera automatiquement le bénéfice net et le pourcentage de marge.
         </p>
+
+        <h2>Exemple de calcul du bénéfice net</h2>
+        <p>Vous vendez pour 50 000 HTG de marchandises. Leur achat vous a coûté 30 000 HTG, et vous avez dépensé 5 000 HTG en transport et en publicité. Votre bénéfice net est de 50 000 − (30 000 + 5 000) = <strong>15 000 HTG</strong>, soit une marge de 30 %.</p>
+
+        <h2>Comment augmenter votre bénéfice ?</h2>
+        <ul>
+          <li><strong>Notez toutes les dépenses :</strong> transport, sachets, recharge téléphonique et frais de transfert réduisent votre profit réel.</li>
+          <li><strong>Négociez vos achats :</strong> une petite baisse du coût s'ajoute directement au bénéfice.</li>
+          <li><strong>Révisez vos prix :</strong> si votre fournisseur augmente les siens, ajustez les vôtres.</li>
+        </ul>
+        <p>Refaites ce calcul chaque semaine ou chaque mois. Si le résultat est négatif, vous vendez à perte : augmentez le prix, réduisez les coûts ou arrêtez le produit concerné.</p>
       </section>
 
       <section class="related-tools reveal">
@@ -235,7 +244,7 @@
       const depans = parseInput(depansInput.value);
 
       if (!validateInput(caInput, 'Entrez votre chiffre d\'affaires total')) return;
-      if (!validateInput(coutInput, 'Entrez le coût du produit')) return;
+      if (!validateInput(coutInput, 'Entrez le coût du produit', true)) return;
 
       const benefice = ca - (cout + depans);
       const marge = ca > 0 ? (benefice / ca) * 100 : 0;

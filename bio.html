@@ -149,7 +149,7 @@
 
             try {
                 // Base64 Decode + UTF-8 support
-                const jsonStr = decodeURIComponent(escape(atob(rawData)));
+                const jsonStr = decodeURIComponent(escape(atob(rawData.replace(/ /g, '+'))));
                 const data = JSON.parse(jsonStr);
 
                 if (!data.name || !data.links) {

@@ -81,8 +81,6 @@
         <span aria-current="page">Calculateur de Marge</span>
       </nav>
 
-      <div class="ad-space" aria-hidden="true">Ad Space</div>
-
       <section class="tool-hero">
         <h1>Calculateur de Marge Bénéficiaire — Maîtrisez vos chiffres</h1>
         <p>
@@ -241,10 +239,11 @@
       const cout = parseInput(coutInput.value);
 
       if (!validateInput(pvInput, 'Entrez le prix de vente')) return;
-      if (!validateInput(coutInput, 'Entrez le coût de revient')) return;
+      if (!validateInput(coutInput, 'Entrez le coût de revient', true)) return;
 
       if (pv <= 0) {
-        validateInput(pvInput, 'Le prix de vente doit être supérieur à 0');
+        hideResult('result');
+        showInputError(pvInput, 'Le prix de vente doit être supérieur à 0');
         return;
       }
 

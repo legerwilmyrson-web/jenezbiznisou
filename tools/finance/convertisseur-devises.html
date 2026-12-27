@@ -81,8 +81,6 @@
         <span aria-current="page">Convertir Devises</span>
       </nav>
 
-      <div class="ad-space" aria-hidden="true">Ad Space</div>
-
       <section class="tool-hero">
         <h1>Convertisseur de Devises — Taux de Change Haïti</h1>
         <p>
@@ -129,7 +127,7 @@
         </button>
 
         <p style="font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-top: 12px;">
-          Dernière mise à jour : <strong>6 mai 2026</strong>. Ces taux sont à titre informatif seulement.
+          Dernière mise à jour : <strong>26 décembre 2026</strong>. USD : taux de référence de la BRH. EUR et CAD : calculés à partir des taux de la BCE. À titre informatif seulement ; le taux de votre banque ou du marché peut être différent.
         </p>
 
         <div class="result-box hidden" id="result" role="region" aria-live="polite" aria-label="Résultats">
@@ -256,13 +254,14 @@
   <script src="../../assets/js/global.js" defer></script>
   <script>
     /**
-     * Taux manuel (May 6, 2026)
+     * Taux manuel — USD : taux de référence BRH (26 déc. 2026)
+     * EUR et CAD : calculés avec les taux croisés BCE (24 déc. 2026)
      * Base: 1 source currency = X HTG
      */
     const RATES_TO_HTG = {
-      'USD': 138,
-      'EUR': 149,
-      'CAD': 101,
+      'USD': 130.87,
+      'EUR': 139.96,
+      'CAD': 91.11,
       'HTG': 1
     };
 

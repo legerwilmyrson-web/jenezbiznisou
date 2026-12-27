@@ -252,6 +252,19 @@
         <h2>Pourquoi utiliser une page de liens dans votre bio ?</h2>
         <p>Instagram et TikTok ne permettent de mettre qu'un seul lien cliquable dans votre profil. Si vous avez un site web, une boutique sur <strong>Kolonih</strong>, et un numéro WhatsApp, vous devez choisir. Une page de liens (style Linktree) règle ce problème en regroupant tout au même endroit.</p>
         <p>Notre outil génère pour vous un lien magique qui contient toutes vos informations. Pas besoin de base de données, pas besoin de payer un abonnement. Copiez simplement le lien et collez-le dans votre profil.</p>
+
+        <h2>Comment créer votre page de liens ?</h2>
+        <p>Entrez le nom de votre entreprise, une courte bio, puis ajoutez vos liens un par un. L'aperçu se met à jour pendant que vous écrivez. Cliquez ensuite sur le bouton pour générer votre lien, copiez-le et collez-le dans votre profil Instagram, TikTok ou Facebook.</p>
+
+        <h2>Quels liens mettre en premier ?</h2>
+        <p>Placez en haut le lien qui vous rapporte des ventes. Pour la plupart des petites entreprises, cet ordre fonctionne bien :</p>
+        <ul>
+          <li>Votre numéro WhatsApp, pour recevoir les commandes.</li>
+          <li>Votre boutique ou votre catalogue de produits.</li>
+          <li>Votre promotion du moment.</li>
+          <li>Vos autres réseaux sociaux.</li>
+        </ul>
+        <p>Limitez-vous à quatre ou cinq liens. Trop de choix font hésiter le visiteur. Toutes les informations sont contenues dans le lien lui-même : si vous modifiez votre page, générez un nouveau lien et remplacez l'ancien dans votre profil. N'y mettez que des informations que vous acceptez de rendre publiques.</p>
       </section>
     </div>
   </main>
@@ -357,7 +370,7 @@
       const jsonStr = JSON.stringify(data);
       const base64 = btoa(unescape(encodeURIComponent(jsonStr)));
       
-      const finalLink = `https://jenezbiznisou.online/bio.html?d=${base64}`;
+      const finalLink = `https://jenezbiznisou.online/bio.html?d=${encodeURIComponent(base64)}`;
       
       document.getElementById('link-result-container').classList.remove('hidden');
       document.getElementById('generated-link').value = finalLink;

@@ -667,6 +667,14 @@ button { cursor: pointer; }
   margin-bottom: var(--space-6);
 }
 
+.seo-content ul {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: 0 0 var(--space-6);
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
 /* ── RELATED TOOLS ── */
 .related-tools {
   margin-top: var(--space-12);

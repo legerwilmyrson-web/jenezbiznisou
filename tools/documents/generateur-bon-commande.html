@@ -31,7 +31,7 @@
     /* ── PURCHASE ORDER SPECIFIC STYLES ── */
     .invoice-builder {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 24px;
     }
 
@@ -60,7 +60,7 @@
 
     .item-row {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr 40px;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 40px;
       gap: 8px;
       margin-bottom: 10px;
       align-items: center;
@@ -186,6 +186,17 @@
     }
 
     /* ── PRINT ── */
+    /* Ti ekran: apèsi a rete nan paj la (pa touche enpresyon) */
+    @media screen and (max-width: 480px) {
+      .invoice-paper { padding: 20px 16px; }
+      .invoice-header, .invoice-addresses { gap: 16px; }
+      .invoice-title { font-size: 1.1rem; }
+      .preview-table th { padding: 8px 3px; font-size: 0.6rem; }
+      .preview-table td { padding: 8px 3px; font-size: 0.75rem; white-space: nowrap; }
+      .preview-table td:first-child { white-space: normal; overflow-wrap: anywhere; }
+      .invoice-totals { width: 100%; }
+    }
+
     @media print {
       body * {
         visibility: hidden;
@@ -264,8 +275,6 @@
         <span aria-hidden="true">›</span>
         <span aria-current="page">Bon de Commande</span>
       </nav>
-
-      <div class="ad-space no-print" aria-hidden="true">Ad Space</div>
 
       <section class="tool-hero no-print">
         <h1>Générer Bon de Commande — Achats Professionnels</h1>

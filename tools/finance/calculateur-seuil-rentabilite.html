@@ -81,8 +81,6 @@
         <span aria-current="page">Seuil de Rentabilité</span>
       </nav>
 
-      <div class="ad-space" aria-hidden="true">Ad Space</div>
-
       <section class="tool-hero">
         <h1>Calculateur de Seuil de Rentabilité — Ne soyez jamais à perte</h1>
         <p>
@@ -248,12 +246,13 @@
 
       if (!validateInput(fixesInput, 'Entrez vos dépenses fixes')) return;
       if (!validateInput(prixInput, 'Entrez le prix de vente')) return;
-      if (!validateInput(variableInput, 'Entrez le coût variable')) return;
+      if (!validateInput(variableInput, 'Entrez le coût variable', true)) return;
 
       const margeUnitaire = prix - variable;
 
       if (margeUnitaire <= 0) {
-        validateInput(prixInput, 'Le prix de vente doit être supérieur au coût variable pour être rentable');
+        hideResult('result');
+        showInputError(prixInput, 'Le prix de vente doit être supérieur au coût variable pour être rentable');
         return;
       }
 

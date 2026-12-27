@@ -81,8 +81,6 @@
         <span aria-current="page">Prix de Vente</span>
       </nav>
 
-      <div class="ad-space" aria-hidden="true">Ad Space</div>
-
       <section class="tool-hero">
         <h1>Calculateur de Prix de Vente — Fixez le bon prix</h1>
         <p>
@@ -256,7 +254,8 @@
       if (!validateInput(margeInput, 'Entrez le pourcentage de marge')) return;
 
       if (marge >= 100) {
-        validateInput(margeInput, 'La marge ne peut pas être de 100 % ou plus');
+        hideResult('result');
+        showInputError(margeInput, 'La marge ne peut pas être de 100 % ou plus');
         return;
       }
 
