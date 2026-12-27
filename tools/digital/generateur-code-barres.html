@@ -167,6 +167,8 @@
             <div class="form-group"><label class="form-label" for="monnaie">Monnaie</label><select class="form-input" id="monnaie"><option value="HTG">Gourdes (HTG)</option><option value="$">Dollars ($)</option><option value="€">Euros (€)</option><option value="FCFA">Francs CFA</option><option value="">Aucune</option></select></div>
           </div>
 
+          <label class="case"><input type="checkbox" id="seul"> Étiquettes sans nom ni prix</label>
+
           <details class="plus" id="reglages-feuille">
             <summary>Réglages d'impression</summary>
             <label class="case"><input type="checkbox" id="coupe"> Tracer les contours, pour découper du papier ordinaire</label>
@@ -184,7 +186,7 @@
           <p class="apercu-type" id="apercu-type" aria-live="polite"></p>
           <p class="total" id="total"></p>
           <button class="btn btn-primary btn-full" id="btn-pdf" type="button">Télécharger le PDF à imprimer</button>
-          <p class="form-hint" style="margin: 16px 0 8px;">Pour un emballage ou votre logiciel de caisse :</p>
+          <p class="form-hint" style="margin: 16px 0 8px;">Le code-barres seul, à poser sur votre emballage :</p>
           <div class="boutons">
             <button class="btn btn-sm btn-secondary" id="btn-png" type="button">PNG</button>
             <button class="btn btn-sm btn-secondary" id="btn-svg" type="button">SVG</button>
@@ -231,7 +233,7 @@
       <section class="seo-content">
         <h2>Quel code choisir pour vos produits ?</h2>
         <ul>
-          <li><strong>Vous vendez dans votre propre boutique :</strong> laissez la case « Code » vide. L'outil crée un numéro interne en Code 128, que les lecteurs de caisse courants savent lire.</li>
+          <li><strong>Vous vendez dans votre propre boutique :</strong> laissez la case « Code » vide. L'outil crée un numéro interne à 12 chiffres, avec le même dessin que les codes du supermarché. Il commence par 4, un préfixe réservé à l'usage interne : il marche dans votre caisse, pas dans celle d'un autre magasin.</li>
           <li><strong>Vous vendez en supermarché ou sur Amazon :</strong> on vous demandera en général un numéro EAN-13 ou UPC attribué par <a href="https://www.gs1.org/standards/get-barcodes" target="_blank" rel="noopener">GS1</a>. Aucun générateur gratuit ne peut vous en donner un vrai. Une fois le numéro reçu, écrivez-le ici : l'outil vérifie le dernier chiffre.</li>
           <li><strong>Le produit porte déjà un code :</strong> recopiez ses 12 ou 13 chiffres, ne créez pas un deuxième code.</li>
         </ul>
@@ -290,6 +292,6 @@
 
   <script src="/assets/js/vendor/jsbarcode.min.js?v=9c6d079b" defer></script>
   <script src="../../assets/js/global.js?v=10be66d3" defer></script>
-  <script src="../../assets/js/code-barres.js?v=de3d3fe1" defer></script>
+  <script src="../../assets/js/code-barres.js?v=e2423544" defer></script>
 </body>
 </html>

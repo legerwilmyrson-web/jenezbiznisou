@@ -24,6 +24,19 @@ function chiffreControle(corps) {
   return (10 - s % 10) % 10;
 }
 
+/** Nimewo entèn: UPC-A ki kòmanse ak 4, prefiks rezève pou itilizasyon nan yon sèl konpayi (se pa yon nimewo GS1) */
+const interne = n => { const corps = '4' + String(n).padStart(10, '0'); return corps + chiffreControle(corps); };
+const estInterne = code => /^4\d{11}$/.test(code);
+
+/** Desen magazen: ki ba ki desann, ak kote chak chif ale (an modil, apati premye ba a) */
+function dessinCommerce(a) {
+  const c = [...a.texte], bloc = (chiffres, depart) => chiffres.map((t, i) => ({ t, m: depart + 7 * i + 3.5 }));
+  if (a.type === 'EAN-8') return { longs: [[0, 3], [31, 36], [64, 67]], chiffres: [...bloc(c.slice(0, 4), 3), ...bloc(c.slice(4), 36)] };
+  if (a.type === 'EAN-13') return { longs: [[0, 3], [45, 50], [92, 95]], chiffres: [{ t: c[0], m: -6 }, ...bloc(c.slice(1, 7), 3), ...bloc(c.slice(7), 50)] };
+  // UPC-A: premye ak dènye chif yo deyò, pi piti; ba pa yo desann tou
+  return { longs: [[0, 10], [45, 50], [85, 95]], chiffres: [{ t: c[0], m: -5.5, petit: true }, ...bloc(c.slice(1, 6), 10), ...bloc(c.slice(6, 11), 50), { t: c[11], m: 100.5, petit: true }] };
+}
+
 /** Bay { type, valeur, texte } oswa { erreur } */
 function analyserCode(brut) {
   const code = brut.trim();
@@ -76,6 +89,17 @@ function enLignes(texte, max, pt, gras, nb) {
 /** Font PDF la pa gen emoji ni alfabè azyatik: retire yo nan apèsi a tou, pou papye a pa bay sipriz */
 const imprimable = t => [...t.normalize('NFC')].filter(c => c <= '\u00ff' || '€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ'.includes(c)).join('').replace(/\s+/g, ' ').trim();
 
+/** Espas blan obligatwa, 2 bò yo ansanm, an modil */
+const silenceDe = a => a.type === 'EAN-8' ? 14 : a.type === 'Code 128' ? 20 : 22;
+
+/** Kòd ba a sèl, nan gwosè nòmal (yon ba = 0,33 mm), pou mete sou yon anbalaj */
+function composerSeul(code) {
+  const a = window.JsBarcode ? analyserCode(code) : {};
+  const l = a.valeur ? (modules(a).length + silenceDe(a)) * 0.33 + 1 : 40;
+  const f = { l: +l.toFixed(2), h: 28 };
+  return { e: composer({ nom: '', prix: '', code }, f, ''), f };
+}
+
 /** Mete yon etikèt sou papye: { barres: chemen SVG an mm, textes: [{t, x, y, pt, gras}], x: lajè yon ba } oswa { erreur } */
 function composer(p, f, boutique) {
   if (!window.JsBarcode) return { erreur: 'Le module de code-barres n\'a pas pu charger. Vérifiez la connexion et rechargez la page.' };
@@ -83,7 +107,7 @@ function composer(p, f, boutique) {
   boutique = imprimable(boutique);
   const a = analyserCode(p.code);
   if (a.erreur) return a;
-  const bits = modules(a), silence = a.type === 'EAN-8' ? 14 : a.type === 'Code 128' ? 20 : 22;
+  const bits = modules(a), silence = silenceDe(a);
   const total = bits.length + silence, dispo = f.l - 1;
   let x = Math.min(a.type === 'Code 128' ? 0.38 : 0.36, dispo / total);
   // Enprimant tèmik 203 dpi: yon pwen = 0,125 mm; ba yo dwe tonbe sou pwen antye
@@ -94,10 +118,13 @@ function composer(p, f, boutique) {
   const haut = [], bas = [];
   if (boutique && !petit) haut.push({ t: couper(boutique, max, 6.5), pt: 6.5 });
   if (p.nom) enLignes(p.nom, max, petit ? 7 : grand ? 10 : 8.5, true, grand ? 2 : 1).forEach(t => haut.push({ t, pt: petit ? 7 : grand ? 10 : 8.5, gras: true }));
-  bas.push({ t: a.texte, pt: petit ? 6.5 : 7.5 });
+  const commerce = a.type === 'Code 128' ? null : dessinCommerce(a);
+  // Chif yo: 5,3 modil lajè, konsa yo rete anba pwòp ba yo
+  const corps = 9.5 * x, sousBarres = commerce ? corps * 0.72 + x : 0;
+  if (!commerce) bas.push({ t: a.texte, pt: petit ? 6.5 : 7.5 });
   if (p.prix) bas.push({ t: couper(p.prix, max, petit ? 9 : grand ? 15 : 11, true), pt: petit ? 9 : grand ? 15 : 11, gras: true });
   const hl = t => t.pt * PT * 1.18, somme = l => l.reduce((s, t) => s + hl(t), 0);
-  const marge = petit ? 1.2 : 1.8, reste = f.h - 2 * marge - somme(haut) - somme(bas) - 1;
+  const marge = petit ? 1.2 : 1.8, reste = f.h - 2 * marge - somme(haut) - somme(bas) - sousBarres - 1;
   const hb = Math.min(reste, 20);
   let y = marge + (reste - hb) / 2;
   const poser = t => { textes.push({ ...t, x: f.l / 2, y: y + t.pt * PT * 0.92 }); y += hl(t); };
@@ -106,8 +133,16 @@ function composer(p, f, boutique) {
   let gauche = (f.l - bits.length * x) / 2;
   if (f.rouleau) gauche = Math.round(gauche / 0.125) * 0.125;
   const n = v => +v.toFixed(4);
-  const barres = [...bits.matchAll(/1+/g)].map(m => `M${n(gauche + m.index * x)} ${n(y)}h${n(m[0].length * x)}v${n(hb)}h${n(-m[0].length * x)}z`).join('');
-  y += hb + 0.5;
+  const barres = [...bits.matchAll(/1+/g)].map(m => {
+    const long = commerce && commerce.longs.some(([d, f]) => m.index >= d && m.index < f);
+    return `M${n(gauche + m.index * x)} ${n(y)}h${n(m[0].length * x)}v${n(hb + (long ? 5 * x : 0))}h${n(-m[0].length * x)}z`;
+  }).join('');
+  y += hb;
+  if (commerce) {
+    y += sousBarres;
+    commerce.chiffres.forEach(c => textes.push({ t: c.t, x: gauche + c.m * x, y, pt: corps * (c.petit ? 0.8 : 1) / PT }));
+  }
+  y += 0.5;
   bas.forEach(poser);
   return { barres, textes, type: a.type, x };
 }
@@ -155,7 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let produits = [vide()], suivant = 100001, vu = 0;
 
   function garder() {
-    try { localStorage.setItem(CLE, JSON.stringify({ produits, suivant, format: $('format').value, boutique: $('boutique').value, monnaie: $('monnaie').value })); } catch (e) { /* navigasyon prive */ }
+    try { localStorage.setItem(CLE, JSON.stringify({ produits, suivant, format: $('format').value, boutique: $('boutique').value, monnaie: $('monnaie').value, seul: $('seul').checked })); } catch (e) { /* navigasyon prive */ }
   }
 
   function prixAffiche(brut) {
@@ -170,12 +205,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const rempli = p => p.nom.trim() || p.code.trim() || p.prix.trim();
-  const composerProduit = p => composer({ nom: p.nom.trim(), prix: prixAffiche(p.prix), code: p.code }, FORMATS[$('format').value], $('boutique').value.trim());
+  const composerProduit = p => composer($('seul').checked ? { nom: '', prix: '', code: p.code } : { nom: p.nom.trim(), prix: prixAffiche(p.prix), code: p.code }, FORMATS[$('format').value], $('seul').checked ? '' : $('boutique').value.trim());
 
   function numeroter(p) {
     if (p.code.trim() || !rempli(p)) return false;
-    while (produits.some(q => q.code.trim() === String(suivant))) suivant++;
-    p.code = String(suivant++);
+    while (produits.some(q => [interne(suivant), String(suivant)].includes(q.code.trim()))) suivant++;
+    p.code = interne(suivant++);
     return true;
   }
 
@@ -190,11 +225,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function apercu() {
     const f = FORMATS[$('format').value];
     const p = produits[vu] && rempli(produits[vu]) ? produits[vu] : produits.find(rempli);
-    const exemple = { nom: 'Nom du produit', prix: '500', code: '100001' };
-    const e = composerProduit(p ? { ...p, code: p.code.trim() || String(suivant) } : exemple);
+    const exemple = { nom: 'Nom du produit', prix: '500', code: interne(100001) };
+    const e = composerProduit(p ? { ...p, code: p.code.trim() || interne(suivant) } : exemple);
     $('apercu').innerHTML = e.erreur ? '' : etiquetteSvg(e, f);
     $('apercu').classList.toggle('exemple', !p);
-    $('apercu-type').textContent = e.erreur || (p ? `${e.type}, ${String(f.l).replace('.', ',')} × ${String(f.h).replace('.', ',')} mm` : 'Exemple');
+    $('apercu-type').textContent = e.erreur || (p ? `${estInterne(p.code.trim() || interne(suivant)) ? 'Numéro interne (UPC-A)' : e.type}, ${String(f.l).replace('.', ',')} × ${String(f.h).replace('.', ',')} mm` : 'Exemple');
     const nb = produits.filter(rempli).reduce((s, p) => s + p.nombre, 0);
     const pages = nb ? Math.ceil((nb + (f.rouleau ? 0 : debut() - 1)) / f.parPage) : 0;
     $('total').textContent = nb ? `${nb} étiquette${nb > 1 ? 's' : ''}${f.rouleau ? '' : `, ${pages} page${pages > 1 ? 's' : ''}`}` : '';
@@ -268,7 +303,7 @@ document.addEventListener('DOMContentLoaded', () => {
     produits = [vide()]; vu = 0; garder(); dessiner();
   });
 
-  ['format', 'boutique', 'monnaie', 'debut'].forEach(id => $(id).addEventListener('input', () => { garder(); apercu(); }));
+  ['format', 'boutique', 'monnaie', 'debut', 'seul'].forEach(id => $(id).addEventListener('input', () => { garder(); apercu(); }));
 
   $('debut').addEventListener('change', () => { $('debut').value = debut(); });
 
@@ -314,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
     $('btn-pdf').disabled = false;
   });
 
-  const choisi = () => { if (!prets()) return null; const p = rempli(produits[vu] || vide()) ? produits[vu] : produits.find(rempli); return { p, svg: etiquetteSvg(composerProduit(p), FORMATS[$('format').value]) }; };
+  const choisi = () => { if (!prets()) return null; const p = rempli(produits[vu] || vide()) ? produits[vu] : produits.find(rempli); const { e, f } = composerSeul(p.code); return { p, f, svg: etiquetteSvg(e, f) }; };
   const nomFichier = p => 'code-barres-' + p.code.trim().replace(/[^\w-]+/g, '-');
 
   $('btn-svg').addEventListener('click', () => { const c = choisi(); if (c) { telecharger(new Blob([c.svg], { type: 'image/svg+xml' }), nomFichier(c.p) + '.svg'); trackEvent('tool_used', { tool_name: 'code_barres', format: 'svg' }); } });
@@ -323,7 +358,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const c = choisi();
     if (!c) return;
     // 600 dpi: ase pou yon enprimè
-    const f = FORMATS[$('format').value], img = new Image(), url = URL.createObjectURL(new Blob([c.svg], { type: 'image/svg+xml' }));
+    const f = c.f, img = new Image(), url = URL.createObjectURL(new Blob([c.svg], { type: 'image/svg+xml' }));
     img.onload = () => {
       const canvas = document.createElement('canvas');
       canvas.width = Math.round(f.l * 600 / 25.4); canvas.height = Math.round(f.h * 600 / 25.4);
@@ -352,6 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
       suivant = Math.max(100001, parseInt(d.suivant, 10) || 0);
       if (FORMATS[d.format]) $('format').value = d.format;
       $('boutique').value = String(d.boutique || '');
+      $('seul').checked = !!d.seul;
       if ([...$('monnaie').options].some(o => o.value === d.monnaie)) $('monnaie').value = d.monnaie;
     }
   } catch (e) { /* done kase */ }

@@ -112,7 +112,7 @@ Tèm klè depi desanm 2026. Tout koulè yo se varyab nan `assets/css/global.css`
 - Okenn fichye moun pa janm voye sou sèvè.
 
 ### Kòd ba
-- `tools/digital/generateur-code-barres.html` + `assets/js/code-barres.js`: Code 128 pou nimewo entèn (100001...), EAN/UPC sèlman si moun nan gen nimewo a. Pa janm envante yon EAN: se GS1 ki bay yo.
+- `tools/digital/generateur-code-barres.html` + `assets/js/code-barres.js`: nimewo entèn yo se UPC-A ki kòmanse ak 4 (prefiks GS1 040-049 = pou yon sèl konpayi). Lòt EAN/UPC sèlman si moun nan gen nimewo a: pa janm envante youn, se GS1 ki bay yo. Kòd ak lèt = Code 128. Desen magazen (ba kwen yo long, chif separe) nan `dessinCommerce()`. PNG/SVG = kòd la sèl, PDF = etikèt yo.
 - Mezi yo an mm. Woulo tèmik: lajè ba yo = miltip 0,125 mm (203 dpi). Minimòm EAN: 0,264 mm.
 
 ### Fòm app (telefon ak tablèt, anba 1024 px)
