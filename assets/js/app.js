@@ -114,7 +114,7 @@
       } else if (a.dataset.a === 'recents') {
         const liste = recents();
         ouvrir('Outils récents', liste.length
-          ? `<div class="app-liste">${liste.map(r => { const c = CATEGORIES[r.c] ? r.c : 'documents'; return `<a href="${r.u}.html"><span class="app-tuile" data-c="${c}">${icone(CATEGORIES[c][1])}</span>${escapeHtml(r.n)}</a>`; }).join('')}</div>`
+          ? `<div class="app-liste">${liste.map(r => { const c = CATEGORIES[r.c] ? r.c : 'documents'; return `<a href="${r.u}"><span class="app-tuile" data-c="${c}">${icone(CATEGORIES[c][1])}</span>${escapeHtml(r.n)}</a>`; }).join('')}</div>`
           : '<p class="app-vide">Les outils que vous ouvrez apparaîtront ici.</p>');
       }
     });

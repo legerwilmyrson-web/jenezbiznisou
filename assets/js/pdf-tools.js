@@ -91,12 +91,17 @@ function initPdfTool(o) {
 
   async function add(fileList) {
     if (busy) return;
-    if (!window.PDFLib) {
-      showToast('Le module PDF n\'a pas pu charger. Vérifiez votre connexion et rechargez la page.', 'error', 5000);
+    fileList = [...fileList]; // kopi: lis la vide pandan modil la ap chaje
+    if (!window.PDFLib) { busy = true; render(); $('work-area').classList.remove('hidden'); $('status').textContent = 'Préparation de l\'outil…'; }
+    const pare = await chargerModule('PDFLib');
+    busy = false;
+    if (!pare) {
+      render();
+      showToast('Le module PDF n\'a pas pu charger. Vérifiez votre connexion, puis réessayez.', 'error', 5000);
       return;
     }
     const files = [...fileList].filter(o.accepts);
-    if (!files.length) return showToast(o.typeError, 'error');
+    if (!files.length) { render(); return showToast(o.typeError, 'error'); }
     const room = o.max - items.length;
     if (files.length > room) showToast(`Maximum ${o.max} fichiers à la fois.`, 'error');
     busy = true;

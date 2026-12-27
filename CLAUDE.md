@@ -117,7 +117,18 @@ Tèm klè depi desanm 2026. Tout koulè yo se varyab nan `assets/css/global.css`
 
 ### Fòm app (telefon ak tablèt, anba 1024 px)
 - `assets/css/app.css` (chaje ak `media`, òdinatè pa wè l) + `assets/js/app.js`: ba anba, fèy, zouti resan, enstalasyon. Chak nouvo paj dwe gen blòk « Fòm app » ki nan `<head>` la ak `viewport-fit=cover`.
-- `manifest.webmanifest` + `sw.js`: enstalab, zouti ki deja louvri mache san entènèt. Rezo a pase anvan kachèt la. Si w chanje lojik `sw.js`, monte `CACHE` (`jenez-v2`...).
+- `manifest.webmanifest` + `sw.js`: enstalab, zouti ki deja louvri mache san entènèt. Si w chanje lojik `sw.js`, monte `CACHE` (`jenez-v3`...).
+
+### Vitès (moun ki gen move koneksyon)
+- **Anvan chak push:** `node scripts/version.js`. Li mete `?v=` sou CSS ak JS yo; san sa, moun ka wè ansyen vèsyon an.
+- Anyen pa chaje soti sou lòt sit, sof Google Analytics (2,5 segonn apre paj la fin parèt). Font nan `assets/fonts/`, modil yo nan `assets/js/vendor/`. Si w mete yon modil ajou, chanje non fichye a.
+- Gwo modil yo (`PDFLib`, `JSZip`, `pdfjsLib`): `<body data-modules="PDFLib">` + `await chargerModule('PDFLib')` anvan w sèvi ak yo. Pa mete yo an `<script src>`.
+- Lyen entèn yo san `.html` (`.html` lakòz yon detou sou chak klik). `_headers` = konbyen tan fichye yo rete nan telefòn nan.
+- `sw.js`: `/assets/` soti nan kachèt touswit; paj yo pran rezo a, oswa kopi a apre 1,5 segonn.
+
+### Bot (Cloudflare → Security → règ pa nou)
+- 2 règ: bloke bot k ap chèche fay (`.php`, `/wp-admin`, `/.env`, `/.git`) ; verifikasyon pou Python, curl, wget, scrapy ak vizitè san User-Agent. Google ak lòt bot Cloudflare rekonèt yo pase.
+- Pou teste sit la ak `curl`, mete yon User-Agent navigatè (`-A "Mozilla/5.0 ..."`), sinon li bay 403.
 
 ### Seksyon IA
 - `tools/ia/generateur-skill-ia.html`: kreye yon SKILL.md (estanda agentskills.io) epi telechaje l an ZIP (`nom/SKILL.md`). `?modele=devis` louvri yon modèl.

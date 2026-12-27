@@ -7,6 +7,31 @@
 'use strict';
 
 /* ─────────────────────────────────────────
+   0. GWO MODIL (PDF, ZIP): chaje sèlman lè yo itil
+───────────────────────────────────────── */
+
+const MODULES = { PDFLib: 'pdf-lib.min.js', JSZip: 'jszip.min.js', pdfjsLib: 'pdf.min.js' };
+const modulesEnCours = {};
+
+/** Chaje yon modil. Bay true si li pare. Si rezo a koupe, pwochen apèl la eseye ankò. */
+function chargerModule(nom) {
+  if (window[nom]) return Promise.resolve(true);
+  return modulesEnCours[nom] || (modulesEnCours[nom] = new Promise(ok => {
+    const s = document.createElement('script');
+    const fini = () => { delete modulesEnCours[nom]; if (!window[nom]) s.remove(); ok(!!window[nom]); };
+    s.src = '/assets/js/vendor/' + MODULES[nom];
+    s.onload = s.onerror = fini;
+    document.head.append(s);
+  }));
+}
+
+// <body data-modules="PDFLib"> : prepare yo davans, apre paj la parèt. Sou move koneksyon, tann moun nan bezwen yo.
+window.addEventListener('load', () => {
+  const noms = (document.body.dataset.modules || '').split(' ').filter(Boolean), rezo = navigator.connection || {};
+  if (noms.length && !rezo.saveData && !/2g/.test(rezo.effectiveType || '')) setTimeout(() => noms.forEach(chargerModule), 1000);
+});
+
+/* ─────────────────────────────────────────
    1. FORMATAJ LAJAN / NOMB
 ───────────────────────────────────────── */
 

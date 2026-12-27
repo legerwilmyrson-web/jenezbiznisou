@@ -11,13 +11,9 @@
   <meta name="keywords" content="confidentialité, privacy policy, haïti, jenezbiznisou.online">
   <link rel="canonical" href="https://jenezbiznisou.online/politique-confidentialite">
 
-  <!-- Fonts: Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/global.css?v=ef98732f">
 
   <style>
     .privacy-container {
@@ -53,13 +49,14 @@
   </style>
 
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZE70LH5G8"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
 
     gtag('config', 'G-8ZE70LH5G8');
+    // Analytics chaje apre paj la fin parèt: li pa dwe ralanti moun ki gen move koneksyon
+    addEventListener('load', () => setTimeout(() => { const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-8ZE70LH5G8'; document.head.append(s); }, 2500));
   </script>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -74,8 +71,8 @@
   <meta name="theme-color" content="#FAFAFA">
   <meta name="apple-mobile-web-app-title" content="jenezbiznisou">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/assets/css/app.css" media="screen and (max-width: 1023px)">
-  <script src="/assets/js/app.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/app.css?v=b98d6e53" media="screen and (max-width: 1023px)">
+  <script src="/assets/js/app.js?v=5066a7c6" defer></script>
 </head>
 
 <body>
@@ -143,7 +140,7 @@
         <h2>4. Vos Droits</h2>
         <p>Les outils de jenezbiznisou.online (calculateurs, générateurs) traitent vos données localement sur votre navigateur (Client-side). Nous ne sauvegardons aucune de vos données financières ou personnelles sur nos serveurs, sauf si vous créez une page de liens bio.</p>
         <p>La liste de vos outils récents et une copie des pages ouvertes restent sur votre appareil, pour un accès plus rapide et sans internet. Effacez les données du site dans votre navigateur pour les supprimer.</p>
-        <p><strong>Pages de liens bio.</strong> Quand vous créez une page avec le <a href="/tools/digital/generateur-linktree.html">Générateur de Liens Bio</a>, nous gardons chez notre hébergeur Cloudflare le nom, la bio, la photo et les liens que vous avez entrés. Ils sont visibles par toute personne qui a l'adresse de la page. Ils restent en ligne jusqu'à ce que vous les supprimiez avec votre lien secret, ou que vous nous écriviez pour le demander. Nous pouvons retirer une page signalée comme arnaque, faux compte ou contenu interdit.</p>
+        <p><strong>Pages de liens bio.</strong> Quand vous créez une page avec le <a href="/tools/digital/generateur-linktree">Générateur de Liens Bio</a>, nous gardons chez notre hébergeur Cloudflare le nom, la bio, la photo et les liens que vous avez entrés. Ils sont visibles par toute personne qui a l'adresse de la page. Ils restent en ligne jusqu'à ce que vous les supprimiez avec votre lien secret, ou que vous nous écriviez pour le demander. Nous pouvons retirer une page signalée comme arnaque, faux compte ou contenu interdit.</p>
         <p>Cependant, conformément aux lois en vigueur, vous avez le droit d'accéder, de rectifier ou de supprimer les données personnelles que nous pourrions avoir collectées via d'autres canaux (ex : contact par email).</p>
 
         <h2>5. Contact</h2>
@@ -167,13 +164,13 @@
           <a href="/">Tous les outils</a>
           <a href="/#finance">Finance</a>
           <a href="/#digital">Digital</a>
-          <a href="/politique-confidentialite.html">Confidentialité</a>
+          <a href="/politique-confidentialite">Confidentialité</a>
         </nav>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/global.js" defer></script>
+  <script src="assets/js/global.js?v=10be66d3" defer></script>
   <script>
     const toggle = document.querySelector('.navbar-toggle');
     const menu = document.querySelector('.mobile-menu');

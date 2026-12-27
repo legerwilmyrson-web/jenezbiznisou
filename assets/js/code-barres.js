@@ -298,7 +298,10 @@ document.addEventListener('DOMContentLoaded', () => {
   $('btn-pdf').addEventListener('click', async () => {
     const liste = prets();
     if (!liste) return;
-    if (!window.PDFLib) return showToast('Le module PDF n\'a pas pu charger. Rechargez la page.', 'error');
+    $('btn-pdf').disabled = true;
+    const pare = await chargerModule('PDFLib');
+    $('btn-pdf').disabled = false;
+    if (!pare) return showToast('Le module PDF n\'a pas pu charger. Vérifiez la connexion, puis réessayez.', 'error');
     if (liste.reduce((s, p) => s + p.nombre, 0) > MAX_ETIQUETTES) return showToast(`${MAX_ETIQUETTES} étiquettes au maximum par PDF. Faites-le en plusieurs fois.`, 'error', 5000);
     const mm = id => Math.min(10, Math.max(-10, parseFloat($(id).value.replace(',', '.')) || 0));
     $('btn-pdf').disabled = true;

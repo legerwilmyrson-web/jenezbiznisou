@@ -18,13 +18,9 @@
   <meta property="og:url" content="https://jenezbiznisou.online/tools/documents/generateur-carte-visite">
   <meta property="og:site_name" content="jenezbiznisou.online">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Roboto+Mono:wght@400;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="../../assets/css/global.css">
+  <link rel="stylesheet" href="../../assets/css/global.css?v=ef98732f">
 
   <style>
     .carte-outil { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
@@ -47,12 +43,13 @@
   </style>
 
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8ZE70LH5G8"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-8ZE70LH5G8');
+    // Analytics chaje apre paj la fin parèt: li pa dwe ralanti moun ki gen move koneksyon
+    addEventListener('load', () => setTimeout(() => { const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-8ZE70LH5G8'; document.head.append(s); }, 2500));
   </script>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
@@ -65,10 +62,10 @@
   <meta name="theme-color" content="#FAFAFA">
   <meta name="apple-mobile-web-app-title" content="jenezbiznisou">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/assets/css/app.css" media="screen and (max-width: 1023px)">
-  <script src="/assets/js/app.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/app.css?v=b98d6e53" media="screen and (max-width: 1023px)">
+  <script src="/assets/js/app.js?v=5066a7c6" defer></script>
 </head>
-<body>
+<body data-modules="PDFLib">
 
   <header>
     <nav class="navbar" role="navigation" aria-label="Navigation principale">
@@ -263,11 +260,10 @@
     </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" integrity="sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha512-ZDSPMa/JM1D+7kdg2x3BsruQ6T/JpJo3jWDWkCZsP+5yVyp1KfESqLI+7RqB5k24F7p2cV7i2YHh/890y6P6Sw==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
-  <script src="../../assets/js/global.js" defer></script>
-  <script src="../../assets/js/qr-tools.js" defer></script>
-  <script src="../../assets/js/carte-visite.js" defer></script>
+  <script src="/assets/js/vendor/qrcode.min.js?v=164fc2c1" defer></script>
+  <script src="../../assets/js/global.js?v=10be66d3" defer></script>
+  <script src="../../assets/js/qr-tools.js?v=037f644d" defer></script>
+  <script src="../../assets/js/carte-visite.js?v=c0d01f93" defer></script>
   <script>
     const $ = id => document.getElementById(id);
     const CHAMPS = ['name', 'job', 'company', 'phone', 'email', 'site', 'address', 'slogan'];
@@ -388,7 +384,7 @@
     $('btn-pdf').addEventListener('click', async () => {
       const d = pret();
       if (!d) return;
-      if (!window.PDFLib) return showToast('Le module PDF n\'a pas pu charger. Rechargez la page.', 'error');
+      if (!await chargerModule('PDFLib')) return showToast('Le module PDF n\'a pas pu charger. Vérifiez la connexion, puis réessayez.', 'error');
       const type = $('in-fichier').value;
       $('btn-pdf').disabled = true;
       $('note-carte').textContent = 'Création du PDF…';

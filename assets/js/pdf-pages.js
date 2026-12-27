@@ -111,11 +111,21 @@ function initPdfPages(o) {
 
   async function ouvrir(fichiers) {
     if (occupe) return;
-    if (!window.pdfjsLib || (o.pdfLib !== false && !window.PDFLib)) {
-      return showToast('Le module PDF n\'a pas pu charger. Vérifiez votre connexion et rechargez la page.', 'error', 5000);
-    }
     const fichier = [...fichiers].find(f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
     if (!fichier) return showToast('Choisissez un fichier PDF.', 'error');
+    const noms = o.pdfLib === false ? ['pdfjsLib'] : ['pdfjsLib', 'PDFLib'];
+    if (noms.some(n => !window[n])) {
+      verrou(true);
+      $('work-area').classList.remove('hidden');
+      $('outil').classList.add('hidden');
+      etat('Préparation de l\'outil…');
+      const pare = (await Promise.all(noms.map(chargerModule))).every(Boolean);
+      verrou(false);
+      if (!pare) {
+        fermer();
+        return showToast('Le module PDF n\'a pas pu charger. Vérifiez votre connexion, puis réessayez.', 'error', 5000);
+      }
+    }
     fermer();
     $('work-area').classList.remove('hidden');
     $('outil').classList.add('hidden');

@@ -1,0 +1,9 @@
+# Fichye yo rete nan telefòn moun nan. CSS ak JS gen yon ?v= ki chanje ak kontni a (scripts/version.js).
+/assets/css/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/assets/js/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/assets/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
