@@ -11,7 +11,7 @@ h1 { font-size: 1.375rem; font-weight: 700; max-width: 100%; overflow-wrap: anyw
 .lien img { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); }
 .lien:hover { border-color: rgba(17, 18, 20, 0.3); }
 .bio + .lien { margin-top: 28px; }
-:focus-visible { outline: 2px solid #2F56A8; outline-offset: 2px; }
+:focus-visible { outline: 2px solid #1F4FF0; outline-offset: 2px; }
 footer { margin-top: 56px; font-size: 0.8125rem; color: #52535C; display: flex; flex-direction: column; gap: 12px; }
 footer a, summary { color: #52535C; cursor: pointer; }
 details form { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; align-items: center; }

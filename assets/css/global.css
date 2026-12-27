@@ -14,9 +14,9 @@
   --bg-main:        #FFFFFF;
 
   /* Koulè lyen ak fokis */
-  --accent:         #2F56A8;
-  --accent-hover:   #1F3F80;
-  --accent-soft:    rgba(47, 86, 168, 0.08);
+  --accent:         #1F4FF0;
+  --accent-hover:   #1638BF;
+  --accent-soft:    rgba(31, 79, 240, 0.08);
 
   /* Koulè mak la */
   --or:             #F5A623;
@@ -38,8 +38,8 @@
   /* Bòdi */
   --border:         rgba(17, 18, 20, 0.10);
   --border-hover:   rgba(17, 18, 20, 0.24);
-  --border-accent:  rgba(47, 86, 168, 0.35);
-  --accent-border:  rgba(47, 86, 168, 0.18);
+  --border-accent:  rgba(31, 79, 240, 0.35);
+  --accent-border:  rgba(31, 79, 240, 0.18);
   --ombre:          0 1px 2px rgba(17, 18, 20, 0.04), 0 12px 32px rgba(17, 18, 20, 0.05);
 
   /* Easing */
@@ -179,17 +179,8 @@ h1, h2, h3 { text-wrap: balance; }
   height: 100%;
 }
 
-.navbar-logo {
-  font-size: var(--text-base);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-  text-decoration: none;
-}
-
-.navbar-logo span {
-  color: var(--or-texte);
-}
+.navbar-logo { display: flex; align-items: center; min-height: 44px; }
+.navbar-logo img { display: block; width: 161px; height: 34px; }
 
 .navbar-links {
   display: none;

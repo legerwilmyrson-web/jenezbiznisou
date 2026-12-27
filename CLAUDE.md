@@ -92,8 +92,9 @@ Tèm klè depi desanm 2026. Tout koulè yo se varyab nan `assets/css/global.css`
 - **Fon:** `--bg-base` #FAFAFA, bwat blan, tèks `--encre` #111214
 - **Lavi koulè** anba tit yo: jòn sab, vèt pal, ble dlo
 - **Tuiles ikòn:** `--tuile-orange` (finance), `--tuile-bleue` (documents), `--jaune` (startup), `--tuile-verte` (digital)
-- **Bouton prensipal:** nwa, tèks blan. **Lyen ak fokis:** `--accent` #2F56A8
+- **Bouton prensipal:** nwa, tèks blan. **Lyen ak fokis:** `--accent` #1F4FF0
 - **Lò mak la** `--or` #F5A623: fon sèlman. Pou tèks: `--or-texte` #9A5B00 (kontras)
+- **Logo:** J an 3D (bwat ki louvri) ak yon kib oranj = « le commencement de votre business ». `assets/images/logo.svg` (meni, fon klè sèlman), `favicon.svg`, `apple-touch-icon.png`, `/favicon.ico`
 - **Rezilta:** bwat `--jaune`
 - **Font:** Plus Jakarta Sans, gwo tit pwa 500
 
