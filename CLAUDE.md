@@ -94,7 +94,7 @@ Tèm klè depi desanm 2026. Tout koulè yo se varyab nan `assets/css/global.css`
 - **Tuiles ikòn:** `--tuile-orange` (finance), `--tuile-bleue` (documents), `--jaune` (startup), `--tuile-verte` (digital)
 - **Bouton prensipal:** nwa, tèks blan. **Lyen ak fokis:** `--accent` #1F4FF0
 - **Lò mak la** `--or` #F5A623: fon sèlman. Pou tèks: `--or-texte` #9A5B00 (kontras)
-- **Logo:** J an 3D (bwat ki louvri) ak yon kib oranj = « le commencement de votre business ». `assets/images/logo.svg` (meni, fon klè sèlman), `favicon.svg`, `apple-touch-icon.png`, `/favicon.ico`
+- **Logo:** J an 3D (bwat ki louvri) ak yon kib oranj = « le commencement de votre business ». `assets/images/logo.svg` (meni, fon klè sèlman), `favicon.svg`, `/favicon.ico`. Ikòn app la (`icon-192/512.png`, `apple-touch-icon.png`): J blan, kib oranj, fon ble fonse; si w chanje l, monte `?v=` nan manifest la
 - **Rezilta:** bwat `--jaune`
 - **Font:** Plus Jakarta Sans, gwo tit pwa 500
 
@@ -117,7 +117,7 @@ Tèm klè depi desanm 2026. Tout koulè yo se varyab nan `assets/css/global.css`
 
 ### Fòm app (telefon ak tablèt, anba 1024 px)
 - `assets/css/app.css` (chaje ak `media`, òdinatè pa wè l) + `assets/js/app.js`: ba anba, fèy, zouti resan, enstalasyon. Chak nouvo paj dwe gen blòk « Fòm app » ki nan `<head>` la ak `viewport-fit=cover`.
-- `manifest.webmanifest` + `sw.js`: enstalab, zouti ki deja louvri mache san entènèt. Si w chanje lojik `sw.js`, monte `CACHE` (`jenez-v3`...).
+- `manifest.webmanifest` + `sw.js`: enstalab, zouti ki deja louvri mache san entènèt. Si w chanje lojik `sw.js`, monte `CACHE` (`jenez-v4`...).
 
 ### Kanè kredi kliyan
 - `tools/finance/carnet-credit-client.html` + `assets/js/carnet-credit.js`: kliyan, kredi, peman, rapèl WhatsApp. Kle localStorage `jb-carnet-credit`, montan yo an santim.

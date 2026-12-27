@@ -1,8 +1,8 @@
 /* Zouti moun nan deja louvri yo mache san entènèt.
    Paj: rezo a anvan, men apre 1,5 segonn kopi ki nan telefòn nan parèt.
    /assets/: kopi a touswit, epi mizajou an dèyè. ?v= la (scripts/version.js) fè yon nouvo vèsyon parèt touswit. */
-const CACHE = 'jenez-v2';
-const BASE = ['/', '/assets/images/logo.svg', '/assets/images/icon-192.png'];
+const CACHE = 'jenez-v3';
+const BASE = ['/', '/assets/images/logo.svg', '/assets/images/icon-192.png?v=2'];
 const HORS_LIGNE = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hors ligne</title><style>body{display:grid;place-content:center;min-height:90vh;margin:0;padding:24px;text-align:center;font-family:system-ui,sans-serif;color:#111214;background:#FAFAFA}a{display:inline-block;margin-top:16px;padding:14px 22px;border-radius:10px;background:#111214;color:#fff;text-decoration:none}</style></head><body><h1>Pas de connexion</h1><p>Les outils que vous avez déjà ouverts fonctionnent sans internet.<br>Celui-ci doit être ouvert une première fois en ligne.</p><p><a href="/">Voir l'accueil</a></p></body></html>`;
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).then(() => self.skipWaiting())));
