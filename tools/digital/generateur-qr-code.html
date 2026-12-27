@@ -31,6 +31,7 @@
     .couleur { width: 100%; height: 44px; padding: 4px; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md); cursor: pointer; }
     .qr-resultat { max-width: 600px; margin: 24px auto 0; text-align: center; }
     .qr-resultat canvas { width: 256px; max-width: 100%; height: auto; border-radius: var(--radius-sm); image-rendering: pixelated; }
+    .qr-dense { padding: 10px 14px; margin-bottom: 16px; border-radius: var(--radius-md); background: var(--jaune); font-size: var(--text-sm); }
     .qr-contenu { font-size: var(--text-sm); color: var(--text-secondary); overflow-wrap: anywhere; margin: 12px 0 16px; white-space: pre-line; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   </style>
@@ -149,6 +150,7 @@
       <div id="qr-resultat" class="qr-resultat hidden" aria-live="polite">
         <canvas id="qr-canvas" role="img" aria-label="QR Code créé"></canvas>
         <p class="qr-contenu" id="qr-contenu"></p>
+        <p class="qr-dense hidden" id="qr-dense">Ce QR Code contient beaucoup de texte. Imprimez-le à 5 cm ou plus, ou raccourcissez le texte.</p>
         <div class="actions">
           <button class="btn btn-primary" id="btn-png" type="button">Télécharger PNG</button>
           <button class="btn btn-secondary" id="btn-svg" type="button">Télécharger SVG</button>
@@ -315,6 +317,7 @@
       canvas.width = canvas.height = module * (courant.matrice.size + 8);
       qrDraw(canvas.getContext('2d'), courant.matrice, 0, 0, canvas.width, couleur);
       $('qr-contenu').textContent = contenu[1];
+      $('qr-dense').classList.toggle('hidden', courant.matrice.size <= 69);
       $('qr-resultat').classList.remove('hidden');
       $('qr-resultat').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       trackEvent('tool_used', { tool_name: 'generateur_qr_code', type });
