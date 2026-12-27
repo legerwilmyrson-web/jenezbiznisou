@@ -4,17 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <!-- Kle modifikasyon an rete nan paj la: retire l nan adrès la anvan Google Analytics chaje -->
+  <script>
+    window.CLE_PAGE = location.hash.startsWith('#modifier=') ? location.hash.slice(10) : '';
+    if (window.CLE_PAGE) history.replaceState(null, '', location.pathname);
+  </script>
+
   <!-- ═══ SEO ═══ -->
   <title>Page de Liens Bio Gratuite | jenezbiznisou.online</title>
   <meta name="description"
-    content="Créez une page avec tous vos liens pour votre bio Instagram ou TikTok : WhatsApp, Facebook, boutique. Gratuit, sans compte à créer ni abonnement à payer.">
+    content="Créez une page avec votre photo et tous vos liens pour votre bio Instagram ou TikTok : WhatsApp, Facebook, boutique. Adresse courte, gratuite et sans compte.">
   <meta name="keywords" content="générateur de liens bio haïti, créer page linktree gratuit, liens réseaux sociaux bio, jenezbiznisou.online">
   <link rel="canonical" href="https://jenezbiznisou.online/tools/digital/generateur-linktree">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Générateur de Liens Bio Gratuit — jenezbiznisou.online">
-  <meta property="og:description" content="Créez une page avec tous vos liens pour votre bio Instagram ou TikTok : WhatsApp, Facebook, boutique. Gratuit, sans compte à créer ni abonnement à payer.">
+  <meta property="og:description" content="Créez une page avec votre photo et tous vos liens pour votre bio Instagram ou TikTok : WhatsApp, Facebook, boutique. Adresse courte, gratuite et sans compte.">
   <meta property="og:url" content="https://jenezbiznisou.online/tools/digital/generateur-linktree">
   <meta property="og:site_name" content="jenezbiznisou.online">
 
@@ -27,119 +33,46 @@
   <link rel="stylesheet" href="../../assets/css/global.css">
 
   <style>
-    .linktree-creator {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 30px;
-    }
-
+    .linktree-creator { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; align-items: start; }
     @media (min-width: 992px) {
-      .linktree-creator {
-        grid-template-columns: 1fr 400px;
-      }
+      .linktree-creator { grid-template-columns: minmax(0, 1fr) 380px; }
+      .preview-phone { position: sticky; top: 84px; }
     }
-
-    .links-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-top: 20px;
+    .photo-ligne { display: flex; align-items: center; gap: 16px; }
+    .photo-boutons { display: flex; flex-wrap: wrap; gap: 8px; }
+    .avatar { width: 80px; height: 80px; flex-shrink: 0; border-radius: 50%; object-fit: cover; background: var(--jaune); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; color: var(--encre); overflow: hidden; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .fichier { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .fichier:focus-visible + .photo-ligne label { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .adresse { display: flex; flex-wrap: wrap; align-items: stretch; }
+    .adresse .form-error { flex-basis: 100%; }
+    .adresse span:first-child { display: flex; align-items: center; padding: 0 10px; background: var(--bg-elevated); border: 1px solid var(--border); border-right: 0; border-radius: var(--radius-md) 0 0 var(--radius-md); font-size: var(--text-sm); color: var(--text-secondary); white-space: nowrap; }
+    .adresse input { border-radius: 0 var(--radius-md) var(--radius-md) 0; min-width: 0; flex: 1 1 0; }
+    .liens-titre { font-size: 1rem; margin: 28px 0 12px; }
+    .links-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px; }
+    .link-item { background: var(--bg-elevated); border: 1px solid var(--border); padding: 14px; border-radius: var(--radius-md); display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .link-item .form-group { margin: 0; }
+    .link-actions { display: flex; gap: 8px; }
+    .link-actions button { min-height: 40px; }
+    @media (min-width: 600px) {
+      .link-item { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+      .link-actions { grid-column: 1 / -1; }
     }
-
-    .link-item {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      padding: 16px;
-      border-radius: var(--radius-md);
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 12px;
-      align-items: end;
-    }
-
-    .preview-phone {
-      background: var(--bg-base);
-      width: 100%;
-      height: 600px;
-      border: 8px solid var(--encre);
-      border-radius: 40px;
-      overflow-y: auto;
-      position: sticky;
-      top: 20px;
-      display: flex;
-      flex-direction: column;
-      padding: 40px 20px;
-      color: var(--text-primary);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    .preview-profile {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .preview-avatar {
-      width: 80px;
-      height: 80px;
-      background: var(--jaune);
-      border-radius: 50%;
-      margin: 0 auto 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--encre);
-    }
-
-    .preview-links {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .preview-link-btn {
-      width: 100%;
-      padding: 14px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--ombre);
-      border-radius: 12px;
-      text-decoration: none;
-      color: var(--text-primary);
-      font-weight: 600;
-      text-align: center;
-      transition: background 0.2s;
-    }
-
-    .preview-link-btn:hover {
-      background: var(--bg-elevated);
-    }
-
-    .btn-remove {
-      background: rgba(198, 40, 40, 0.08);
-      color: var(--error);
-      border: none;
-      padding: 10px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .result-box {
-      margin-top: 30px;
-      padding: 20px;
-      background: var(--bg-surface);
-      border: 1px solid var(--success);
-      border-radius: var(--radius-lg);
-    }
-
-    .copy-group {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .hidden { display: none; }
+    .danger { color: var(--error); }
+    .actions { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; }
+    .result-box { margin-top: 24px; padding: 20px; background: var(--jaune); border-radius: var(--radius-lg); }
+    .result-box h2 { font-size: 1.125rem; margin: 0 0 14px; }
+    .result-box .form-label { margin-top: 14px; }
+    .copy-group { display: flex; gap: 8px; }
+    .copy-group input { min-width: 0; background: var(--bg-surface); }
+    .result-box p { font-size: var(--text-sm); margin: 8px 0 0; }
+    .preview-phone { background: var(--bg-base); min-height: 560px; border: 8px solid var(--encre); border-radius: 40px; display: flex; flex-direction: column; align-items: center; padding: 40px 18px 20px; text-align: center; }
+    .preview-phone .pre-nom { margin: 14px 0 0; font-size: 1.25rem; font-weight: 700; overflow-wrap: anywhere; max-width: 100%; }
+    .preview-phone .pre-bio { font-size: 0.9rem; color: var(--text-secondary); margin: 6px 0 0; overflow-wrap: anywhere; max-width: 100%; }
+    .preview-links { width: 100%; display: flex; flex-direction: column; gap: 12px; margin: 26px 0; }
+    .preview-link-btn { position: relative; padding: 14px 44px; background: var(--bg-surface); border: 1px solid var(--border); box-shadow: var(--ombre); border-radius: 16px; font-weight: 600; overflow-wrap: anywhere; }
+    .preview-link-btn img { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); }
+    .pre-pied { margin-top: auto; font-size: 0.75rem; color: var(--text-secondary); }
   </style>
 
   <!-- Google tag (gtag.js) -->
@@ -192,60 +125,70 @@
 
       <section class="tool-hero">
         <h1>Générateur de Liens Bio</h1>
-        <p>Regroupez WhatsApp, Facebook, votre boutique et vos autres liens sur une seule page à mettre dans votre bio.</p>
+        <p>Votre photo, WhatsApp, Facebook et votre boutique sur une seule page, avec une adresse courte à mettre dans votre bio.</p>
       </section>
 
       <div class="linktree-creator">
-        <div class="tool-card">
+        <form class="tool-card" id="bio-form" novalidate>
           <div class="form-group">
-            <label class="form-label">Nom du Profil</label>
-            <input class="form-input" type="text" id="prof-name" placeholder="Ex: Jean Tech" oninput="updatePreview()">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Courte Bio</label>
-            <input class="form-input" type="text" id="prof-bio" placeholder="Ex: Entrepreneur Digital en Haïti" oninput="updatePreview()">
-          </div>
-
-          <div style="margin-top: 30px;">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <h3 style="font-size: 1rem; margin: 0;">Mes Liens</h3>
-              <button class="btn btn-sm btn-secondary" onclick="addLink()">Ajouter un lien</button>
-            </div>
-            <div id="links-container" class="links-list">
-              <!-- Link items will be added here -->
+            <input class="fichier" type="file" id="photo" accept="image/*">
+            <div class="photo-ligne">
+              <div class="avatar" id="form-avatar" aria-hidden="true"></div>
+              <div class="photo-boutons">
+                <label class="btn btn-sm btn-secondary" for="photo">Choisir une photo</label>
+                <button class="btn btn-sm btn-ghost hidden" type="button" id="photo-retirer">Retirer</button>
+              </div>
             </div>
           </div>
-
-          <div style="margin-top: 40px;">
-            <button class="btn btn-primary btn-full" onclick="generateLink()">
-              Générer mon lien de bio
-            </button>
+          <div class="form-group">
+            <label class="form-label" for="prof-name">Nom du profil</label>
+            <input class="form-input" type="text" id="prof-name" maxlength="60" placeholder="Ex : Boutique Rose" autocomplete="organization">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prof-bio">Courte bio</label>
+            <input class="form-input" type="text" id="prof-bio" maxlength="160" placeholder="Ex : Robes et accessoires à Delmas 33">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prof-slug">Adresse de votre page</label>
+            <div class="adresse"><span>…/b/</span><input class="form-input" type="text" id="prof-slug" maxlength="30" placeholder="boutique-rose" autocapitalize="none" autocomplete="off" spellcheck="false"></div>
+            <p class="form-hint" id="slug-aide">Lettres, chiffres et tirets. Vous ne pourrez plus la changer ensuite.</p>
           </div>
 
-          <div id="link-result-container" class="result-box hidden">
-            <p style="font-size: 0.85rem; font-weight: 700; color: var(--success); margin-bottom: 8px;">Votre lien est prêt !</p>
+          <h2 class="liens-titre">Mes liens</h2>
+          <div id="links-container" class="links-list"></div>
+          <button class="btn btn-sm btn-secondary" type="button" id="ajouter">Ajouter un lien</button>
+
+          <div class="actions">
+            <button class="btn btn-primary btn-full" type="submit" id="envoyer">Créer ma page</button>
+            <button class="btn btn-ghost btn-full danger hidden" type="button" id="supprimer">Supprimer ma page</button>
+            <p class="form-hint">Votre photo et vos liens seront publics et gardés sur nos serveurs jusqu'à ce que vous les supprimiez. <a href="/politique-confidentialite.html">Confidentialité</a></p>
+          </div>
+
+          <div id="resultat" class="result-box hidden" role="status">
+            <h2 id="res-titre"></h2>
+            <label class="form-label" for="res-lien">Votre lien, à mettre dans votre bio</label>
             <div class="copy-group">
-              <input type="text" id="generated-link" class="form-input" readonly>
-              <button class="btn btn-primary" style="min-width: 80px;" onclick="copyLink(this)">Copier</button>
+              <input type="text" id="res-lien" class="form-input" readonly>
+              <button class="btn btn-primary" type="button" id="copier-lien">Copier</button>
             </div>
-            <p style="font-size: 0.75rem; margin-top: 10px; opacity: 0.7;">Astuce : Vous pouvez utiliser un raccourcisseur (ex: Bitly) si vous trouvez le lien trop long.</p>
+            <p><a id="res-ouvrir" target="_blank" rel="noopener">Voir ma page</a></p>
+            <div id="res-secret">
+              <label class="form-label" for="res-cle">Votre lien secret, pour modifier ou supprimer la page</label>
+              <div class="copy-group">
+                <input type="text" id="res-cle" class="form-input" readonly>
+                <button class="btn btn-secondary" type="button" id="copier-cle">Copier</button>
+              </div>
+              <p><strong>Gardez-le maintenant.</strong> Il ne sera plus affiché, et sans lui vous ne pourrez plus modifier la page. Ne le partagez avec personne.</p>
+            </div>
           </div>
-        </div>
+        </form>
 
-        <div class="preview-area">
-          <div class="preview-phone">
-            <div class="preview-profile">
-              <div class="preview-avatar" id="pre-avatar">J</div>
-              <h3 id="pre-name" style="margin: 0; font-size: 1.25rem;">Jean Tech</h3>
-              <p id="pre-bio" style="font-size: 0.9rem; opacity: 0.7; margin: 8px 0 0;">Entrepreneur Digital en Haïti</p>
-            </div>
-            <div class="preview-links" id="pre-links">
-              <!-- Links preview here -->
-            </div>
-            <div style="margin-top: auto; text-align: center; font-size: 0.7rem; color: var(--text-muted);">
-              Créé avec jenezbiznisou.online
-            </div>
-          </div>
+        <div class="preview-phone" aria-label="Aperçu de votre page" role="img">
+          <div class="avatar" id="pre-avatar"></div>
+          <p class="pre-nom" id="pre-name"></p>
+          <p class="pre-bio" id="pre-bio"></p>
+          <div class="preview-links" id="pre-links"></div>
+          <p class="pre-pied">Aperçu</p>
         </div>
       </div>
 
@@ -255,9 +198,10 @@
 
         <h2>Comment créer votre page ?</h2>
         <ul>
-          <li>Entrez le nom de votre entreprise et une courte bio.</li>
+          <li>Choisissez une photo, puis entrez le nom de votre entreprise et une courte bio.</li>
           <li>Ajoutez vos liens un par un. L'aperçu se met à jour pendant que vous écrivez.</li>
-          <li>Générez le lien, copiez-le et collez-le dans votre profil.</li>
+          <li>Choisissez une adresse courte, créez la page et collez son lien dans votre profil.</li>
+          <li>Gardez le lien secret : il sert à modifier ou à supprimer la page.</li>
         </ul>
 
         <h2>Quels liens mettre en premier ?</h2>
@@ -271,7 +215,8 @@
         <p>Quatre ou cinq liens suffisent. Au-delà, le visiteur hésite et repart.</p>
 
         <h2>Ce qu'il faut savoir avant de publier</h2>
-        <p>Toutes les informations sont écrites dans le lien lui-même, c'est pourquoi il est long. Il n'y a pas de compte à créer, mais il n'y a pas non plus de modification à distance : si vous changez un élément, générez un nouveau lien et remplacez l'ancien dans votre profil. Toute personne qui a le lien peut lire la page. N'y mettez donc que des informations publiques, jamais une adresse personnelle ou un numéro que vous voulez garder privé.</p>
+        <p>Votre page reste en ligne à la même adresse. Vous pouvez changer la photo, le texte ou les liens avec votre lien secret, sans toucher à votre bio Instagram. Une modification peut prendre une minute à apparaître partout. Toute personne qui a le lien peut lire la page : n'y mettez que des informations publiques, jamais une adresse personnelle ou un numéro que vous voulez garder privé.</p>
+        <p>Les pages créées avec l'ancienne version, au lien très long, continuent de fonctionner.</p>
       </section>
     </div>
   </main>
@@ -295,124 +240,247 @@
 
   <script src="../../assets/js/global.js" defer></script>
   <script>
-    let links = [
-      { label: 'WhatsApp', url: 'https://wa.me/50932000000' },
-      { label: 'Facebook', url: 'https://facebook.com/' }
-    ];
+    const $ = id => document.getElementById(id);
+    const SITE = location.origin;
+    let links = [{ label: 'WhatsApp', url: '' }, { label: 'Facebook', url: '' }];
+    let photo;              // undefined = pa chanje, null = retire, string = nouvo JPEG base64
+    let photoUrl = '';      // sa apèsi a montre
+    let edition = null;     // { nom, cle } lè moun nan louvri lyen sekrè li
+    let slugTouche = false;
 
-    function addLink() {
-      links.push({ label: 'Nouveau lien', url: 'https://' });
-      renderForm();
-      updatePreview();
-    }
+    /* ─── Lyen ─── */
 
-    function removeLink(index) {
-      links.splice(index, 1);
-      renderForm();
-      updatePreview();
-    }
-
-    function updateLink(index, field, value) {
-      links[index][field] = value;
-      updatePreview();
-    }
-
-    // "facebook.com/x" tounen "https://facebook.com/x"; "javascript:" ak lòt pwotokòl pa pase
+    // "facebook.com/x" ak "3712-3456" vin bon lyen; "javascript:" ak lòt pwotokòl pa pase
     function nettoyerUrl(url) {
       const u = url.trim();
+      if (/^\+?[\d\s().-]{8,20}$/.test(u)) {
+        const n = u.replace(/\D/g, '');
+        if (n.length >= 8 && n.length <= 15) return 'https://wa.me/' + (n.length === 8 ? '509' + n : n);
+      }
       if (/^(https?:\/\/.|mailto:.|tel:.)/i.test(u)) return u;
+      if (/^[^\s@:\/]+@[^\s@:\/]+\.[a-z]{2,}$/i.test(u)) return 'mailto:' + u;
       return /^[^\s:\/]+\.[^\s]+$/.test(u) && !/^[a-z]+:(?!\d)/i.test(u) ? 'https://' + u : '';
     }
 
-    const echapper = t => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    const RESEAUX = [
+      ['whatsapp', /(^|\.)(wa\.me|whatsapp\.com)$/], ['facebook', /(^|\.)(facebook\.com|fb\.com|fb\.me)$/],
+      ['instagram', /(^|\.)instagram\.com$/], ['tiktok', /(^|\.)tiktok\.com$/],
+      ['youtube', /(^|\.)(youtube\.com|youtu\.be)$/], ['telegram', /(^|\.)(t\.me|telegram\.me)$/],
+      ['linkedin', /(^|\.)linkedin\.com$/], ['x', /(^|\.)(x\.com|twitter\.com)$/]
+    ];
+    function reseau(url) {
+      try {
+        const u = new URL(nettoyerUrl(url));
+        const r = /^https?:$/.test(u.protocol) && RESEAUX.find(([, hote]) => hote.test(u.hostname));
+        return r ? r[0] : '';
+      } catch { return ''; }
+    }
 
     function renderForm() {
-      const container = document.getElementById('links-container');
-      container.innerHTML = '';
-      links.forEach((link, i) => {
-        const div = document.createElement('div');
-        div.className = 'link-item';
-        div.innerHTML = `
-          <div class="form-group" style="margin:0;">
-            <label class="form-label" style="font-size: 0.7rem;">Nom</label>
-            <input class="form-input" type="text" value="${echapper(link.label)}" oninput="updateLink(${i}, 'label', this.value)">
+      $('links-container').innerHTML = links.map((l, i) => `
+        <div class="link-item">
+          <div class="form-group"><label class="form-label" for="l-nom-${i}">Nom du bouton</label>
+            <input class="form-input" type="text" id="l-nom-${i}" maxlength="60" data-i="${i}" data-champ="label" value="${escapeHtml(l.label)}" placeholder="Ex : Ma boutique"></div>
+          <div class="form-group"><label class="form-label" for="l-url-${i}">Lien ou numéro WhatsApp</label>
+            <input class="form-input" type="text" id="l-url-${i}" maxlength="500" data-i="${i}" data-champ="url" value="${escapeHtml(l.url)}" placeholder="Ex : facebook.com/maboutique" inputmode="url" autocapitalize="none"></div>
+          <div class="link-actions">
+            <button class="btn btn-sm btn-ghost" type="button" data-i="${i}" data-action="monter" ${i ? '' : 'disabled'}>Monter</button>
+            <button class="btn btn-sm btn-ghost danger" type="button" data-i="${i}" data-action="retirer">Retirer</button>
           </div>
-          <div class="form-group" style="margin:0;">
-            <label class="form-label" style="font-size: 0.7rem;">URL</label>
-            <input class="form-input" type="text" value="${echapper(link.url)}" oninput="updateLink(${i}, 'url', this.value)">
-          </div>
-          <button class="btn-remove" onclick="removeLink(${i})">Supprimer</button>
-        `;
-        container.appendChild(div);
-      });
+        </div>`).join('');
+      $('ajouter').disabled = links.length >= 15;
     }
 
     function updatePreview() {
-      const name = document.getElementById('prof-name').value || 'Votre Nom';
-      const bio = document.getElementById('prof-bio').value || 'Votre Bio';
-      
-      document.getElementById('pre-name').textContent = name;
-      document.getElementById('pre-bio').textContent = bio;
-      document.getElementById('pre-avatar').textContent = name.charAt(0).toUpperCase();
-
-      const preLinks = document.getElementById('pre-links');
-      preLinks.innerHTML = '';
-      links.forEach(link => {
-        const a = document.createElement('a');
-        a.href = nettoyerUrl(link.url) || '#';
-        a.target = '_blank';
-        a.className = 'preview-link-btn';
-        a.textContent = link.label;
-        preLinks.appendChild(a);
+      const nom = $('prof-name').value.trim() || 'Votre nom';
+      $('pre-name').textContent = nom;
+      $('pre-bio').textContent = $('prof-bio').value.trim();
+      ['pre-avatar', 'form-avatar'].forEach(id => {
+        $(id).textContent = photoUrl ? '' : [...nom][0].toUpperCase();
+        if (photoUrl) { const img = new Image(); img.src = photoUrl; img.alt = ''; $(id).append(img); }
       });
+      $('photo-retirer').classList.toggle('hidden', !photoUrl);
+      $('pre-links').innerHTML = links.filter(l => l.label.trim()).map(l => {
+        const r = reseau(l.url);
+        return `<div class="preview-link-btn">${r ? `<img src="/assets/images/reseaux/${r}.svg" width="22" height="22" alt="">` : ''}${escapeHtml(l.label)}</div>`;
+      }).join('');
     }
 
-    function generateLink() {
-      const name = document.getElementById('prof-name').value;
-      const bio = document.getElementById('prof-bio').value;
+    /* ─── Foto: koupe an kare, redui, epi retounen JPEG base64 (sa retire kote foto a te pran) ─── */
 
-      if (!name) {
-        alert("Veuillez entrer au moins un nom de profil.");
-        return;
-      }
-
-      const data = {
-        name: name,
-        bio: bio,
-        links: links.map(l => ({ label: l.label.trim(), url: nettoyerUrl(l.url) })).filter(l => l.label && l.url)
-      };
-
-      // Base64 Encode with UTF-8 support
-      const jsonStr = JSON.stringify(data);
-      const base64 = btoa(unescape(encodeURIComponent(jsonStr)));
-      
-      const finalLink = `https://jenezbiznisou.online/bio.html?d=${encodeURIComponent(base64)}`;
-      
-      document.getElementById('link-result-container').classList.remove('hidden');
-      document.getElementById('generated-link').value = finalLink;
-      document.getElementById('link-result-container').scrollIntoView({ behavior: 'smooth' });
-
-      if (window.trackEvent) {
-        trackEvent('tool_used', { tool_name: 'generateur_linktree_link' });
-      }
+    async function preparerPhoto(fichier) {
+      const url = URL.createObjectURL(fichier);
+      try {
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        const cote = Math.min(img.naturalWidth, img.naturalHeight);
+        const c = document.createElement('canvas');
+        c.width = c.height = 400;
+        const x = c.getContext('2d');
+        x.fillStyle = '#fff';
+        x.fillRect(0, 0, 400, 400);
+        x.drawImage(img, (img.naturalWidth - cote) / 2, (img.naturalHeight - cote) / 2, cote, cote, 0, 0, 400, 400);
+        for (let q = 0.86; q > 0.2; q -= 0.12) {
+          const d = c.toDataURL('image/jpeg', q);
+          if (d.length < 76000) return d;   // anviwon 55 KB
+        }
+        throw new Error('lourd');
+      } finally { URL.revokeObjectURL(url); }
     }
 
-    function copyLink(btn) {
-      const input = document.getElementById('generated-link');
-      navigator.clipboard.writeText(input.value).then(() => {
-        const originalText = btn.innerText;
-        btn.innerText = "Copié !";
-        btn.style.background = "#0B7A3F";
-        setTimeout(() => {
-          btn.innerText = originalText;
-          btn.style.background = "";
-        }, 2000);
+    /* ─── API ─── */
+
+    async function api(methode, chemin, corps, cle) {
+      const headers = {};
+      if (corps) headers['Content-Type'] = 'application/json';
+      if (cle) headers.Authorization = 'Bearer ' + cle;
+      let r;
+      try { r = await fetch('/api/bio' + chemin, { method: methode, headers, body: corps && JSON.stringify(corps) }); }
+      catch { throw new Error('Connexion impossible. Vérifiez votre Internet et réessayez.'); }
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw Object.assign(new Error(d.erreur || 'Le service ne répond pas. Réessayez plus tard.'), { statut: r.status });
+      return d;
+    }
+
+    const enSlug = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30).replace(/-+$/, '');
+
+    async function envoyer() {
+      const form = $('bio-form');
+      clearErrors(form);
+      if (!$('prof-name').value.trim()) return showInputError($('prof-name'), 'Entrez un nom de profil.');
+      const slug = edition ? edition.nom : enSlug($('prof-slug').value);
+      if (!edition) {
+        $('prof-slug').value = slug;
+        if (slug.length < 3) return showInputError($('prof-slug'), 'Il faut au moins 3 lettres ou chiffres.');
+      }
+      const liens = [];
+      for (let i = 0; i < links.length; i++) {
+        const label = links[i].label.trim(), brut = links[i].url.trim();
+        if (!brut) continue;   // yon bouton san lyen pa pibliye
+        if (!label) return showInputError($('l-nom-' + i), 'Donnez un nom à ce bouton.');
+        const url = nettoyerUrl(brut);
+        if (!url) return showInputError($('l-url-' + i), 'Ce lien n\'est pas valide.');
+        liens.push({ label, url });
+      }
+      if (!liens.length) return links.length ? showInputError($('l-url-0'), 'Ajoutez au moins un lien.') : showToast('Ajoutez au moins un lien.', 'error');
+
+      const corps = { nomProfil: $('prof-name').value, bio: $('prof-bio').value, liens };
+      if (photo !== undefined) corps.photo = photo;
+      const btn = $('envoyer');
+      btn.disabled = true;
+      try {
+        if (edition) {
+          await api('PUT', '/' + edition.nom, corps, edition.cle);
+          resultat('Page mise à jour', edition.nom);
+        } else {
+          const r = await api('POST', '', { ...corps, nom: slug });
+          edition = { nom: r.nom, cle: r.cle };
+          modeEdition();
+          resultat('Votre page est en ligne', r.nom, r.cle);
+          trackEvent('tool_used', { tool_name: 'generateur_liens_bio' });
+        }
+        photo = undefined;
+      } catch (e) {
+        if (e.statut === 409) showInputError($('prof-slug'), e.message);
+        else showToast(e.message, 'error', 6000);
+      } finally { btn.disabled = false; }
+    }
+
+    function resultat(titre, nom, cle) {
+      $('res-titre').textContent = titre;
+      $('res-lien').value = SITE + '/b/' + nom;
+      $('res-ouvrir').href = '/b/' + nom;
+      if (cle) $('res-cle').value = SITE + location.pathname + '#modifier=' + nom + '.' + cle;
+      $('res-secret').classList.toggle('hidden', !$('res-cle').value);
+      $('resultat').classList.remove('hidden');
+      $('resultat').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function modeEdition() {
+      $('prof-slug').value = edition.nom;
+      $('prof-slug').disabled = true;
+      $('slug-aide').textContent = 'L\'adresse ne change pas.';
+      $('envoyer').textContent = 'Enregistrer les changements';
+      $('supprimer').classList.remove('hidden');
+    }
+
+    async function ouvrirEdition() {
+      const [nom, cle] = window.CLE_PAGE.split('.');
+      if (!nom || !cle) return;
+      try {
+        const d = await api('GET', '/' + encodeURIComponent(nom), null, cle);
+        edition = { nom, cle };
+        $('prof-name').value = d.nomProfil;
+        $('prof-bio').value = d.bio;
+        links = d.liens;
+        photoUrl = d.photo ? 'data:image/jpeg;base64,' + d.photo : '';
+        modeEdition();
+        renderForm();
+        updatePreview();
+        showToast('Vous modifiez votre page.', 'info');
+      } catch (e) { showToast(e.message, 'error', 8000); }
+    }
+
+    /* ─── Evènman ─── */
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderForm();
+      updatePreview();
+      if (window.CLE_PAGE) ouvrirEdition();
+
+      $('bio-form').addEventListener('submit', e => { e.preventDefault(); envoyer(); });
+      $('prof-name').addEventListener('input', () => {
+        if (!slugTouche && !edition) $('prof-slug').value = enSlug($('prof-name').value);
+        updatePreview();
       });
-    }
+      $('prof-bio').addEventListener('input', updatePreview);
+      $('prof-slug').addEventListener('input', () => { slugTouche = true; });
+      $('prof-slug').addEventListener('change', () => { $('prof-slug').value = enSlug($('prof-slug').value); });
 
-    // Init
-    renderForm();
-    updatePreview();
+      $('links-container').addEventListener('input', e => {
+        links[e.target.dataset.i][e.target.dataset.champ] = e.target.value;
+        updatePreview();
+      });
+      $('links-container').addEventListener('click', e => {
+        const b = e.target.closest('[data-action]');
+        if (!b) return;
+        const i = Number(b.dataset.i);
+        if (b.dataset.action === 'retirer') links.splice(i, 1);
+        else [links[i - 1], links[i]] = [links[i], links[i - 1]];
+        renderForm();
+        updatePreview();
+      });
+      $('ajouter').addEventListener('click', () => {
+        links.push({ label: '', url: '' });
+        renderForm();
+        $('l-nom-' + (links.length - 1)).focus();
+      });
+
+      $('photo').addEventListener('change', async () => {
+        const f = $('photo').files[0];
+        $('photo').value = '';
+        if (!f) return;
+        try {
+          photoUrl = await preparerPhoto(f);
+          photo = photoUrl.split(',')[1];
+          updatePreview();
+        } catch { showToast('Cette photo ne s\'ouvre pas. Essayez un fichier JPG ou PNG.', 'error', 6000); }
+      });
+      $('photo-retirer').addEventListener('click', () => { photo = null; photoUrl = ''; updatePreview(); });
+
+      $('supprimer').addEventListener('click', async () => {
+        if (!confirm('Supprimer cette page ? Son lien ne marchera plus, et vous ne pourrez pas la récupérer.')) return;
+        try {
+          await api('DELETE', '/' + edition.nom, null, edition.cle);
+          alert('Page supprimée.');
+          location.reload();
+        } catch (e) { showToast(e.message, 'error', 6000); }
+      });
+
+      $('copier-lien').addEventListener('click', e => copyToClipboard($('res-lien').value, e.currentTarget));
+      $('copier-cle').addEventListener('click', e => copyToClipboard($('res-cle').value, e.currentTarget));
+    });
   </script>
 </body>
 </html>

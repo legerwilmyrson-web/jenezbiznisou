@@ -1,13 +1,23 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "jenezbiznisou",
+  "main": "worker/bio.js",
   "compatibility_date": "2026-05-06",
   "observability": {
     "enabled": true
   },
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/b/*", "/api/*"]
   },
+  "kv_namespaces": [
+    { "binding": "BIO", "id": "4fc8793af60b4b7d84e77f5e4098f6a0" }
+  ],
+  "ratelimits": [
+    { "name": "LIMITE_ECRITURE", "namespace_id": "3201", "simple": { "limit": 6, "period": 60 } },
+    { "name": "LIMITE_LECTURE", "namespace_id": "3202", "simple": { "limit": 30, "period": 60 } }
+  ],
   "compatibility_flags": [
     "nodejs_compat"
   ]

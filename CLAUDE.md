@@ -36,7 +36,7 @@ AdSense:   Google AdSense (apre lancement)
 ### ❌ ENTÈDI
 - Pa itilize okenn framework (React, Vue, Angular, Next.js)
 - Pa itilize npm/node pou production
-- Pa itilize backend server (tout logic = client-side JavaScript)
+- Pa itilize backend server (tout logic = client-side JavaScript). Sèl eksepsyon: `generateur-linktree` (gade "Paj lyen bio")
 - Pa itilize localStorage pou done sensitif
 
 ---
@@ -96,6 +96,13 @@ Tèm klè depi desanm 2026. Tout koulè yo se varyab nan `assets/css/global.css`
 - **Lò mak la** `--or` #F5A623: fon sèlman. Pou tèks: `--or-texte` #9A5B00 (kontras)
 - **Rezilta:** bwat `--jaune`
 - **Font:** Plus Jakarta Sans, gwo tit pwa 500
+
+### Paj lyen bio (sèl tool ki gen depo)
+- `worker/bio.js` = Cloudflare Worker pou `/b/<nom>` (paj piblik) ak `/api/bio`. Rès sit la rete fichye estatik.
+- Depo KV `jenezbiznisou-bio` (binding `BIO`): kle `page:<nom>`. Siyalman yo se kle `signalement:<nom>`.
+- Pou retire yon move paj: Cloudflare → Storage → KV → `jenezbiznisou-bio` → efase kle `page:<nom>`.
+- Limit gratis: 1 000 anrejistreman pa jou, 1 GB. Kle sekrè moun yo pa sere an klè (SHA-256 sèlman).
+- `bio.html` rete pou ansyen lyen long yo (`?d=`). Pa efase l.
 
 ### Prensip Design
 - Mobile-first TOUJOU
