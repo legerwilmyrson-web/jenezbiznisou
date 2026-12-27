@@ -113,7 +113,7 @@ function copyToClipboard(text, btn = null) {
   }
 
   showToast('Kopye nan clipboard!', 'success');
-  trackEvent('result_copied', { text: text.substring(0, 50) });
+  trackEvent('result_copied', { page: window.location.pathname });
 }
 
 /**

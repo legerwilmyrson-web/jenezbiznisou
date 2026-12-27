@@ -1,0 +1,15 @@
+# Fichye ki pa dwe janm pibliye sou sit la (menm sentaks ak .gitignore)
+.git
+.gitignore
+.claude
+.wrangler
+.dev.vars*
+.env*
+node_modules
+wrangler.jsonc
+/skills
+*.md
+/seo_report.txt
+/temp.html
+/template-tool.html
+/demo-design.html
