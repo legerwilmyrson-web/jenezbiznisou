@@ -124,6 +124,10 @@ Tèm klè depi desanm 2026. Tout koulè yo se varyab nan `assets/css/global.css`
 - Eksepsyon ke pwopriyetè a dakò (desanm 2026): non ak dèt kliyan yo nan localStorage. Yo pa janm ale sou sèvè ni nan Analytics.
 - Si w chanje fòma done yo, `lireCarnet()` dwe toujou li ansyen kanè ak ansyen kopi yo.
 
+### Guide (`/guide` ak PDF la)
+- Tèks la nan `scripts/guide_donnees.py`. Apre chanjman: `python scripts/guide.py`, epi `node scripts/version.js`. Li fè `guide.html` ak `assets/guide-jenezbiznisou.pdf`: pa modifye 2 fichye sa yo alamen.
+- Nouvo zouti = nouvo antre nan guide la. Script la kanpe si yon zouti akèy la manke, oswa si yon non bouton ant « » pa sou paj zouti a.
+
 ### Vitès (moun ki gen move koneksyon)
 - **Anvan chak push:** `node scripts/version.js`. Li mete `?v=` sou CSS ak JS yo; san sa, moun ka wè ansyen vèsyon an.
 - Anyen pa chaje soti sou lòt sit, sof Google Analytics (2,5 segonn apre paj la fin parèt). Font nan `assets/fonts/`, modil yo nan `assets/js/vendor/`. Si w mete yon modil ajou, chanje non fichye a.

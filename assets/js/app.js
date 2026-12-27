@@ -109,7 +109,7 @@
         history.replaceState(null, '', '/'); scrollTo(0, 0);
       } else if (a.dataset.a === 'recherche' && champ) { e.preventDefault(); chercher(); }
       else if (a.dataset.a === 'categories') {
-        ouvrir('Catégories', `<div class="app-cats">${Object.entries(CATEGORIES).map(([c, [n, d]]) => `<a href="/#${c}"><span class="app-tuile" data-c="${c}">${icone(d)}</span>${n}</a>`).join('')}</div>${installable() ? '<button type="button" class="btn btn-primary" data-installer>Installer l\'application</button>' : ''}`);
+        ouvrir('Catégories', `<div class="app-cats">${Object.entries(CATEGORIES).map(([c, [n, d]]) => `<a href="/#${c}"><span class="app-tuile" data-c="${c}">${icone(d)}</span>${n}</a>`).join('')}</div><a class="btn btn-ghost" href="/guide">Guide d\'utilisation</a>${installable() ? '<button type="button" class="btn btn-primary" data-installer>Installer l\'application</button>' : ''}`);
         feuille.querySelector('[data-installer]')?.addEventListener('click', installer);
       } else if (a.dataset.a === 'recents') {
         const liste = recents();

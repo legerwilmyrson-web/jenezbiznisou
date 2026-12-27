@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- ═══ SEO ═══ -->
+  <title>Guide d'utilisation des 42 outils | jenezbiznisou.online</title>
+  <meta name="description" content="Mode d&#x27;emploi de chaque outil de jenezbiznisou.online : facture, reçu, carnet de crédit, codes-barres, PDF et plus. À lire en ligne ou à télécharger en PDF.">
+  <meta name="keywords" content="confidentialité, privacy policy, haïti, jenezbiznisou.online">
+  <link rel="canonical" href="https://jenezbiznisou.online/guide">
+
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/global.css?v=8851baab">
+
+  <style>
+    .guide .tool-hero .btn { margin-top: 20px; }
+    .guide .poids { margin-top: 8px; font-size: var(--text-sm); }
+    .chercher { max-width: 560px; margin: 0 auto 16px; }
+    .sommaire { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 40px; }
+    .sommaire a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-card); color: var(--text-primary); font-size: var(--text-sm); font-weight: 600; text-decoration: none; }
+    .sommaire a:hover { border-color: var(--border-hover); }
+    .partie { margin-bottom: 56px; scroll-margin-top: 84px; }
+    .partie h2 { font-size: var(--text-3xl); font-weight: 500; margin: 0 0 6px; }
+    .intro h2 { margin-bottom: 20px; }
+    .partie-sous { color: var(--text-secondary); margin: 0 0 20px; }
+    .fiches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; align-items: start; }
+    .fiche { min-width: 0; padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-card); scroll-margin-top: 84px; }
+    .fiche:target { border-color: var(--accent); }
+    .fiche h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: var(--text-xl); }
+    .fiche .no { flex: none; display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 6px; border-radius: 9px; background: var(--jaune); font-size: var(--text-sm); }
+    .fiche p { margin: 0; color: var(--text-secondary); }
+    .fiche ol { margin: 14px 0; padding-left: 22px; list-style: decimal; }
+    .fiche li { margin-bottom: 6px; padding-left: 4px; }
+    .fiche img { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 0 14px; border: 1px solid var(--border); border-radius: var(--radius-md); }
+    .fiche .conseil { padding: 12px 14px; border-radius: var(--radius-md); background: var(--tuile); font-size: var(--text-sm); color: var(--text-primary); }
+    .fiche .ouvrir a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-weight: 600; }
+    .paires { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 32px; }
+    .paires h3 { margin: 0 0 6px; font-size: var(--text-lg); }
+    .paires p { margin: 0; color: var(--text-secondary); }
+    .guide table { width: 100%; border-collapse: collapse; }
+    .guide th, .guide td { padding: 12px 0; border-top: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .guide th { width: 45%; padding-right: 16px; font-weight: 600; }
+    .guide td a { display: inline-block; padding: 2px 0; }
+    .note-vide { text-align: center; margin-bottom: 40px; }
+  </style>
+
+  <!-- Google tag (gtag.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-8ZE70LH5G8');
+    // Analytics chaje apre paj la fin parèt: li pa dwe ralanti moun ki gen move koneksyon
+    addEventListener('load', () => setTimeout(() => { const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-8ZE70LH5G8'; document.head.append(s); }, 2500));
+  </script>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:title" content="Guide d&#x27;utilisation des 42 outils">
+  <meta property="og:url" content="https://jenezbiznisou.online/guide">
+  <meta property="og:image" content="https://jenezbiznisou.online/assets/images/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fòm app (telefon ak tablèt) -->
+  <meta name="theme-color" content="#FAFAFA">
+  <meta name="apple-mobile-web-app-title" content="jenezbiznisou">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/css/app.css?v=b98d6e53" media="screen and (max-width: 1023px)">
+  <script src="/assets/js/app.js?v=23625e42" defer></script>
+</head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <header>
+    <nav class="navbar" role="navigation" aria-label="Navigation principale">
+      <div class="container">
+        <a href="/" class="navbar-logo"><img src="/assets/images/logo.svg" alt="jenezbiznisou" width="161" height="34"></a>
+
+        <ul class="navbar-links" role="list">
+          <li><a href="/#finance">Finance</a></li>
+          <li><a href="/#documents">Documents</a></li>
+          <li><a href="/#pdf">PDF</a></li>
+          <li><a href="/#startup">Startup</a></li>
+          <li><a href="/#digital">Digital</a></li>
+          <li><a href="/#ia">IA</a></li>
+          <li><a href="/guide">Guide</a></li>
+        </ul>
+
+        <button class="navbar-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 12h18M3 6h18M3 18h18" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" role="menu" aria-label="Menu mobile">
+      <a href="/#finance" role="menuitem">Finance</a>
+      <a href="/#documents" role="menuitem">Documents</a>
+      <a href="/#pdf" role="menuitem">PDF</a>
+      <a href="/#startup" role="menuitem">Startup</a>
+      <a href="/#digital" role="menuitem">Digital</a>
+      <a href="/#ia" role="menuitem">IA</a>
+      <a href="/guide" role="menuitem">Guide</a>
+      <a href="https://kolonih.com" target="_blank" rel="noopener" role="menuitem">Kolonih.com</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container guide">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">Guide</span>
+      </nav>
+      <section class="tool-hero">
+        <h1>Guide d'utilisation</h1>
+        <p>Le mode d'emploi des 42 outils, un par un.</p>
+        <a class="btn btn-primary" href="/assets/guide-jenezbiznisou.pdf" download id="btn-guide">Télécharger le guide en PDF</a>
+        <p class="poids">18 pages, 956 Ko</p>
+      </section>
+
+      <div class="form-group chercher">
+        <label class="form-label" for="cherche">Chercher un outil</label>
+        <input class="form-input" type="search" id="cherche" placeholder="Ex : facture, dette, photo" autocomplete="off">
+      </div>
+      <nav class="sommaire" aria-label="Sections du guide"><a href="#finance">Finance</a><a href="#documents">Documents</a><a href="#pdf">PDF</a><a href="#startup">Startup</a><a href="#digital">Digital</a><a href="#ia">IA</a><a href="#problemes">Problèmes courants</a></nav>
+      <p class="note-vide hidden" id="vide">Aucun outil ne correspond. Essayez un autre mot.</p>
+
+      <section class="partie intro">
+        <h2>Avant de commencer</h2>
+        <div class="paires"><div><h3>Sans compte et gratuit</h3><p>Ouvrez un outil et servez-vous-en tout de suite. Il n'y a pas d'inscription.</p></div><div><h3>Vos données restent chez vous</h3><p>Les calculs, les factures et les PDF sont faits dans votre navigateur. Rien n'est envoyé sur un serveur. Une seule exception : la page de liens bio, qui doit être en ligne pour que vos clients la voient.</p></div><div><h3>Téléchargez avant de fermer</h3><p>La plupart des outils ne gardent pas ce que vous écrivez. Une facture non téléchargée est perdue quand vous fermez la page. Le carnet de crédit, les codes-barres et la skill IA gardent votre travail sur l'appareil, mais faites-en une copie.</p></div><div><h3>Installer l&#x27;application</h3><p>Sur Android, ouvrez le site dans Chrome, puis le menu ⋮ et « Installer l'application » ou « Ajouter à l'écran d'accueil ». Sur iPhone, ouvrez-le dans Safari, touchez Partager, puis « Sur l'écran d'accueil ».</p></div><div><h3>Travailler sans internet</h3><p>Un outil déjà ouvert une fois avec internet s'ouvre ensuite sans connexion. La page de liens bio a toujours besoin d'internet.</p></div><div><h3>Bien imprimer</h3><p>Dans la fenêtre d'impression, choisissez « Taille réelle » ou 100 %, surtout pour les étiquettes et les cartes de visite. « Ajuster à la page » change les dimensions.</p></div></div>
+      </section>
+      <section class="partie intro">
+        <h2>Quel outil pour quel besoin ?</h2>
+        <table><tr><th scope="row">Fixer le prix d&#x27;un article</th><td><a href="#calculateur-prix-vente">Prix de vente</a>, <a href="#calculateur-marge">Marge</a></td></tr><tr><th scope="row">Savoir si je gagne de l&#x27;argent</th><td><a href="#calculateur-benefice">Bénéfice net</a>, <a href="#calculateur-seuil-rentabilite">Seuil de rentabilité</a>, <a href="#tracker-depenses">Suivi des dépenses</a></td></tr><tr><th scope="row">Suivre les clients qui me doivent</th><td><a href="#carnet-credit-client">Carnet de crédit client</a></td></tr><tr><th scope="row">Répondre à une demande de prix</th><td><a href="#generateur-devis">Devis</a>, <a href="#generateur-proforma">Facture proforma</a></td></tr><tr><th scope="row">Facturer et prouver un paiement</th><td><a href="#generateur-facture">Facture</a>, <a href="#generateur-recu">Reçu</a></td></tr><tr><th scope="row">Préparer un dossier pour la banque</th><td><a href="#generateur-business-plan">Business plan</a>, <a href="#fusionner-pdf">Fusionner des PDF</a>, <a href="#numeroter-pdf">Numéroter les pages</a></td></tr><tr><th scope="row">Envoyer un document trop lourd</th><td><a href="#compresser-pdf">Compresser un PDF</a>, <a href="#compresseur-image">Compresseur d&#x27;image</a></td></tr><tr><th scope="row">Étiqueter mes produits</th><td><a href="#generateur-code-barres">Code-barres et étiquettes</a></td></tr><tr><th scope="row">Recevoir des commandes sur WhatsApp</th><td><a href="#generateur-lien-whatsapp">Lien WhatsApp</a>, <a href="#generateur-qr-code">QR Code</a>, <a href="#generateur-linktree">Page de liens bio</a></td></tr><tr><th scope="row">Publier sur les réseaux</th><td><a href="#generateur-caption-reseaux-sociaux">Légende pour publication</a>, <a href="#generateur-bio-instagram">Bio Instagram</a>, <a href="#calculateur-budget-pub">Budget publicitaire</a></td></tr></table>
+      </section>
+      <section class="partie" id="finance">
+        <h2>Finance</h2>
+        <p class="partie-sous">Prix, bénéfice, taxes et argent à recevoir.</p>
+        <div class="fiches"><article class="fiche" id="calculateur-prix-vente" data-mots="pri vann">
+          <h3><span class="no">1</span>Prix de vente</h3>
+          <p>Trouver le prix à afficher pour garder la marge que vous voulez.</p>
+          <ol><li>Entrez le coût d'achat d'un article.</li><li>Entrez la marge souhaitée en pourcentage.</li><li>Ajoutez les autres dépenses par unité, comme l'emballage ou la livraison.</li><li>Appuyez sur « Calculer le Prix de Vente ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> La marge se calcule sur le prix de vente. Un article à 600 HTG avec 40 % de marge se vend 1 000 HTG, et non 840 HTG.</p>
+          <p class="ouvrir"><a href="/tools/finance/calculateur-prix-vente">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="calculateur-marge" data-mots="maj profit">
+          <h3><span class="no">2</span>Marge</h3>
+          <p>Voir ce que vous gagnez vraiment sur un article déjà en vente.</p>
+          <ol><li>Entrez le prix de vente.</li><li>Entrez le coût de revient, frais compris.</li><li>Appuyez sur « Calculer la Marge ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Acheté 100 HTG et vendu 150 HTG : le markup est de 50 %, mais la marge est de 33,3 %.</p>
+          <p class="ouvrir"><a href="/tools/finance/calculateur-marge">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="calculateur-benefice" data-mots="profit gain benefis">
+          <h3><span class="no">3</span>Bénéfice net</h3>
+          <p>Savoir ce qu'il reste après les marchandises et les dépenses.</p>
+          <ol><li>Entrez le total de vos ventes sur la période.</li><li>Entrez le coût des articles vendus.</li><li>Ajoutez les autres dépenses.</li><li>Appuyez sur « Calculer le Bénéfice ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Comptez seulement le coût des articles vendus. Le stock qui reste n'est pas une dépense de cette période.</p>
+          <p class="ouvrir"><a href="/tools/finance/calculateur-benefice">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="calculateur-seuil-rentabilite" data-mots="point mort">
+          <h3><span class="no">4</span>Seuil de rentabilité</h3>
+          <p>Connaître le nombre de ventes à partir duquel vous ne perdez plus d'argent.</p>
+          <ol><li>Entrez vos dépenses fixes du mois : loyer, salaires, Internet.</li><li>Entrez le prix de vente et le coût variable par unité.</li><li>Appuyez sur « Calculer le Point Mort ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Divisez le résultat par vos jours d'ouverture : un objectif par jour est plus facile à suivre.</p>
+          <p class="ouvrir"><a href="/tools/finance/calculateur-seuil-rentabilite">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="calculateur-tva" data-mots="tva taxe dgi">
+          <h3><span class="no">5</span>TCA (10 %)</h3>
+          <p>Ajouter la TCA à un prix hors taxe, ou la retirer d'un total.</p>
+          <ol><li>Entrez le montant.</li><li>Vérifiez le taux : 10 % par défaut.</li><li>Appuyez sur « Calculer la TCA ».</li><li>Pour partir du total taxe comprise, utilisez « Inverser ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Retirer 10 % d'un total ne donne pas le montant hors taxe. Il faut diviser par 1,10, ce que fait l'outil. Demandez à la DGI si votre entreprise doit facturer la TCA.</p>
+          <p class="ouvrir"><a href="/tools/finance/calculateur-tva">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="calculateur-salaire-net" data-mots="paie employe sale">
+          <h3><span class="no">6</span>Salaire net</h3>
+          <p>Estimer le salaire après l'ONA et l'OFATMA.</p>
+          <ol><li>Entrez le salaire brut.</li><li>Vérifiez les taux : 6 % pour l'ONA et 3 % pour l'OFATMA.</li><li>Appuyez sur « Calculer le Salaire Net ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Le calcul ne comprend pas l'impôt sur le revenu (IRI). Pour une paie officielle, consultez un comptable.</p>
+          <p class="ouvrir"><a href="/tools/finance/calculateur-salaire-net">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="convertisseur-devises" data-mots="dollar gourde taux change euro lajan">
+          <h3><span class="no">7</span>Convertisseur de devises</h3>
+          <p>Passer de la gourde au dollar, à l'euro ou au dollar canadien.</p>
+          <ol><li>Entrez le montant.</li><li>Choisissez la devise de départ et celle d'arrivée.</li><li>Appuyez sur « Convertir ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Regardez la date du taux affichée sous l'outil. Votre banque ou votre bureau de change peut donner un autre taux.</p>
+          <p class="ouvrir"><a href="/tools/finance/convertisseur-devises">Ouvrir l'outil</a></p>
+        </article><article class="fiche avec-image" id="carnet-credit-client" data-mots="dette dettes dwe kredi kanè kane cahier ardoise rappel paiement client">
+          <h3><span class="no">8</span>Carnet de crédit client</h3>
+          <p>Noter qui vous doit de l'argent, suivre les paiements et envoyer un rappel WhatsApp.</p>
+          <ol><li>Choisissez « Vente à crédit », puis entrez le nom, le montant et la date promise.</li><li>Quand le client paie, même une partie, choisissez « Paiement reçu ».</li><li>Touchez le nom d'un client pour voir son historique.</li><li>Appuyez sur « Ouvrir WhatsApp », relisez le message et envoyez-le.</li><li>Une fois par semaine, appuyez sur « Sauver une copie ».</li></ol>
+          <img src="/assets/images/guide/carnet-credit-client.webp" width="900" height="550" loading="lazy" alt="Exemple : carnet de crédit client">
+          <p class="conseil"><strong>À savoir.</strong> Le carnet est gardé dans ce navigateur seulement. Sans copie, un téléphone perdu veut dire un carnet perdu.</p>
+          <p class="ouvrir"><a href="/tools/finance/carnet-credit-client">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="tracker-depenses" data-mots="budget depans caisse">
+          <h3><span class="no">9</span>Suivi des dépenses</h3>
+          <p>Voir où part l'argent, catégorie par catégorie.</p>
+          <ol><li>Entrez le montant, la catégorie et la date.</li><li>Appuyez sur « Ajouter la dépense ».</li><li>En fin de journée, appuyez sur « Exporter en CSV » pour ouvrir la liste dans Excel.</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> La liste s'efface quand vous fermez l'onglet. Faites l'export avant de partir.</p>
+          <p class="ouvrir"><a href="/tools/finance/tracker-depenses">Ouvrir l'outil</a></p>
+        </article></div>
+      </section>
+      <section class="partie" id="documents">
+        <h2>Documents</h2>
+        <p class="partie-sous">Factures, reçus et papiers de l&#x27;entreprise.</p>
+        <div class="fiches"><article class="fiche avec-image" id="generateur-facture" data-mots="fakti invoice">
+          <h3><span class="no">10</span>Facture</h3>
+          <p>Demander un paiement avec un document clair et des totaux déjà calculés.</p>
+          <ol><li>Choisissez un modèle, puis entrez les coordonnées de votre entreprise et du client.</li><li>Ajoutez votre logo si vous en avez un.</li><li>Ajoutez chaque article avec « + Ajouter un produit ».</li><li>Choisissez la devise et la TCA. Sans TCA est le choix de départ.</li><li>Appuyez sur « Télécharger PDF ».</li></ol>
+          <img src="/assets/images/guide/generateur-facture.webp" width="900" height="1056" loading="lazy" alt="Exemple : facture">
+          <p class="conseil"><strong>À savoir.</strong> Donnez un numéro différent à chaque facture et gardez une copie de chaque PDF.</p>
+          <p class="ouvrir"><a href="/tools/documents/generateur-facture">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="generateur-devis" data-mots="estimation cotation">
+          <h3><span class="no">11</span>Devis</h3>
+          <p>Donner un prix avant de commencer un travail.</p>
+          <ol><li>Entrez vos coordonnées et celles du client.</li><li>Décrivez chaque service ou produit avec son prix.</li><li>Indiquez la validité en jours.</li><li>Appuyez sur « Télécharger PDF ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Écrivez dans les notes ce qui n'est pas compris dans le prix. Vous évitez une discussion à la fin.</p>
+          <p class="ouvrir"><a href="/tools/documents/generateur-devis">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="generateur-proforma" data-mots="fakti pro forma">
+          <h3><span class="no">12</span>Facture proforma</h3>
+          <p>Annoncer un prix pour une commande, une banque ou une douane, avant la vente.</p>
+          <ol><li>Remplissez vos coordonnées et celles du client.</li><li>Ajoutez les articles, les quantités et les prix.</li><li>Indiquez la validité.</li><li>Appuyez sur « Télécharger PDF ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Une proforma n'est pas une preuve de vente. Après le paiement, faites une facture ou un reçu.</p>
+          <p class="ouvrir"><a href="/tools/documents/generateur-proforma">Ouvrir l'outil</a></p>
+        </article><article class="fiche avec-image" id="generateur-recu" data-mots="resi preuve">
+          <h3><span class="no">13</span>Reçu</h3>
+          <p>Donner une preuve de paiement.</p>
+          <ol><li>Entrez le nom du client et le montant reçu.</li><li>Écrivez à quoi correspond le paiement.</li><li>Choisissez la méthode : comptant, MonCash, NatCash, virement ou chèque.</li><li>Appuyez sur « Télécharger PDF ».</li></ol>
+          <img src="/assets/images/guide/generateur-recu.webp" width="900" height="918" loading="lazy" alt="Exemple : reçu">
+          <p class="conseil"><strong>À savoir.</strong> Pour un paiement en plusieurs fois, faites un reçu à chaque versement et écrivez le solde dans la description.</p>
+          <p class="ouvrir"><a href="/tools/documents/generateur-recu">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="generateur-bon-commande" data-mots="achat komand">
+          <h3><span class="no">14</span>Bon de commande</h3>
+          <p>Confirmer par écrit ce que vous commandez à un fournisseur.</p>
+          <ol><li>Entrez vos coordonnées et celles du fournisseur.</li><li>Ajoutez les articles, les quantités et les prix convenus.</li><li>Indiquez la date de livraison prévue.</li><li>Appuyez sur « Télécharger PDF ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> À la livraison, comparez la marchandise avec le bon de commande avant de payer.</p>
+          <p class="ouvrir"><a href="/tools/documents/generateur-bon-commande">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="montant-en-lettres" data-mots="cheque chiffre">
+          <h3><span class="no">15</span>Montant en lettres</h3>
+          <p>Écrire un montant sans faute sur un chèque, un reçu ou un contrat.</p>
+          <ol><li>Entrez le montant et choisissez la devise.</li><li>Appuyez sur « Convertir en lettres ».</li><li>Vérifiez le montant lu, puis copiez le texte.</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Sur un contrat, écrivez le montant en chiffres et en lettres.</p>
+          <p class="ouvrir"><a href="/tools/documents/montant-en-lettres">Ouvrir l'outil</a></p>
+        </article><article class="fiche avec-image" id="generateur-carte-visite" data-mots="kat vizit business card">
+          <h3><span class="no">16</span>Carte de visite</h3>
+          <p>Créer une carte à imprimer ou à envoyer sur WhatsApp.</p>
+          <ol><li>Entrez votre nom, votre métier et votre numéro.</li><li>Choisissez le modèle, la police et le format.</li><li>Choisissez ce que montre le verso, par exemple un QR Code.</li><li>Appuyez sur « Télécharger le PDF » ou « Télécharger en image (PNG) ».</li></ol>
+          <img src="/assets/images/guide/generateur-carte-visite.webp" width="880" height="506" loading="lazy" alt="Exemple : carte de visite">
+          <p class="conseil"><strong>À savoir.</strong> Imprimez d'abord une seule feuille et scannez le QR Code avant de lancer le reste.</p>
+          <p class="ouvrir"><a href="/tools/documents/generateur-carte-visite">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="generateur-business-plan" data-mots="plan affaires projet">
+          <h3><span class="no">17</span>Business plan</h3>
+          <p>Préparer une première version de votre projet pour un partenaire ou une banque.</p>
+          <ol><li>Décrivez l'entreprise, les produits et les clients.</li><li>Entrez l'investissement, les dépenses fixes et les revenus prévus.</li><li>Expliquez votre publicité et vos canaux de vente.</li><li>Appuyez sur « Générer le Business Plan », puis sur « Imprimer / PDF ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> C'est une base de travail. Relisez chaque chiffre : on vous demandera d'où il vient.</p>
+          <p class="ouvrir"><a href="/tools/documents/generateur-business-plan">Ouvrir l'outil</a></p>
+        </article></div>
+      </section>
+      <section class="partie" id="pdf">
+        <h2>PDF</h2>
+        <p class="partie-sous">Modifier un PDF sans l&#x27;envoyer sur un serveur.</p>
+        <div class="fiches"><article class="fiche" id="fusionner-pdf" data-mots="combiner reunir merge">
+          <h3><span class="no">18</span>Fusionner des PDF</h3>
+          <p>Réunir plusieurs documents en un seul fichier.</p>
+          <ol><li>Choisissez de 2 à 20 fichiers PDF.</li><li>Mettez-les dans l'ordre avec les flèches.</li><li>Appuyez sur « Fusionner les PDF ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Un PDF protégé par un mot de passe est refusé. Demandez une version sans protection.</p>
+          <p class="ouvrir"><a href="/tools/documents/fusionner-pdf">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="image-en-pdf" data-mots="photo jpg convertir foto">
+          <h3><span class="no">19</span>Image en PDF</h3>
+          <p>Transformer des photos en un document à envoyer.</p>
+          <ol><li>Choisissez jusqu'à 30 images.</li><li>Mettez-les dans l'ordre.</li><li>Choisissez le format de page et la qualité.</li><li>Appuyez sur « Créer le PDF ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Photographiez la feuille à plat, près d'une fenêtre, avec les quatre coins visibles.</p>
+          <p class="ouvrir"><a href="/tools/documents/image-en-pdf">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="pdf-en-image" data-mots="jpg png foto photo convertir imaj">
+          <h3><span class="no">20</span>PDF en image</h3>
+          <p>Montrer un menu ou une liste de prix dans un statut WhatsApp.</p>
+          <ol><li>Ouvrez votre PDF.</li><li>Touchez les pages à enlever.</li><li>Choisissez JPG ou PNG, puis la qualité.</li><li>Appuyez sur « Créer les images ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Plusieurs pages arrivent dans un dossier ZIP.</p>
+          <p class="ouvrir"><a href="/tools/documents/pdf-en-image">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="compresser-pdf" data-mots="reduire taille leger lou konprese">
+          <h3><span class="no">21</span>Compresser un PDF</h3>
+          <p>Rendre un PDF plus léger pour l'envoyer par email ou WhatsApp.</p>
+          <ol><li>Choisissez votre PDF.</li><li>Choisissez le niveau. « Normal » convient à la plupart des envois.</li><li>Appuyez sur « Compresser le PDF ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Seules les images sont réduites. Un PDF qui ne contient que du texte est déjà léger.</p>
+          <p class="ouvrir"><a href="/tools/documents/compresser-pdf">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="signer-pdf" data-mots="signature siyen siyati contrat">
+          <h3><span class="no">22</span>Signer un PDF</h3>
+          <p>Ajouter votre signature sans imprimer.</p>
+          <ol><li>Ouvrez le document.</li><li>Dessinez votre signature, ou importez une photo de celle-ci.</li><li>Allez à la bonne page et touchez « Placer ma signature ».</li><li>Faites-la glisser au bon endroit, puis appuyez sur « Enregistrer le PDF signé ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> C'est une image de signature, pas une signature électronique certifiée. Pour un acte important, demandez la forme exigée.</p>
+          <p class="ouvrir"><a href="/tools/documents/signer-pdf">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="diviser-pdf" data-mots="extraire separer couper split separe">
+          <h3><span class="no">23</span>Diviser un PDF</h3>
+          <p>Extraire quelques pages ou couper un document en plusieurs fichiers.</p>
+          <ol><li>Ouvrez le PDF.</li><li>Touchez les pages à garder, ou écrivez par exemple 1-3, 5.</li><li>Choisissez un seul PDF ou plusieurs.</li><li>Appuyez sur « Créer le résultat ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Avec une page par fichier, un scan de reçus donne un PDF par reçu.</p>
+          <p class="ouvrir"><a href="/tools/documents/diviser-pdf">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="organiser-pdf" data-mots="tourner pivoter supprimer ordre vire">
+          <h3><span class="no">24</span>Organiser les pages</h3>
+          <p>Tourner, déplacer ou retirer des pages.</p>
+          <ol><li>Ouvrez le PDF.</li><li>Utilisez les boutons sous chaque page : flèches pour déplacer, ↻ pour tourner, × pour retirer.</li><li>Appuyez sur « Enregistrer le PDF ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Une page retirée par erreur revient avec « Remettre la dernière page retirée ».</p>
+          <p class="ouvrir"><a href="/tools/documents/organiser-pdf">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="filigrane-pdf" data-mots="watermark copie brouillon">
+          <h3><span class="no">25</span>Filigrane</h3>
+          <p>Écrire COPIE, BROUILLON ou votre nom sur toutes les pages.</p>
+          <ol><li>Ouvrez le PDF et écrivez le texte.</li><li>Réglez la position, la visibilité et la couleur.</li><li>Appuyez sur « Ajouter le filigrane ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Sur la copie d'une pièce d'identité, écrivez à qui elle est destinée et la date.</p>
+          <p class="ouvrir"><a href="/tools/documents/filigrane-pdf">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="numeroter-pdf" data-mots="numero pagination nimewo">
+          <h3><span class="no">26</span>Numéroter les pages</h3>
+          <p>Ajouter des numéros de page à un dossier.</p>
+          <ol><li>Ouvrez le PDF.</li><li>Choisissez la position, le style et le premier numéro.</li><li>Laissez la première page sans numéro s'il y a une couverture.</li><li>Appuyez sur « Numéroter les pages ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Fusionnez vos documents d'abord, numérotez-les ensuite.</p>
+          <p class="ouvrir"><a href="/tools/documents/numeroter-pdf">Ouvrir l'outil</a></p>
+        </article></div>
+      </section>
+      <section class="partie" id="startup">
+        <h2>Startup</h2>
+        <p class="partie-sous">Trouver une idée, un nom et les mots pour vendre.</p>
+        <div class="fiches"><article class="fiche" id="generateur-idee-business" data-mots="projet ide">
+          <h3><span class="no">27</span>Idée de business</h3>
+          <p>Trouver une activité selon votre budget et vos compétences.</p>
+          <ol><li>Choisissez votre budget, vos compétences et votre localisation.</li><li>Appuyez sur « Trouver les Idées ».</li><li>Lisez ce qu'il faut acheter d'abord et le point à vérifier.</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Les budgets sont des estimations. Demandez les vrais prix à vos fournisseurs avant d'investir.</p>
+          <p class="ouvrir"><a href="/tools/startup/generateur-idee-business">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="generateur-nom-business" data-mots="marque non biznis">
+          <h3><span class="no">28</span>Nom d&#x27;entreprise</h3>
+          <p>Obtenir dix propositions de noms.</p>
+          <ol><li>Choisissez le secteur.</li><li>Entrez deux ou trois mots-clés.</li><li>Choisissez le style, puis appuyez sur « Générer 10 Noms ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> L'outil ne vérifie pas si un nom est libre. Cherchez-le sur Google et Facebook, et renseignez-vous auprès du ministère du Commerce.</p>
+          <p class="ouvrir"><a href="/tools/startup/generateur-nom-business">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="generateur-slogan" data-mots="phrase marque">
+          <h3><span class="no">29</span>Slogan</h3>
+          <p>Obtenir des phrases courtes pour présenter votre entreprise.</p>
+          <ol><li>Entrez le nom et le secteur.</li><li>Écrivez trois adjectifs qui décrivent votre service.</li><li>Choisissez la tonalité et appuyez sur « Générer des Slogans ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Gardez une phrase que vous pouvez prouver, puis changez un mot pour qu'elle vous ressemble.</p>
+          <p class="ouvrir"><a href="/tools/startup/generateur-slogan">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="generateur-bio-instagram" data-mots="profil">
+          <h3><span class="no">30</span>Bio Instagram</h3>
+          <p>Dire en 150 caractères ce que vous vendez, où et comment acheter.</p>
+          <ol><li>Entrez votre nom, votre secteur et ce que vous vendez.</li><li>Ajoutez la ville et un prix ou un délai.</li><li>Choisissez ce que le client doit faire, puis appuyez sur « Créer la bio ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Un prix ou un délai précis aide plus qu'une phrase générale.</p>
+          <p class="ouvrir"><a href="/tools/startup/generateur-bio-instagram">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="generateur-caption-reseaux-sociaux" data-mots="legende post publication">
+          <h3><span class="no">31</span>Légende pour publication</h3>
+          <p>Écrire le texte d'une publication.</p>
+          <ol><li>Choisissez le réseau et le secteur.</li><li>Entrez le produit, le prix et la ville.</li><li>Appuyez sur « Créer 3 textes ».</li><li>Copiez celui qui vous convient.</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Donnez le prix. Sans lui, vous recevrez surtout des commentaires pour le demander.</p>
+          <p class="ouvrir"><a href="/tools/startup/generateur-caption-reseaux-sociaux">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="generateur-faq" data-mots="questions">
+          <h3><span class="no">32</span>Questions fréquentes</h3>
+          <p>Préparer les réponses aux questions que vos clients répètent.</p>
+          <ol><li>Choisissez votre secteur.</li><li>Appuyez sur « Générer ma FAQ ».</li><li>Remplacez les textes entre crochets par vos vrais prix et délais.</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Enregistrez les réponses dans les réponses rapides de WhatsApp Business.</p>
+          <p class="ouvrir"><a href="/tools/startup/generateur-faq">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="calculateur-budget-pub" data-mots="publicite ads piblisite">
+          <h3><span class="no">33</span>Budget publicitaire</h3>
+          <p>Estimer le nombre d'affichages d'une publicité Facebook ou Instagram.</p>
+          <ol><li>Entrez le budget total en dollars.</li><li>Entrez la durée en jours.</li><li>Appuyez sur « Estimer mon impact ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Le calcul suppose 1,80 USD pour mille affichages. Votre coût réel se trouve dans le Gestionnaire de publicités de Meta.</p>
+          <p class="ouvrir"><a href="/tools/startup/calculateur-budget-pub">Ouvrir l'outil</a></p>
+        </article></div>
+      </section>
+      <section class="partie" id="digital">
+        <h2>Digital</h2>
+        <p class="partie-sous">Codes, liens, photos et comptes.</p>
+        <div class="fiches"><article class="fiche" id="generateur-lien-whatsapp" data-mots="wa.me message">
+          <h3><span class="no">34</span>Lien WhatsApp</h3>
+          <p>Permettre au client de vous écrire sans enregistrer votre numéro.</p>
+          <ol><li>Entrez votre numéro. Pour un numéro haïtien, les 8 chiffres suffisent.</li><li>Écrivez le message que le client enverra.</li><li>Appuyez sur « Générer le lien WhatsApp », puis copiez le lien.</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Faites un lien différent par produit : le message reçu vous dit ce que le client a vu.</p>
+          <p class="ouvrir"><a href="/tools/digital/generateur-lien-whatsapp">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="generateur-qr-code" data-mots="wifi vcard scan">
+          <h3><span class="no">35</span>QR Code</h3>
+          <p>Ouvrir un lien, WhatsApp, un WiFi ou une fiche contact avec l'appareil photo.</p>
+          <ol><li>Choisissez le contenu du QR Code.</li><li>Remplissez les champs et choisissez une couleur foncée.</li><li>Appuyez sur « Créer le QR Code ».</li><li>Prenez « Télécharger PNG » pour le téléphone ou « Télécharger SVG » pour l'imprimeur.</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Imprimez-le à 2 cm de côté au minimum et testez-le avec deux téléphones.</p>
+          <p class="ouvrir"><a href="/tools/digital/generateur-qr-code">Ouvrir l'outil</a></p>
+        </article><article class="fiche avec-image" id="generateur-code-barres" data-mots="code barre barcode etiquette label ean upc sku scanner prix kod ba etiket pwodwi">
+          <h3><span class="no">36</span>Code-barres et étiquettes</h3>
+          <p>Donner un code à chaque produit et imprimer les étiquettes.</p>
+          <ol><li>Entrez le nom, le prix et le nombre d'étiquettes.</li><li>Laissez le code vide pour un numéro interne, ou recopiez le numéro EAN ou UPC du produit.</li><li>Choisissez votre papier.</li><li>Appuyez sur « Télécharger le PDF à imprimer ».</li><li>Pour un emballage, prenez « PNG » ou « SVG » : vous obtenez le code-barres seul.</li></ol>
+          <img src="/assets/images/guide/generateur-code-barres.webp" width="572" height="270" loading="lazy" alt="Exemple : code-barres et étiquettes">
+          <p class="conseil"><strong>À savoir.</strong> Un numéro interne marche dans votre caisse seulement. Pour vendre en supermarché, demandez un numéro à GS1.</p>
+          <p class="ouvrir"><a href="/tools/digital/generateur-code-barres">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="generateur-linktree" data-mots="linktree page">
+          <h3><span class="no">37</span>Page de liens bio</h3>
+          <p>Réunir WhatsApp, vos réseaux et votre catalogue sur une seule adresse.</p>
+          <ol><li>Ajoutez une photo, le nom du profil et une courte bio.</li><li>Appuyez sur « Ajouter un lien » pour chaque lien.</li><li>Choisissez l'adresse de la page, puis appuyez sur « Créer ma page ».</li><li>Collez le lien dans votre bio Instagram ou TikTok.</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Gardez le lien secret dans un endroit sûr. Il sert à modifier ou à supprimer la page. Cette page est publique.</p>
+          <p class="ouvrir"><a href="/tools/digital/generateur-linktree">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="compresseur-image" data-mots="photo reduire taille foto">
+          <h3><span class="no">38</span>Compresseur d&#x27;image</h3>
+          <p>Alléger des photos pour les envoyer plus vite.</p>
+          <ol><li>Choisissez jusqu'à 20 photos.</li><li>Indiquez l'utilisation et le format.</li><li>Comparez la taille, puis appuyez sur « Tout télécharger ».</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Gardez les originaux pour l'impression.</p>
+          <p class="ouvrir"><a href="/tools/digital/compresseur-image">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="generateur-email-alias" data-mots="email adresse">
+          <h3><span class="no">39</span>Alias Gmail</h3>
+          <p>Trier vos emails avec des variantes de la même adresse.</p>
+          <ol><li>Entrez votre adresse Gmail.</li><li>Choisissez l'objectif.</li><li>Appuyez sur « Générer les alias » et copiez celui qui vous convient.</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Certains formulaires refusent le signe +. Prenez alors une version avec des points.</p>
+          <p class="ouvrir"><a href="/tools/digital/generateur-email-alias">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="generateur-mot-de-passe" data-mots="password securite modpas">
+          <h3><span class="no">40</span>Mot de passe</h3>
+          <p>Créer un mot de passe difficile à deviner.</p>
+          <ol><li>Choisissez la longueur : 16 caractères ou plus pour votre email et votre banque.</li><li>Choisissez les types de caractères.</li><li>Appuyez sur « Copier » et enregistrez-le dans un gestionnaire de mots de passe.</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Utilisez un mot de passe différent pour chaque compte et ne l'envoyez pas par message.</p>
+          <p class="ouvrir"><a href="/tools/digital/generateur-mot-de-passe">Ouvrir l'outil</a></p>
+        </article><article class="fiche" id="compteur-de-caracteres" data-mots="mots texte longueur">
+          <h3><span class="no">41</span>Compteur de caractères</h3>
+          <p>Vérifier la longueur d'un texte avant de le publier.</p>
+          <ol><li>Collez ou écrivez votre texte.</li><li>Lisez les chiffres, qui changent pendant que vous écrivez.</li><li>Raccourcissez si la limite de la plateforme est dépassée.</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Une bio Instagram accepte 150 caractères et une publication X gratuite 280.</p>
+          <p class="ouvrir"><a href="/tools/digital/compteur-de-caracteres">Ouvrir l'outil</a></p>
+        </article></div>
+      </section>
+      <section class="partie" id="ia">
+        <h2>IA</h2>
+        <p class="partie-sous">Apprendre votre façon de travailler à une IA.</p>
+        <div class="fiches"><article class="fiche" id="generateur-skill-ia" data-mots="claude codex cursor agent prompt intelligence artificielle ai dev">
+          <h3><span class="no">42</span>Créer une skill</h3>
+          <p>Écrire une fois les étapes d'une tâche pour que Claude, Codex ou Cursor la refasse de la même façon.</p>
+          <ol><li>Partez d'un modèle, comme « Répondre aux clients », ou de « Page blanche ».</li><li>Expliquez ce que fait la skill et quand l'utiliser.</li><li>Écrivez les étapes et les règles.</li><li>Appuyez sur « Télécharger la skill » et ajoutez le fichier à votre IA.</li></ol>
+          
+          <p class="conseil"><strong>À savoir.</strong> Une skill par tâche. N'y mettez ni mot de passe ni information privée sur un client.</p>
+          <p class="ouvrir"><a href="/tools/ia/generateur-skill-ia">Ouvrir l'outil</a></p>
+        </article></div>
+      </section>
+      <section class="partie intro" id="problemes">
+        <h2>Problèmes courants</h2>
+        <div class="paires"><div><h3>Le PDF ne se télécharge pas</h3><p>Attendez quelques secondes : la première fois, l'outil charge un module. Vérifiez la connexion, puis réessayez. Si vous avez ouvert le lien depuis Facebook ou Instagram, ouvrez-le plutôt dans Chrome ou Safari.</p></div><div><h3>Je ne trouve pas mon fichier</h3><p>Sur Android, regardez dans l'application Fichiers, dossier Téléchargements. Sur iPhone, regardez dans Fichiers, puis Téléchargements.</p></div><div><h3>Ma liste ou mon carnet a disparu</h3><p>Ils sont gardés dans le navigateur qui a servi à les créer. Vérifiez que vous utilisez le même appareil et le même navigateur. Pour le carnet de crédit, restaurez votre dernière copie.</p></div><div><h3>Le code ne se scanne pas</h3><p>Imprimez à 100 %, en noir sur blanc, sans couper la marge blanche. Nettoyez la tête de l'imprimante si des traits manquent.</p></div><div><h3>Les étiquettes sont décalées</h3><p>Imprimez à la taille réelle, puis corrigez de quelques millimètres dans les réglages d'impression de l'outil.</p></div><div><h3>La page semble ancienne</h3><p>Fermez l'application, ouvrez-la avec internet et rechargez la page.</p></div></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <strong>jenezbiznisou.online</strong> — Outils gratuits pour entrepreneurs<br>
+          <span>© 2026 Créé par <a href="https://redprintsolution.com" target="_blank" rel="noopener">REDPRINT SOLUTION</a> | Haïti</span>
+        </div>
+        <nav class="footer-links" aria-label="Liens footer">
+          <a href="https://kolonih.com" target="_blank" rel="noopener">Kolonih.com</a>
+          <a href="/">Tous les outils</a>
+          <a href="/#finance">Finance</a>
+          <a href="/#digital">Digital</a>
+          <a href="/guide">Guide</a>
+          <a href="/politique-confidentialite">Confidentialité</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/global.js?v=10be66d3" defer></script>
+  <script>
+    const toggle = document.querySelector('.navbar-toggle');
+    const menu = document.querySelector('.mobile-menu');
+    if (toggle && menu) {
+      toggle.addEventListener('click', () => {
+        const open = menu.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+      menu.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          menu.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const plat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const fiches = [...document.querySelectorAll('.fiche')].map(el => [el, plat(el.textContent + ' ' + el.dataset.mots)]);
+      const champ = document.getElementById('cherche');
+      champ.addEventListener('input', () => {
+        const mots = plat(champ.value).split(/\s+/).filter(Boolean);
+        let vus = 0;
+        fiches.forEach(([el, t]) => { const oui = mots.every(m => t.includes(m)); el.classList.toggle('hidden', !oui); vus += oui; });
+        document.querySelectorAll('.partie:not(.intro)').forEach(s => s.classList.toggle('hidden', !s.querySelector('.fiche:not(.hidden)')));
+        document.querySelectorAll('.intro').forEach(s => s.classList.toggle('hidden', !!mots.length));
+        document.getElementById('vide').classList.toggle('hidden', !!vus);
+      });
+      document.getElementById('btn-guide').addEventListener('click', () => trackEvent('guide_pdf'));
+    });
+  </script>
+</body>
+
+</html>

@@ -636,6 +636,9 @@ main:not(.accueil) {
   margin: 0 auto;
 }
 
+.tool-hero .mode-emploi { margin-top: 4px; font-size: var(--text-sm); }
+.mode-emploi a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
 /* ── TOOL CONTAINER ── */
 .tool-container {
   background: var(--bg-surface);
